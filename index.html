@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/corbert.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/aptosnarrow.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Marale · página web V1.1 */
+/* Marale · página web V1.2 */
 @font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Aptos Narrow';src:url(fonts/aptosnarrow.woff2) format('woff2');font-display:block}
@@ -35,10 +35,10 @@ h2{font-size:clamp(38px,5vw,56px);line-height:1.05}
 .b-linea-o{border-color:var(--osc);color:var(--osc)}
 /* menú */
 header{position:sticky;top:0;z-index:20;background:rgba(243,240,237,.97);border-bottom:1px solid var(--arena)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:20px}
 .logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
-.logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:38px;color:var(--osc)}
-.logo span{font-family:'Corbert Wide',sans-serif;font-size:9px;letter-spacing:.4em;margin-top:4px}
+.logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:54px;color:var(--osc)}
+.logo span{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.45em;margin-top:6px;color:var(--osc)}
 .enlaces{display:flex;gap:30px;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
 .enlaces a{text-decoration:none}
 .der{display:flex;align-items:center;gap:18px}
@@ -80,6 +80,12 @@ section.sec{padding:110px 0}
 .mat .f{aspect-ratio:1/1;overflow:hidden}.mat .f img{width:100%;height:100%;object-fit:cover}
 .mat h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:22px 0 8px}
 .mat p{margin:0;font-size:18px;color:var(--cafe)}
+.subt{font-family:'Corbert Wide',sans-serif;font-size:13px;letter-spacing:.3em;color:var(--osc);margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--arena)}
+.tec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:72px}
+.tec>div{display:flex;gap:24px;align-items:center}
+.tec .f{flex:0 0 46%;aspect-ratio:1/1;overflow:hidden}.tec .f img{width:100%;height:100%;object-fit:cover}
+.tec h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:0 0 10px}
+.tec p{margin:0;font-size:18px;color:var(--cafe)}
 .boutiques{background:var(--osc);color:var(--crema)}
 .boutiques h2,.boutiques h3{color:var(--crema)}.boutiques .rotulo{color:var(--oro)}
 .boutiques .intro{max-width:680px;color:var(--arena);margin:20px 0 52px}
@@ -110,7 +116,7 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 }
 @media (max-width:640px){
  body{font-size:18px}.cont{padding:0 22px}
- .logo b{font-size:30px}
+ .logo b{font-size:40px}.logo span{font-size:9px}
  .portada .izq{padding:56px 24px}.portada .der2{min-height:460px}
  section.sec{padding:64px 0}.atelier{gap:36px}
  form{grid-template-columns:1fr}
@@ -186,10 +192,15 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <p class="rotulo" style="text-align:center" data-es="Materiales y técnicas" data-en="Materials and techniques">Materiales y técnicas</p>
 <h2 style="text-align:center;margin-bottom:18px" data-es="Hecho a mano, pieza por pieza" data-en="Handmade, piece by piece">Hecho a mano, pieza por pieza</h2>
 <p style="text-align:center;max-width:640px;margin:0 auto 56px;color:var(--cafe)" data-es="Materiales nobles y técnicas artesanales. Nada se hace en serie: cada pieza tiene su historia." data-en="Noble materials and artisanal techniques. Nothing is mass-made: every piece has its own story.">Materiales nobles y técnicas artesanales. Nada se hace en serie: cada pieza tiene su historia.</p>
+<p class="subt" data-es="MATERIALES" data-en="MATERIALS">MATERIALES</p>
 <div class="mat">
-<div><div class="f"><img src="img/cuero.jpg" alt="Cuero" loading="lazy"></div><h3 data-es="CUERO · MATERIAL" data-en="LEATHER · MATERIAL">CUERO · MATERIAL</h3><p data-es="Pieles seleccionadas, cortadas a mano con moldes propios del taller." data-en="Selected hides, hand-cut with our own workshop patterns.">Pieles seleccionadas, cortadas a mano con moldes propios del taller.</p></div>
-<div><div class="f"><img src="img/austral3.jpg" alt="Gamuza" loading="lazy"></div><h3 data-es="GAMUZA · MATERIAL" data-en="SUEDE · MATERIAL">GAMUZA · MATERIAL</h3><p data-es="Color y textura suave para piezas con presencia." data-en="Color and soft texture for pieces with presence.">Color y textura suave para piezas con presencia.</p></div>
-<div><div class="f"><img src="img/serena3.jpg" alt="Crochet" loading="lazy"></div><h3 data-es="CROCHET · TÉCNICA" data-en="CROCHET · TECHNIQUE">CROCHET · TÉCNICA</h3><p data-es="Tejido a mano, punto a punto: une las piezas de cuero y hace cada top irrepetible." data-en="Crocheted by hand, stitch by stitch: it joins the leather and makes every top unrepeatable.">Tejido a mano, punto a punto: une las piezas de cuero y hace cada top irrepetible.</p></div>
+<div><div class="f"><img src="img/det-mano.jpg" alt="Detalle de cuero" loading="lazy"></div><h3 data-es="CUEROS" data-en="LEATHERS">CUEROS</h3><p data-es="Cuero vacuno y de oveja, elegidos por su textura y su caída. Cada piel es distinta, y por eso cada pieza también." data-en="Cowhide and sheepskin, chosen for their texture and drape. Every hide is different, and so is every piece.">Cuero vacuno y de oveja, elegidos por su textura y su caída. Cada piel es distinta, y por eso cada pieza también.</p></div>
+<div><div class="f"><img src="img/det-gamuza.jpg" alt="Detalle de gamuza" loading="lazy"></div><h3 data-es="GAMUZAS" data-en="SUEDES">GAMUZAS</h3><p data-es="Suaves al tacto y de color profundo, para piezas con presencia." data-en="Soft to the touch and deep in color, for pieces with presence.">Suaves al tacto y de color profundo, para piezas con presencia.</p></div>
+<div><div class="f"><img src="img/det-cuero.jpg" alt="Detalle de hilos" loading="lazy"></div><h3 data-es="HILOS NATURALES" data-en="NATURAL YARNS">HILOS NATURALES</h3><p data-es="Alpaca, cashmere y algodón: fibras nobles para el tejido que une y enmarca el cuero." data-en="Alpaca, cashmere and cotton: noble fibers for the crochet that joins and frames the leather.">Alpaca, cashmere y algodón: fibras nobles para el tejido que une y enmarca el cuero.</p></div>
+</div>
+<div class="tec">
+<div><div class="f"><img src="img/cuero.jpg" alt="Cuero trabajado a mano" loading="lazy"></div><div><p class="subt" style="border:0;padding:0;margin-bottom:10px;color:var(--rot)" data-es="TÉCNICA" data-en="TECHNIQUE">TÉCNICA</p><h3 data-es="TRABAJO A MANO EN CUERO" data-en="HAND-WORKED LEATHER">TRABAJO A MANO EN CUERO</h3><p data-es="Cortamos cada pieza con moldes propios del taller, la perforamos y la terminamos a mano, sin producción en serie." data-en="Each piece is cut with our own workshop patterns, punched and finished by hand, never mass-produced.">Cortamos cada pieza con moldes propios del taller, la perforamos y la terminamos a mano, sin producción en serie.</p></div></div>
+<div><div class="f"><img src="img/det-crochet.jpg" alt="Tejido a crochet" loading="lazy"></div><div><p class="subt" style="border:0;padding:0;margin-bottom:10px;color:var(--rot)" data-es="TÉCNICA" data-en="TECHNIQUE">TÉCNICA</p><h3 data-es="TEJIDO A CROCHET" data-en="CROCHET">TEJIDO A CROCHET</h3><p data-es="Punto a punto, el crochet une las piezas de cuero, dibuja el diseño y hace cada top irrepetible." data-en="Stitch by stitch, crochet joins the leather pieces, draws the design and makes every top unrepeatable.">Punto a punto, el crochet une las piezas de cuero, dibuja el diseño y hace cada top irrepetible.</p></div></div>
 </div>
 </div></section>
 
