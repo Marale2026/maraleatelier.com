@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marale Atelier · Leather · Natural Luxury</title>
+<meta name="description" content="Marale Atelier: tops de cuero, gamuza y crochet hechos a mano. Piezas únicas para boutiques seleccionadas.">
+<meta property="og:title" content="Marale Atelier · Leather · Natural Luxury">
+<meta property="og:description" content="Piezas únicas de cuero, gamuza y crochet, hechas a mano.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/icono.png">
+<style>
+/* Marale · página web V1.0 */
+@font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Corbert Wide';src:url(fonts/corbert.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Aptos Narrow';src:url(fonts/aptosnarrow.ttf) format('truetype');font-display:swap}
+:root{--osc:#1D120D;--crema:#F3F0ED;--arena:#E3DCD3;--cafe:#574337;--taupe:#B19D85;--oro:#B8955E;--txt:#3B2A20;--rot:#8A7158}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--txt);font-family:'Aptos Narrow','Aptos',system-ui,sans-serif;font-size:19px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:var(--cafe)}a:hover{color:var(--osc)}
+.cont{max-width:1280px;margin:0 auto;padding:0 40px}
+.rotulo{font-family:'Corbert Wide',sans-serif;font-size:12px;letter-spacing:.35em;color:var(--rot);margin:0 0 14px;text-transform:uppercase}
+h1,h2,h3{font-family:'Luxiachy',serif;font-weight:400;color:var(--osc);margin:0}
+h2{font-size:clamp(38px,5vw,56px);line-height:1.05}
+.btn{display:inline-block;text-decoration:none;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em;padding:16px 26px;border:1px solid transparent;cursor:pointer;text-transform:uppercase;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.b-oro{background:var(--oro);color:var(--osc)}.b-oro:hover{color:var(--osc)}
+.b-osc{background:var(--osc);color:var(--crema)}.b-osc:hover{color:var(--crema)}
+.b-linea-c{border-color:var(--arena);color:var(--crema)}.b-linea-c:hover{color:var(--crema)}
+.b-linea-o{border-color:var(--osc);color:var(--osc)}
+/* menú */
+header{position:sticky;top:0;z-index:20;background:rgba(243,240,237,.97);border-bottom:1px solid var(--arena)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
+.logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:38px;color:var(--osc)}
+.logo span{font-family:'Corbert Wide',sans-serif;font-size:9px;letter-spacing:.4em;margin-top:4px}
+.enlaces{display:flex;gap:30px;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
+.enlaces a{text-decoration:none}
+.der{display:flex;align-items:center;gap:18px}
+.idioma{background:none;border:0;cursor:pointer;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--cafe);padding:10px 4px}
+.idioma b{color:var(--osc)}
+.acceso{display:inline-flex;align-items:center;gap:10px;padding:14px 20px}
+.hamb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:0}
+/* portada */
+.portada{display:flex;flex-wrap:wrap;min-height:min(86vh,760px)}
+.portada .izq{flex:1 1 520px;display:flex;align-items:center;padding:80px 64px;background:var(--osc) url(img/cuero.jpg) right center/cover no-repeat}
+.portada .izq>div{max-width:520px}
+.portada h1{color:var(--crema);font-size:clamp(48px,6.2vw,80px);line-height:1.02}
+.portada p.txt{color:var(--arena);font-size:20px;margin:28px 0 40px}
+.portada .der2{flex:1 1 460px;min-height:520px;position:relative;overflow:hidden}
+.portada .der2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.portada .firma{position:absolute;right:28px;bottom:24px;font-family:'Luxiachy',serif;font-size:22px;color:var(--crema);text-shadow:0 1px 8px rgba(29,18,13,.8)}
+.ideas{background:var(--arena)}
+.ideas .cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;text-align:center;padding-top:44px;padding-bottom:44px}
+.ideas h3{font-size:30px}.ideas p{margin:6px 0 0;font-size:16px;color:var(--cafe)}
+section.sec{padding:110px 0}
+.atelier{display:flex;flex-wrap:wrap;gap:72px;align-items:center}
+.atelier .foto{flex:1 1 380px;aspect-ratio:4/5;overflow:hidden}
+.atelier .foto img{width:100%;height:100%;object-fit:cover}
+.atelier .texto{flex:1 1 420px}.atelier h2{margin-bottom:28px}
+.piezas{background:#FBF9F7;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.cab p.nota{margin:0;max-width:380px;font-size:17px;color:var(--cafe)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.grilla figure{margin:0}
+.grilla .f{aspect-ratio:4/5;overflow:hidden;background:var(--arena)}
+.grilla .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.grilla figure:hover img{transform:scale(1.03)}
+.grilla figcaption{padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grilla figcaption b{font-family:'Luxiachy',serif;font-weight:400;font-size:26px;color:var(--osc)}
+.grilla figcaption span{font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
+.centro{text-align:center;margin-top:56px}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.mat .f{aspect-ratio:1/1;overflow:hidden}.mat .f img{width:100%;height:100%;object-fit:cover}
+.mat h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:22px 0 8px}
+.mat p{margin:0;font-size:18px;color:var(--cafe)}
+.boutiques{background:var(--osc);color:var(--crema)}
+.boutiques h2,.boutiques h3{color:var(--crema)}.boutiques .rotulo{color:var(--oro)}
+.boutiques .intro{max-width:680px;color:var(--arena);margin:20px 0 52px}
+.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.modos>div{border:1px solid var(--cafe);padding:36px}
+.modos .n{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--oro);margin:0 0 6px}
+.modos h3{font-size:36px;margin-bottom:14px}.modos p{margin:0;color:var(--arena);font-size:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
+.contacto{display:flex;flex-wrap:wrap;gap:64px}
+.contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
+form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
+input,textarea{font-family:'Aptos Narrow',sans-serif;font-size:17px;letter-spacing:0;padding:12px;border:1px solid var(--taupe);background:#FBF9F7;color:var(--txt)}
+input:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+.ancho{grid-column:1/-1}
+footer{background:var(--arena)}
+footer .cont{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:36px;padding-bottom:36px}
+footer b{font-family:'Luxiachy',serif;font-weight:400;font-size:30px;color:var(--osc)}
+footer span{font-size:15px;color:var(--cafe)}
+footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
+/* celular */
+@media (max-width:980px){
+ .enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;gap:0;border-bottom:1px solid var(--arena)}
+ .enlaces a{padding:18px 24px;border-top:1px solid var(--arena)}
+ header.abierto .enlaces{display:flex}
+ .hamb{display:block}
+ .acceso .txt-acc{display:none}.acceso{padding:13px}
+}
+@media (max-width:640px){
+ body{font-size:18px}.cont{padding:0 22px}
+ .logo b{font-size:30px}
+ .portada .izq{padding:56px 24px}.portada .der2{min-height:460px}
+ section.sec{padding:64px 0}.atelier{gap:36px}
+ form{grid-template-columns:1fr}
+ .modos>div{padding:24px}.btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header id="cab">
+<nav class="cont">
+<button class="hamb" type="button" aria-label="Menú" aria-expanded="false" onclick="menu()"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D120D" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<a class="logo" href="#inicio"><b>Marale</b><span>ATELIER</span></a>
+<div class="enlaces" onclick="cerrar()">
+<a href="#atelier" data-es="ATELIER" data-en="ATELIER">ATELIER</a>
+<a href="#piezas" data-es="PIEZAS" data-en="PIECES">PIEZAS</a>
+<a href="#materiales" data-es="MATERIALES" data-en="MATERIALS">MATERIALES</a>
+<a href="#boutiques" data-es="BOUTIQUES" data-en="BOUTIQUES">BOUTIQUES</a>
+<a href="#contacto" data-es="CONTACTO" data-en="CONTACT">CONTACTO</a>
+</div>
+<div class="der">
+<button class="idioma" type="button" onclick="idioma()" aria-label="Cambiar idioma / Change language"><span id="lgES"><b>ES</b> · EN</span></button>
+<a class="btn b-osc acceso portal" href="#contacto" aria-label="Acceso clientes"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B8955E" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="txt-acc" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</span></a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+<div class="izq"><div>
+<p class="rotulo" style="color:var(--oro)">Leather · Natural Luxury</p>
+<h1 data-es="Piezas únicas, hechas a mano" data-en="One-of-a-kind pieces, handmade">Piezas únicas, hechas a mano</h1>
+<p class="txt" data-es="Cuero, gamuza y crochet transformados en diseño contemporáneo. Cada pieza es única y lleva su propio número." data-en="Leather, suede and crochet turned into contemporary design. Every piece is unique and carries its own number.">Cuero, gamuza y crochet transformados en diseño contemporáneo. Cada pieza es única y lleva su propio número.</p>
+<div class="acciones" style="margin-top:0">
+<a class="btn b-oro" href="#piezas" data-es="Ver piezas" data-en="See pieces">Ver piezas</a>
+<a class="btn b-linea-c" href="#boutiques" data-es="Quiero ser boutique Marale" data-en="Become a Marale boutique">Quiero ser boutique Marale</a>
+</div>
+</div></div>
+<div class="der2"><img src="img/hero.jpg" alt="Top Sienna de cuero y crochet"><span class="firma">Sienna</span></div>
+</section>
+
+<section class="ideas"><div class="cont">
+<div><h3 data-es="Pieza única" data-en="One of a kind">Pieza única</h3><p data-es="Cada top se identifica con su número" data-en="Every top is identified by its number">Cada top se identifica con su número</p></div>
+<div><h3 data-es="Hecha a mano" data-en="Handmade">Hecha a mano</h3><p data-es="Cortada, armada y tejida en el taller" data-en="Cut, assembled and crocheted in our workshop">Cortada, armada y tejida en el taller</p></div>
+<div><h3>Natural luxury</h3><p data-es="Cuero, gamuza y fibras naturales" data-en="Leather, suede and natural fibers">Cuero, gamuza y fibras naturales</p></div>
+</div></section>
+
+<section class="sec" id="atelier"><div class="cont atelier">
+<div class="foto"><img src="img/perchero.jpg" alt="Perchero del atelier Marale" loading="lazy"></div>
+<div class="texto">
+<p class="rotulo" data-es="El atelier" data-en="The atelier">El atelier</p>
+<h2 data-es="No hacemos colecciones tradicionales" data-en="We don’t make traditional collections">No hacemos colecciones tradicionales</h2>
+<p data-es="MARALE es una marca latinoamericana que transforma el cuero y las fibras naturales en piezas de diseño contemporáneo y sofisticado." data-en="MARALE is a Latin American brand that turns leather and natural fibers into contemporary, sophisticated pieces.">MARALE es una marca latinoamericana que transforma el cuero y las fibras naturales en piezas de diseño contemporáneo y sofisticado.</p>
+<p data-es="Cada pieza es única y está identificada individualmente. Nuestros diseños se reinterpretan en distintos materiales, texturas y colores, y así nace cada vez una pieza con carácter propio." data-en="Each piece is unique and individually identified. Our designs are reinterpreted in different materials, textures and colors, so every piece is born with its own character.">Cada pieza es única y está identificada individualmente. Nuestros diseños se reinterpretan en distintos materiales, texturas y colores, y así nace cada vez una pieza con carácter propio.</p>
+</div>
+</div></section>
+
+<section class="sec piezas" id="piezas"><div class="cont">
+<div class="cab">
+<div><p class="rotulo" data-es="Piezas" data-en="Pieces">Piezas</p><h2 data-es="Algunas de nuestras piezas" data-en="Some of our pieces">Algunas de nuestras piezas</h2></div>
+<p class="nota" data-es="Las piezas disponibles hoy, con su precio, se ven en el portal de clientes." data-en="Today’s available pieces, with prices, are in the client portal.">Las piezas disponibles hoy, con su precio, se ven en el portal de clientes.</p>
+</div>
+<div class="grilla">
+<figure><div class="f"><img src="img/p1069.jpg" alt="Pieza 1069" loading="lazy"></div><figcaption><b data-es="Pieza 1069" data-en="Piece 1069">Pieza 1069</b><span>CUERO · CROCHET</span></figcaption></figure>
+<figure><div class="f" style="background:#fff"><img src="img/p1070.jpg" alt="Pieza 1070" loading="lazy"></div><figcaption><b data-es="Pieza 1070" data-en="Piece 1070">Pieza 1070</b><span>CUERO · CROCHET</span></figcaption></figure>
+<figure><div class="f"><img src="img/p1040.jpg" alt="Pieza 1040" loading="lazy"></div><figcaption><b data-es="Pieza 1040" data-en="Piece 1040">Pieza 1040</b><span>CUERO · CROCHET</span></figcaption></figure>
+<figure><div class="f"><img src="img/p1044.jpg" alt="Pieza 1044" loading="lazy"></div><figcaption><b data-es="Pieza 1044" data-en="Piece 1044">Pieza 1044</b><span>CUERO · CROCHET</span></figcaption></figure>
+</div>
+<div class="centro"><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
+</div></section>
+
+<section class="sec" id="materiales"><div class="cont">
+<p class="rotulo" style="text-align:center" data-es="Materiales" data-en="Materials">Materiales</p>
+<h2 style="text-align:center;margin-bottom:56px" data-es="Tres oficios en una pieza" data-en="Three crafts in one piece">Tres oficios en una pieza</h2>
+<div class="mat">
+<div><div class="f"><img src="img/sienna.jpg" alt="Cuero" loading="lazy"></div><h3 data-es="CUERO" data-en="LEATHER">CUERO</h3><p data-es="Pieles seleccionadas, cortadas a mano con moldes propios del taller." data-en="Selected hides, hand-cut with our own workshop patterns.">Pieles seleccionadas, cortadas a mano con moldes propios del taller.</p></div>
+<div><div class="f"><img src="img/austral3.jpg" alt="Gamuza" loading="lazy"></div><h3 data-es="GAMUZA" data-en="SUEDE">GAMUZA</h3><p data-es="Color y textura suave para piezas con presencia." data-en="Color and soft texture for pieces with presence.">Color y textura suave para piezas con presencia.</p></div>
+<div><div class="f"><img src="img/serena3.jpg" alt="Crochet" loading="lazy"></div><h3>CROCHET</h3><p data-es="Uniones y bordes tejidos a mano que hacen cada pieza irrepetible." data-en="Hand-crocheted joins and edges make every piece unrepeatable.">Uniones y bordes tejidos a mano que hacen cada pieza irrepetible.</p></div>
+</div>
+</div></section>
+
+<section class="sec boutiques" id="boutiques"><div class="cont">
+<p class="rotulo" data-es="Para boutiques" data-en="For boutiques">Para boutiques</p>
+<h2 data-es="Lleva Marale a tu boutique" data-en="Bring Marale to your boutique">Lleva Marale a tu boutique</h2>
+<p class="intro" data-es="Trabajamos con boutiques seleccionadas. Un solo precio por pieza y dos formas de trabajar." data-en="We work with selected boutiques. One price per piece and two ways to work together.">Trabajamos con boutiques seleccionadas. Un solo precio por pieza y dos formas de trabajar.</p>
+<div class="modos">
+<div><p class="n">01</p><h3 data-es="Compra" data-en="Purchase">Compra</h3><p data-es="Haces tu orden al precio del catálogo y pagas con crédito comercial. Te damos un precio sugerido de venta al público; el precio final lo decides tú." data-en="Order at catalog price with trade credit. We suggest a retail price; the final price is yours to set.">Haces tu orden al precio del catálogo y pagas con crédito comercial. Te damos un precio sugerido de venta al público; el precio final lo decides tú.</p></div>
+<div><p class="n">02</p><h3 data-es="Consignación" data-en="Consignment">Consignación</h3><p data-es="Para boutiques nuevas durante su primer año. Mismo precio; las piezas se entregan identificadas y facturamos solo lo vendido." data-en="For new boutiques during their first year. Same price; pieces are delivered identified and we invoice only what sells.">Para boutiques nuevas durante su primer año. Mismo precio; las piezas se entregan identificadas y facturamos solo lo vendido.</p></div>
+</div>
+<div class="acciones">
+<a class="btn b-oro" href="#contacto" data-es="Quiero ser boutique Marale" data-en="Become a Marale boutique">Quiero ser boutique Marale</a>
+<a class="btn b-linea-c portal" href="#contacto" data-es="Ya soy cliente · entrar al portal" data-en="Already a client · enter the portal">Ya soy cliente · entrar al portal</a>
+</div>
+</div></section>
+
+<section class="sec" id="contacto"><div class="cont contacto">
+<div class="datos">
+<p class="rotulo" data-es="Contacto" data-en="Contact">Contacto</p>
+<h2 style="margin-bottom:24px" data-es="Conversemos" data-en="Let’s talk">Conversemos</h2>
+<p style="margin-bottom:28px" data-es="Cuéntanos de tu boutique y te enviamos el catálogo de piezas disponibles." data-en="Tell us about your boutique and we’ll send you the catalog of available pieces.">Cuéntanos de tu boutique y te enviamos el catálogo de piezas disponibles.</p>
+<p><a href="mailto:info@steijn-group.com">info@steijn-group.com</a></p>
+<p>Instagram <a href="https://instagram.com/marale.atelier" target="_blank" rel="noopener">@marale.atelier</a></p>
+<p>WhatsApp <a href="https://wa.me/50766138730" target="_blank" rel="noopener">+507 6613 8730</a></p>
+</div>
+<form id="form" onsubmit="return enviar(event)">
+<label><span data-es="NOMBRE" data-en="NAME">NOMBRE</span><input name="nombre" required autocomplete="name"></label>
+<label>BOUTIQUE<input name="boutique" required autocomplete="organization"></label>
+<label><span data-es="CORREO" data-en="EMAIL">CORREO</span><input name="correo" type="email" required autocomplete="email"></label>
+<label><span data-es="CIUDAD Y PAÍS" data-en="CITY AND COUNTRY">CIUDAD Y PAÍS</span><input name="ciudad"></label>
+<label class="ancho"><span data-es="MENSAJE" data-en="MESSAGE">MENSAJE</span><textarea name="mensaje" rows="4"></textarea></label>
+<div class="ancho"><button class="btn b-osc" type="submit" data-es="Enviar" data-en="Send">Enviar</button></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="cont">
+<b>Marale</b>
+<span>STEIJN GROUP, S.A. · Panamá · © <span id="anio">2026</span></span>
+<a class="portal" href="#contacto" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</a>
+</div></footer>
+
+<script>
+/* ===== AJUSTES (lo único que se cambia a mano) ===== */
+// Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
+var PORTAL_URL = '';
+var CORREO = 'info@steijn-group.com';
+/* =================================================== */
+if (PORTAL_URL) document.querySelectorAll('a.portal').forEach(function(a){ a.href = PORTAL_URL; a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('anio').textContent = new Date().getFullYear();
+var lg = 'es';
+function idioma(){
+  lg = lg === 'es' ? 'en' : 'es';
+  document.documentElement.lang = lg;
+  document.querySelectorAll('[data-' + lg + ']').forEach(function(el){ el.textContent = el.getAttribute('data-' + lg); });
+  document.getElementById('lgES').innerHTML = lg === 'es' ? '<b>ES</b> · EN' : 'ES · <b>EN</b>';
+}
+function menu(){ var h = document.getElementById('cab'); var ab = h.classList.toggle('abierto'); h.querySelector('.hamb').setAttribute('aria-expanded', ab); }
+function cerrar(){ document.getElementById('cab').classList.remove('abierto'); }
+function enviar(e){
+  e.preventDefault();
+  var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
+  var asunto = 'Web Marale · ' + v('boutique');
+  var cuerpo = 'Nombre: ' + v('nombre') + '\nBoutique: ' + v('boutique') + '\nCorreo: ' + v('correo') + '\nCiudad y país: ' + v('ciudad') + '\n\n' + v('mensaje');
+  window.location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  return false;
+}
+</script>
+</body>
+</html>
