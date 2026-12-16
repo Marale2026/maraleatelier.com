@@ -1,6 +1,6 @@
 /* Marale · página web V1.6 · estilos comunes (index.html y galeria.html) */
 @font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Syncopate';src:url(fonts/syncopate.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Jost';src:url(fonts/jost.woff2) format('woff2');font-weight:100 900;font-display:block}
 :root{--osc:#1D120D;--crema:#F3F0ED;--arena:#E3DCD3;--cafe:#574337;--taupe:#B19D85;--oro:#B8955E;--txt:#3B2A20;--rot:#8A7158}
 *{box-sizing:border-box}
@@ -9,10 +9,10 @@ body{margin:0;background:var(--crema);color:var(--txt);font-family:'Jost',system
 img{display:block;max-width:100%}
 a{color:var(--cafe)}a:hover{color:var(--osc)}
 .cont{max-width:1280px;margin:0 auto;padding:0 40px}
-.rotulo{font-family:'Corbert Wide',sans-serif;font-size:12px;letter-spacing:.35em;color:var(--rot);margin:0 0 14px;text-transform:uppercase}
+.rotulo{font-family:'Syncopate',sans-serif;font-size:12px;letter-spacing:.35em;color:var(--rot);margin:0 0 14px;text-transform:uppercase}
 h1,h2,h3{font-family:'Luxiachy',serif;font-weight:400;color:var(--osc);margin:0}
 h2{font-size:clamp(38px,5vw,56px);line-height:1.05}
-.btn{display:inline-block;text-decoration:none;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em;padding:16px 26px;border:1px solid transparent;cursor:pointer;text-transform:uppercase;transition:opacity .2s}
+.btn{display:inline-block;text-decoration:none;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em;padding:16px 26px;border:1px solid transparent;cursor:pointer;text-transform:uppercase;transition:opacity .2s}
 .btn:hover{opacity:.88}
 .b-oro{background:var(--oro);color:var(--osc)}.b-oro:hover{color:var(--osc)}
 .b-osc{background:var(--osc);color:var(--crema)}.b-osc:hover{color:var(--crema)}
@@ -24,11 +24,11 @@ header nav.cont{max-width:none;padding-left:56px;padding-right:56px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:20px}
 .logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:54px;color:var(--osc)}
-.logo span{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.45em;margin-top:6px;color:var(--osc)}
-.enlaces{display:flex;gap:22px;white-space:nowrap;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
+.logo span{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.45em;margin-top:6px;color:var(--osc)}
+.enlaces{display:flex;gap:22px;white-space:nowrap;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .enlaces a{text-decoration:none}
 .der{display:flex;align-items:center;gap:14px;white-space:nowrap}
-.idioma{background:none;border:0;cursor:pointer;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--cafe);padding:10px 4px}
+.idioma{background:none;border:0;cursor:pointer;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--cafe);padding:10px 4px}
 .idioma b{color:var(--osc)}
 .acceso{display:inline-flex;align-items:center;gap:10px;padding:14px 20px}
 .ig{color:var(--osc);display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px}.ig:hover{color:var(--oro)}
@@ -59,7 +59,7 @@ section.sec{padding:110px 0}
 .collage img{width:100%;height:auto;transition:transform .8s}
 .collage figure:hover img{transform:scale(1.03)}
 .collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(to top,rgba(29,18,13,.75),rgba(29,18,13,0));color:var(--crema);font-family:'Luxiachy',serif;font-size:21px;line-height:1.2}
-.collage figcaption span{display:block;font-family:'Corbert Wide',sans-serif;font-size:9px;letter-spacing:.25em;margin-top:6px;color:var(--arena)}
+.collage figcaption span{display:block;font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.25em;margin-top:6px;color:var(--arena)}
 .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
 .grilla figure{margin:0}
 .grilla .f{aspect-ratio:4/5;overflow:hidden;background:var(--arena)}
@@ -68,22 +68,22 @@ section.sec{padding:110px 0}
 .grilla figcaption{padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .grilla figcaption{flex-direction:column;align-items:flex-start}
 .grilla figcaption b{font-family:'Luxiachy',serif;font-weight:400;font-size:22px;line-height:1.2;color:var(--osc)}
-.grilla figcaption span{font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
+.grilla figcaption span{font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
 .centro{text-align:center;margin-top:56px}
 .mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
 .mat .f{aspect-ratio:1/1;overflow:hidden}.mat .f img{width:100%;height:100%;object-fit:cover}
-.mat h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:22px 0 8px}
+.mat h3{font-family:'Syncopate',sans-serif;font-size:15px;letter-spacing:.25em;margin:22px 0 8px}
 .mat p{margin:0;font-size:18px;color:var(--cafe)}
-.subt{font-family:'Corbert Wide',sans-serif;font-size:13px;letter-spacing:.3em;color:var(--osc);margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--arena)}
+.subt{font-family:'Syncopate',sans-serif;font-size:13px;letter-spacing:.3em;color:var(--osc);margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--arena)}
 .tec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:72px}
 .tec>div{display:flex;gap:24px;align-items:flex-start}
 .tec .f{flex:0 0 46%;aspect-ratio:1/1;overflow:hidden}.tec .f img{width:100%;height:100%;object-fit:cover}
-.tec h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:0 0 10px}
+.tec h3{font-family:'Syncopate',sans-serif;font-size:15px;letter-spacing:.25em;margin:0 0 10px}
 .tec p{margin:0;font-size:18px;color:var(--cafe)}
 .boutiques{background:var(--osc);color:var(--crema)}
 .boutiques h2,.boutiques h3{color:var(--crema)}.boutiques .rotulo{color:var(--oro)}
 .boutiques .intro{max-width:680px;color:var(--arena);margin:20px 0 52px}
-.boutiques h2.ancho2{font-family:'Corbert Wide',sans-serif;font-size:clamp(26px,3.4vw,42px);letter-spacing:.06em;line-height:1.25;text-transform:uppercase}
+.boutiques h2.ancho2{font-family:'Syncopate',sans-serif;font-size:clamp(26px,3.4vw,42px);letter-spacing:.06em;line-height:1.25;text-transform:uppercase}
 .tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .tira div{aspect-ratio:4/5;overflow:hidden}.tira img{width:100%;height:100%;object-fit:cover}
 .acciones{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
@@ -92,7 +92,7 @@ section.sec{padding:110px 0}
 .contacto{display:flex;flex-wrap:wrap;gap:64px}
 .contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
 form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-label{display:flex;flex-direction:column;gap:6px;font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
+label{display:flex;flex-direction:column;gap:6px;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
 input,textarea{font-family:'Jost',sans-serif;font-weight:350;font-size:17px;letter-spacing:0;padding:12px;border:1px solid var(--taupe);background:#FBF9F7;color:var(--txt)}
 input:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
 .ancho{grid-column:1/-1}
@@ -100,7 +100,7 @@ footer{background:var(--arena)}
 footer .cont{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:36px;padding-bottom:36px}
 footer b{font-family:'Luxiachy',serif;font-weight:400;font-size:30px;color:var(--osc)}
 footer span{font-size:15px;color:var(--cafe)}
-footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
+footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 /* celular */
 @media (max-width:1180px){
  .enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;gap:0;border-bottom:1px solid var(--arena)}
@@ -130,16 +130,16 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 .gal img.ok{opacity:1}
 .gal button:hover img{transform:scale(1.03)}
 .gal button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
-.gal-fin{text-align:center;padding:10px 0 90px;font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--rot)}
+.gal-fin{text-align:center;padding:10px 0 90px;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--rot)}
 .caja{position:fixed;inset:0;z-index:50;background:rgba(29,18,13,.96);display:none;align-items:center;justify-content:center}
 .caja.abierta{display:flex}
 .caja img{max-width:calc(100vw - 160px);max-height:calc(100vh - 110px);width:auto;height:auto;object-fit:contain}
 .caja .x,.caja .ant,.caja .sig{position:absolute;background:none;border:0;color:var(--crema);cursor:pointer;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
 .caja .x{top:14px;right:14px}.caja .ant{left:14px;top:50%;transform:translateY(-50%)}.caja .sig{right:14px;top:50%;transform:translateY(-50%)}
 .caja button:hover{color:var(--oro)}
-.caja .num{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--arena)}
+.caja .num{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--arena)}
 .cta-gal{background:var(--osc);color:var(--crema);padding:80px 0;text-align:center}
-.cta-gal h2{color:var(--crema);font-family:'Corbert Wide',sans-serif;font-size:clamp(22px,2.8vw,34px);letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.cta-gal h2{color:var(--crema);font-family:'Syncopate',sans-serif;font-size:clamp(22px,2.8vw,34px);letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
 .cta-gal .acciones{justify-content:center}
 @media (max-width:640px){
  .gal{gap:10px}.gal .col{gap:10px}.gal-intro{padding:44px 0 28px}
