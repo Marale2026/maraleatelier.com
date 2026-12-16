@@ -20,6 +20,7 @@ h2{font-size:clamp(38px,5vw,56px);line-height:1.05}
 .b-linea-o{border-color:var(--osc);color:var(--osc)}
 /* menú */
 header{position:sticky;top:0;z-index:20;background:rgba(243,240,237,.97);border-bottom:1px solid var(--arena)}
+header nav.cont{max-width:none;padding-left:56px;padding-right:56px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:20px}
 .logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:54px;color:var(--osc)}
@@ -87,6 +88,7 @@ section.sec{padding:110px 0}
 .tira div{aspect-ratio:4/5;overflow:hidden}.tira img{width:100%;height:100%;object-fit:cover}
 .acciones{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
 .iguales .btn{flex:0 0 320px;text-align:center}
+.iguales2 .btn{flex:0 0 400px;text-align:center}
 .contacto{display:flex;flex-wrap:wrap;gap:64px}
 .contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
 form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -114,7 +116,8 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
  section.sec{padding:64px 0}.atelier{gap:36px}
  form{grid-template-columns:1fr}
  .tira{grid-template-columns:repeat(2,minmax(0,1fr))}.tira div:nth-child(3){display:none}
- .btn{width:100%;text-align:center}.iguales .btn{flex:1 1 100%}
+ .btn{width:100%;text-align:center}.iguales .btn,.iguales2 .btn{flex:1 1 100%}
+ header nav.cont{padding-left:24px;padding-right:24px}
 }
 /* galería V1.5 */
 .enlaces a.activo{color:var(--osc);border-bottom:1px solid var(--oro);padding-bottom:4px}
