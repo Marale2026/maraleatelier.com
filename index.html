@@ -9,11 +9,14 @@
 <meta property="og:description" content="Piezas únicas de cuero, gamuza y crochet, hechas a mano.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="img/icono.png">
+<link rel="preload" href="fonts/luxiachy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/corbert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/aptosnarrow.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Marale · página web V1.0 */
-@font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'Corbert Wide';src:url(fonts/corbert.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'Aptos Narrow';src:url(fonts/aptosnarrow.ttf) format('truetype');font-display:swap}
+/* Marale · página web V1.1 */
+@font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Aptos Narrow';src:url(fonts/aptosnarrow.woff2) format('woff2');font-display:block}
 :root{--osc:#1D120D;--crema:#F3F0ED;--arena:#E3DCD3;--cafe:#574337;--taupe:#B19D85;--oro:#B8955E;--txt:#3B2A20;--rot:#8A7158}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -69,7 +72,8 @@ section.sec{padding:110px 0}
 .grilla .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .grilla figure:hover img{transform:scale(1.03)}
 .grilla figcaption{padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.grilla figcaption b{font-family:'Luxiachy',serif;font-weight:400;font-size:26px;color:var(--osc)}
+.grilla figcaption{flex-direction:column;align-items:flex-start}
+.grilla figcaption b{font-family:'Luxiachy',serif;font-weight:400;font-size:22px;line-height:1.2;color:var(--osc)}
 .grilla figcaption span{font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
 .centro{text-align:center;margin-top:56px}
 .mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
@@ -79,11 +83,11 @@ section.sec{padding:110px 0}
 .boutiques{background:var(--osc);color:var(--crema)}
 .boutiques h2,.boutiques h3{color:var(--crema)}.boutiques .rotulo{color:var(--oro)}
 .boutiques .intro{max-width:680px;color:var(--arena);margin:20px 0 52px}
-.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.modos>div{border:1px solid var(--cafe);padding:36px}
-.modos .n{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--oro);margin:0 0 6px}
-.modos h3{font-size:36px;margin-bottom:14px}.modos p{margin:0;color:var(--arena);font-size:18px}
+.boutiques h2.ancho2{font-family:'Corbert Wide',sans-serif;font-size:clamp(26px,3.4vw,42px);letter-spacing:.06em;line-height:1.25;text-transform:uppercase}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tira div{aspect-ratio:4/5;overflow:hidden}.tira img{width:100%;height:100%;object-fit:cover}
 .acciones{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
+.iguales .btn{flex:0 0 320px;text-align:center}
 .contacto{display:flex;flex-wrap:wrap;gap:64px}
 .contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
 form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -110,7 +114,8 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
  .portada .izq{padding:56px 24px}.portada .der2{min-height:460px}
  section.sec{padding:64px 0}.atelier{gap:36px}
  form{grid-template-columns:1fr}
- .modos>div{padding:24px}.btn{width:100%;text-align:center}
+ .tira{grid-template-columns:repeat(2,minmax(0,1fr))}.tira div:nth-child(3){display:none}
+ .btn{width:100%;text-align:center}.iguales .btn{flex:1 1 100%}
 }
 </style>
 </head>
@@ -122,7 +127,7 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <div class="enlaces" onclick="cerrar()">
 <a href="#atelier" data-es="ATELIER" data-en="ATELIER">ATELIER</a>
 <a href="#piezas" data-es="PIEZAS" data-en="PIECES">PIEZAS</a>
-<a href="#materiales" data-es="MATERIALES" data-en="MATERIALS">MATERIALES</a>
+<a href="#materiales" data-es="HECHO A MANO" data-en="HANDMADE">HECHO A MANO</a>
 <a href="#boutiques" data-es="BOUTIQUES" data-en="BOUTIQUES">BOUTIQUES</a>
 <a href="#contacto" data-es="CONTACTO" data-en="CONTACT">CONTACTO</a>
 </div>
@@ -169,33 +174,35 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <p class="nota" data-es="Las piezas disponibles hoy, con su precio, se ven en el portal de clientes." data-en="Today’s available pieces, with prices, are in the client portal.">Las piezas disponibles hoy, con su precio, se ven en el portal de clientes.</p>
 </div>
 <div class="grilla">
-<figure><div class="f"><img src="img/p1069.jpg" alt="Pieza 1069" loading="lazy"></div><figcaption><b data-es="Pieza 1069" data-en="Piece 1069">Pieza 1069</b><span>CUERO · CROCHET</span></figcaption></figure>
-<figure><div class="f" style="background:#fff"><img src="img/p1070.jpg" alt="Pieza 1070" loading="lazy"></div><figcaption><b data-es="Pieza 1070" data-en="Piece 1070">Pieza 1070</b><span>CUERO · CROCHET</span></figcaption></figure>
-<figure><div class="f"><img src="img/p1040.jpg" alt="Pieza 1040" loading="lazy"></div><figcaption><b data-es="Pieza 1040" data-en="Piece 1040">Pieza 1040</b><span>CUERO · CROCHET</span></figcaption></figure>
-<figure><div class="f"><img src="img/p1044.jpg" alt="Pieza 1044" loading="lazy"></div><figcaption><b data-es="Pieza 1044" data-en="Piece 1044">Pieza 1044</b><span>CUERO · CROCHET</span></figcaption></figure>
+<figure><div class="f"><img src="img/p1069.jpg" alt="Pieza 1069" loading="lazy"></div><figcaption><b data-es="Top halter de cuero gris con crochet en rombos" data-en="Grey leather halter top with diamond crochet">Top halter de cuero gris con crochet en rombos</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><div class="f" style="background:#fff"><img src="img/p1070.jpg" alt="Pieza 1070" loading="lazy"></div><figcaption><b data-es="Top halter de cuero y crochet en tonos baya" data-en="Leather and crochet halter top in berry tones">Top halter de cuero y crochet en tonos baya</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><div class="f"><img src="img/p1040.jpg" alt="Pieza 1040" loading="lazy"></div><figcaption><b data-es="Top halter de cuero camel con crochet" data-en="Camel leather halter top with crochet">Top halter de cuero camel con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><div class="f"><img src="img/p1044.jpg" alt="Pieza 1044" loading="lazy"></div><figcaption><b data-es="Top halter de cuero verde oliva con crochet" data-en="Olive leather halter top with crochet">Top halter de cuero verde oliva con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 </div>
 <div class="centro"><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
 </div></section>
 
 <section class="sec" id="materiales"><div class="cont">
-<p class="rotulo" style="text-align:center" data-es="Materiales" data-en="Materials">Materiales</p>
-<h2 style="text-align:center;margin-bottom:56px" data-es="Tres oficios en una pieza" data-en="Three crafts in one piece">Tres oficios en una pieza</h2>
+<p class="rotulo" style="text-align:center" data-es="Materiales y técnicas" data-en="Materials and techniques">Materiales y técnicas</p>
+<h2 style="text-align:center;margin-bottom:18px" data-es="Hecho a mano, pieza por pieza" data-en="Handmade, piece by piece">Hecho a mano, pieza por pieza</h2>
+<p style="text-align:center;max-width:640px;margin:0 auto 56px;color:var(--cafe)" data-es="Materiales nobles y técnicas artesanales. Nada se hace en serie: cada pieza tiene su historia." data-en="Noble materials and artisanal techniques. Nothing is mass-made: every piece has its own story.">Materiales nobles y técnicas artesanales. Nada se hace en serie: cada pieza tiene su historia.</p>
 <div class="mat">
-<div><div class="f"><img src="img/sienna.jpg" alt="Cuero" loading="lazy"></div><h3 data-es="CUERO" data-en="LEATHER">CUERO</h3><p data-es="Pieles seleccionadas, cortadas a mano con moldes propios del taller." data-en="Selected hides, hand-cut with our own workshop patterns.">Pieles seleccionadas, cortadas a mano con moldes propios del taller.</p></div>
-<div><div class="f"><img src="img/austral3.jpg" alt="Gamuza" loading="lazy"></div><h3 data-es="GAMUZA" data-en="SUEDE">GAMUZA</h3><p data-es="Color y textura suave para piezas con presencia." data-en="Color and soft texture for pieces with presence.">Color y textura suave para piezas con presencia.</p></div>
-<div><div class="f"><img src="img/serena3.jpg" alt="Crochet" loading="lazy"></div><h3>CROCHET</h3><p data-es="Uniones y bordes tejidos a mano que hacen cada pieza irrepetible." data-en="Hand-crocheted joins and edges make every piece unrepeatable.">Uniones y bordes tejidos a mano que hacen cada pieza irrepetible.</p></div>
+<div><div class="f"><img src="img/cuero.jpg" alt="Cuero" loading="lazy"></div><h3 data-es="CUERO · MATERIAL" data-en="LEATHER · MATERIAL">CUERO · MATERIAL</h3><p data-es="Pieles seleccionadas, cortadas a mano con moldes propios del taller." data-en="Selected hides, hand-cut with our own workshop patterns.">Pieles seleccionadas, cortadas a mano con moldes propios del taller.</p></div>
+<div><div class="f"><img src="img/austral3.jpg" alt="Gamuza" loading="lazy"></div><h3 data-es="GAMUZA · MATERIAL" data-en="SUEDE · MATERIAL">GAMUZA · MATERIAL</h3><p data-es="Color y textura suave para piezas con presencia." data-en="Color and soft texture for pieces with presence.">Color y textura suave para piezas con presencia.</p></div>
+<div><div class="f"><img src="img/serena3.jpg" alt="Crochet" loading="lazy"></div><h3 data-es="CROCHET · TÉCNICA" data-en="CROCHET · TECHNIQUE">CROCHET · TÉCNICA</h3><p data-es="Tejido a mano, punto a punto: une las piezas de cuero y hace cada top irrepetible." data-en="Crocheted by hand, stitch by stitch: it joins the leather and makes every top unrepeatable.">Tejido a mano, punto a punto: une las piezas de cuero y hace cada top irrepetible.</p></div>
 </div>
 </div></section>
 
 <section class="sec boutiques" id="boutiques"><div class="cont">
 <p class="rotulo" data-es="Para boutiques" data-en="For boutiques">Para boutiques</p>
-<h2 data-es="Lleva Marale a tu boutique" data-en="Bring Marale to your boutique">Lleva Marale a tu boutique</h2>
-<p class="intro" data-es="Trabajamos con boutiques seleccionadas. Un solo precio por pieza y dos formas de trabajar." data-en="We work with selected boutiques. One price per piece and two ways to work together.">Trabajamos con boutiques seleccionadas. Un solo precio por pieza y dos formas de trabajar.</p>
-<div class="modos">
-<div><p class="n">01</p><h3 data-es="Compra" data-en="Purchase">Compra</h3><p data-es="Haces tu orden al precio del catálogo y pagas con crédito comercial. Te damos un precio sugerido de venta al público; el precio final lo decides tú." data-en="Order at catalog price with trade credit. We suggest a retail price; the final price is yours to set.">Haces tu orden al precio del catálogo y pagas con crédito comercial. Te damos un precio sugerido de venta al público; el precio final lo decides tú.</p></div>
-<div><p class="n">02</p><h3 data-es="Consignación" data-en="Consignment">Consignación</h3><p data-es="Para boutiques nuevas durante su primer año. Mismo precio; las piezas se entregan identificadas y facturamos solo lo vendido." data-en="For new boutiques during their first year. Same price; pieces are delivered identified and we invoice only what sells.">Para boutiques nuevas durante su primer año. Mismo precio; las piezas se entregan identificadas y facturamos solo lo vendido.</p></div>
+<h2 class="ancho2" data-es="Lleva Marale a tu boutique" data-en="Bring Marale to your boutique">Lleva Marale a tu boutique</h2>
+<p class="intro" data-es="Trabajamos con boutiques seleccionadas en todo el mundo." data-en="We work with selected boutiques around the world.">Trabajamos con boutiques seleccionadas en todo el mundo.</p>
+<div class="tira">
+<div><img src="img/serena.jpg" alt="Top Serena de cuero y crochet" loading="lazy"></div>
+<div><img src="img/austral.jpg" alt="Top Austral de gamuza" loading="lazy"></div>
+<div><img src="img/sienna.jpg" alt="Top Sienna de cuero y crochet" loading="lazy"></div>
 </div>
-<div class="acciones">
+<div class="acciones iguales">
 <a class="btn b-oro" href="#contacto" data-es="Quiero ser boutique Marale" data-en="Become a Marale boutique">Quiero ser boutique Marale</a>
 <a class="btn b-linea-c portal" href="#contacto" data-es="Ya soy cliente · entrar al portal" data-en="Already a client · enter the portal">Ya soy cliente · entrar al portal</a>
 </div>
