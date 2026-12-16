@@ -1,4 +1,4 @@
-/* Marale · página web V1.5 · estilos comunes (index.html y galeria.html) */
+/* Marale · página web V1.6 · estilos comunes (index.html y galeria.html) */
 @font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Jost';src:url(fonts/jost.woff2) format('woff2');font-weight:100 900;font-display:block}
@@ -146,3 +146,12 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
  .caja img{max-width:100vw;max-height:calc(100vh - 140px)}
  .caja .ant,.caja .sig{top:auto;bottom:6px;transform:none}
 }
+/* V1.6 quiénes somos y material */
+.atelier .lead{font-size:22px;color:var(--osc);line-height:1.55}
+.atelier.inv{flex-direction:row-reverse}
+.material{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.material .texto{flex:1 1 420px}.material h2{margin-bottom:28px}
+.material .cita{font-family:'Luxiachy',serif;font-size:34px;line-height:1.2;color:var(--osc);margin-top:40px}
+.fotos2{flex:1 1 520px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fotos2 img{width:100%;aspect-ratio:2/3;object-fit:cover}
+#material{background:var(--arena)}
