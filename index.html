@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/corbert.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Marale · página web V1.3 */
+/* Marale · página web V1.4 */
 @font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Jost';src:url(fonts/jost.woff2) format('woff2');font-weight:100 900;font-display:block}
@@ -67,6 +67,12 @@ section.sec{padding:110px 0}
 .piezas{background:#FBF9F7;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena)}
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
 .cab p.nota{margin:0;max-width:380px;font-size:17px;color:var(--cafe)}
+.collage{columns:3 300px;column-gap:20px}
+.collage figure{margin:0 0 20px;break-inside:avoid;position:relative;overflow:hidden}
+.collage img{width:100%;height:auto;transition:transform .8s}
+.collage figure:hover img{transform:scale(1.03)}
+.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(to top,rgba(29,18,13,.75),rgba(29,18,13,0));color:var(--crema);font-family:'Luxiachy',serif;font-size:21px;line-height:1.2}
+.collage figcaption span{display:block;font-family:'Corbert Wide',sans-serif;font-size:9px;letter-spacing:.25em;margin-top:6px;color:var(--arena)}
 .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
 .grilla figure{margin:0}
 .grilla .f{aspect-ratio:4/5;overflow:hidden;background:var(--arena)}
@@ -180,11 +186,14 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <div><p class="rotulo" data-es="Piezas" data-en="Pieces">Piezas</p><h2 data-es="Algunas de nuestras piezas" data-en="Some of our pieces">Algunas de nuestras piezas</h2></div>
 <p class="nota" data-es="Las piezas disponibles hoy, con su precio, se ven en el portal de clientes." data-en="Today’s available pieces, with prices, are in the client portal.">Las piezas disponibles hoy, con su precio, se ven en el portal de clientes.</p>
 </div>
-<div class="grilla">
-<figure><div class="f"><img src="img/p1069.jpg" alt="Pieza 1069" loading="lazy"></div><figcaption><b data-es="Top halter de cuero gris con crochet en rombos" data-en="Grey leather halter top with diamond crochet">Top halter de cuero gris con crochet en rombos</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
-<figure><div class="f" style="background:#fff"><img src="img/p1070.jpg" alt="Pieza 1070" loading="lazy"></div><figcaption><b data-es="Top halter de cuero y crochet en tonos baya" data-en="Leather and crochet halter top in berry tones">Top halter de cuero y crochet en tonos baya</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
-<figure><div class="f"><img src="img/p1040.jpg" alt="Pieza 1040" loading="lazy"></div><figcaption><b data-es="Top halter de cuero camel con crochet" data-en="Camel leather halter top with crochet">Top halter de cuero camel con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
-<figure><div class="f"><img src="img/p1044.jpg" alt="Pieza 1044" loading="lazy"></div><figcaption><b data-es="Top halter de cuero verde oliva con crochet" data-en="Olive leather halter top with crochet">Top halter de cuero verde oliva con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<div class="collage">
+<figure><img src="img/web-5359.jpg" alt="Top halter de cuero en rombos rojo, negro y crema" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero en rombos rojo, negro y crema" data-en="Leather halter top in red, black and cream diamonds">Top halter de cuero en rombos rojo, negro y crema</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5170.jpg" alt="Top halter de cuero camel con crochet" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero camel con crochet" data-en="Camel leather halter top with crochet">Top halter de cuero camel con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5222.jpg" alt="Top halter de gamuza negra con tachas" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de gamuza negra con tachas" data-en="Black suede halter top with studs">Top halter de gamuza negra con tachas</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5339.jpg" alt="Top halter de cuero en rombos negro y crema" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero en rombos negro y crema" data-en="Black and cream diamond leather halter top">Top halter de cuero en rombos negro y crema</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5244.jpg" alt="Tops de cuero y crochet" loading="lazy"><figcaption><b style="font-weight:400" data-es="Tops de cuero y crochet" data-en="Leather and crochet tops">Tops de cuero y crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5202.jpg" alt="Top halter de cuero camel" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero camel" data-en="Camel leather halter top">Top halter de cuero camel</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-5257.jpg" alt="Top de cuero en rombos con chaqueta" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top de cuero en rombos con chaqueta" data-en="Diamond leather top with jacket">Top de cuero en rombos con chaqueta</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 </div>
 <div class="centro"><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
 </div></section>
