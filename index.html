@@ -12,126 +12,7 @@
 <link rel="preload" href="fonts/luxiachy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/corbert.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Marale · página web V1.4 */
-@font-face{font-family:'Luxiachy';src:url(fonts/luxiachy.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Corbert Wide';src:url(fonts/corbert.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Jost';src:url(fonts/jost.woff2) format('woff2');font-weight:100 900;font-display:block}
-:root{--osc:#1D120D;--crema:#F3F0ED;--arena:#E3DCD3;--cafe:#574337;--taupe:#B19D85;--oro:#B8955E;--txt:#3B2A20;--rot:#8A7158}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--crema);color:var(--txt);font-family:'Jost',system-ui,sans-serif;font-weight:350;font-size:18px;line-height:1.65}
-img{display:block;max-width:100%}
-a{color:var(--cafe)}a:hover{color:var(--osc)}
-.cont{max-width:1280px;margin:0 auto;padding:0 40px}
-.rotulo{font-family:'Corbert Wide',sans-serif;font-size:12px;letter-spacing:.35em;color:var(--rot);margin:0 0 14px;text-transform:uppercase}
-h1,h2,h3{font-family:'Luxiachy',serif;font-weight:400;color:var(--osc);margin:0}
-h2{font-size:clamp(38px,5vw,56px);line-height:1.05}
-.btn{display:inline-block;text-decoration:none;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em;padding:16px 26px;border:1px solid transparent;cursor:pointer;text-transform:uppercase;transition:opacity .2s}
-.btn:hover{opacity:.88}
-.b-oro{background:var(--oro);color:var(--osc)}.b-oro:hover{color:var(--osc)}
-.b-osc{background:var(--osc);color:var(--crema)}.b-osc:hover{color:var(--crema)}
-.b-linea-c{border-color:var(--arena);color:var(--crema)}.b-linea-c:hover{color:var(--crema)}
-.b-linea-o{border-color:var(--osc);color:var(--osc)}
-/* menú */
-header{position:sticky;top:0;z-index:20;background:rgba(243,240,237,.97);border-bottom:1px solid var(--arena)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:20px}
-.logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
-.logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:54px;color:var(--osc)}
-.logo span{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.45em;margin-top:6px;color:var(--osc)}
-.enlaces{display:flex;gap:26px;white-space:nowrap;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
-.enlaces a{text-decoration:none}
-.der{display:flex;align-items:center;gap:14px;white-space:nowrap}
-.idioma{background:none;border:0;cursor:pointer;font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--cafe);padding:10px 4px}
-.idioma b{color:var(--osc)}
-.acceso{display:inline-flex;align-items:center;gap:10px;padding:14px 20px}
-.ig{color:var(--osc);display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px}.ig:hover{color:var(--oro)}
-.hamb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:0}
-/* portada */
-.portada{display:flex;flex-wrap:wrap;min-height:max(420px,calc(100vh - 215px))}
-.portada .izq{flex:1 1 520px;display:flex;align-items:center;padding:32px 56px;background:var(--osc) url(img/cuero.jpg) right center/cover no-repeat}
-.portada .izq>div{max-width:520px}
-.portada h1{color:var(--crema);font-size:clamp(44px,5vw,68px);line-height:1.02}
-.portada .acciones .btn{padding:14px 20px}
-.portada p.txt{color:var(--arena);font-size:18px;margin:18px 0 26px}
-.portada .der2{flex:1 1 460px;min-height:420px;position:relative;overflow:hidden}
-.portada .der2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.portada .firma{position:absolute;right:28px;bottom:24px;font-family:'Luxiachy',serif;font-size:22px;color:var(--crema);text-shadow:0 1px 8px rgba(29,18,13,.8)}
-.ideas{background:var(--arena)}
-.ideas .cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;text-align:center;padding-top:22px;padding-bottom:22px}
-.ideas h3{font-size:26px}.ideas p{margin:2px 0 0;font-size:15px;color:var(--cafe)}
-section.sec{padding:110px 0}
-.atelier{display:flex;flex-wrap:wrap;gap:72px;align-items:center}
-.atelier .foto{flex:1 1 380px;aspect-ratio:4/5;overflow:hidden}
-.atelier .foto img{width:100%;height:100%;object-fit:cover}
-.atelier .texto{flex:1 1 420px}.atelier h2{margin-bottom:28px}
-.piezas{background:#FBF9F7;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena)}
-.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
-.cab p.nota{margin:0;max-width:380px;font-size:17px;color:var(--cafe)}
-.collage{columns:3 300px;column-gap:20px}
-.collage figure{margin:0 0 20px;break-inside:avoid;position:relative;overflow:hidden}
-.collage img{width:100%;height:auto;transition:transform .8s}
-.collage figure:hover img{transform:scale(1.03)}
-.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(to top,rgba(29,18,13,.75),rgba(29,18,13,0));color:var(--crema);font-family:'Luxiachy',serif;font-size:21px;line-height:1.2}
-.collage figcaption span{display:block;font-family:'Corbert Wide',sans-serif;font-size:9px;letter-spacing:.25em;margin-top:6px;color:var(--arena)}
-.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
-.grilla figure{margin:0}
-.grilla .f{aspect-ratio:4/5;overflow:hidden;background:var(--arena)}
-.grilla .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.grilla figure:hover img{transform:scale(1.03)}
-.grilla figcaption{padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.grilla figcaption{flex-direction:column;align-items:flex-start}
-.grilla figcaption b{font-family:'Luxiachy',serif;font-weight:400;font-size:22px;line-height:1.2;color:var(--osc)}
-.grilla figcaption span{font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
-.centro{text-align:center;margin-top:56px}
-.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
-.mat .f{aspect-ratio:1/1;overflow:hidden}.mat .f img{width:100%;height:100%;object-fit:cover}
-.mat h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:22px 0 8px}
-.mat p{margin:0;font-size:18px;color:var(--cafe)}
-.subt{font-family:'Corbert Wide',sans-serif;font-size:13px;letter-spacing:.3em;color:var(--osc);margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--arena)}
-.tec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:72px}
-.tec>div{display:flex;gap:24px;align-items:center}
-.tec .f{flex:0 0 46%;aspect-ratio:1/1;overflow:hidden}.tec .f img{width:100%;height:100%;object-fit:cover}
-.tec h3{font-family:'Corbert Wide',sans-serif;font-size:15px;letter-spacing:.25em;margin:0 0 10px}
-.tec p{margin:0;font-size:18px;color:var(--cafe)}
-.boutiques{background:var(--osc);color:var(--crema)}
-.boutiques h2,.boutiques h3{color:var(--crema)}.boutiques .rotulo{color:var(--oro)}
-.boutiques .intro{max-width:680px;color:var(--arena);margin:20px 0 52px}
-.boutiques h2.ancho2{font-family:'Corbert Wide',sans-serif;font-size:clamp(26px,3.4vw,42px);letter-spacing:.06em;line-height:1.25;text-transform:uppercase}
-.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tira div{aspect-ratio:4/5;overflow:hidden}.tira img{width:100%;height:100%;object-fit:cover}
-.acciones{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
-.iguales .btn{flex:0 0 320px;text-align:center}
-.contacto{display:flex;flex-wrap:wrap;gap:64px}
-.contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
-form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-label{display:flex;flex-direction:column;gap:6px;font-family:'Corbert Wide',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
-input,textarea{font-family:'Jost',sans-serif;font-weight:350;font-size:17px;letter-spacing:0;padding:12px;border:1px solid var(--taupe);background:#FBF9F7;color:var(--txt)}
-input:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
-.ancho{grid-column:1/-1}
-footer{background:var(--arena)}
-footer .cont{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:36px;padding-bottom:36px}
-footer b{font-family:'Luxiachy',serif;font-weight:400;font-size:30px;color:var(--osc)}
-footer span{font-size:15px;color:var(--cafe)}
-footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2em}
-/* celular */
-@media (max-width:1180px){
- .enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;gap:0;border-bottom:1px solid var(--arena)}
- .enlaces a{padding:18px 24px;border-top:1px solid var(--arena)}
- header.abierto .enlaces{display:flex}
- .hamb{display:block}
- .acceso .txt-acc{display:none}.acceso{padding:13px}
-}
-@media (max-width:640px){
- body{font-size:18px}.cont{padding:0 22px}
- .logo b{font-size:40px}.logo span{font-size:9px}
- .portada .izq{padding:56px 24px}.portada .der2{min-height:460px}
- section.sec{padding:64px 0}.atelier{gap:36px}
- form{grid-template-columns:1fr}
- .tira{grid-template-columns:repeat(2,minmax(0,1fr))}.tira div:nth-child(3){display:none}
- .btn{width:100%;text-align:center}.iguales .btn{flex:1 1 100%}
-}
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <header id="cab">
@@ -141,6 +22,7 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <div class="enlaces" onclick="cerrar()">
 <a href="#atelier" data-es="ATELIER" data-en="ATELIER">ATELIER</a>
 <a href="#piezas" data-es="PIEZAS" data-en="PIECES">PIEZAS</a>
+<a href="galeria.html" data-es="GALERÍA" data-en="GALLERY">GALERÍA</a>
 <a href="#materiales" data-es="HECHO A MANO" data-en="HANDMADE">HECHO A MANO</a>
 <a href="#boutiques" data-es="BOUTIQUES" data-en="BOUTIQUES">BOUTIQUES</a>
 <a href="#contacto" data-es="CONTACTO" data-en="CONTACT">CONTACTO</a>
@@ -191,13 +73,15 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <div class="collage">
 <figure><img src="img/web-5359.jpg" alt="Top halter de cuero en rombos rojo, negro y crema" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero en rombos rojo, negro y crema" data-en="Leather halter top in red, black and cream diamonds">Top halter de cuero en rombos rojo, negro y crema</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5170.jpg" alt="Top halter de cuero camel con crochet" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero camel con crochet" data-en="Camel leather halter top with crochet">Top halter de cuero camel con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-07547.jpg" alt="Detalle de cuero dorado unido con crochet" loading="lazy"><figcaption><b style="font-weight:400" data-es="Detalle de cuero dorado unido con crochet" data-en="Golden leather joined with crochet, detail">Detalle de cuero dorado unido con crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5222.jpg" alt="Top halter de gamuza negra con tachas" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de gamuza negra con tachas" data-en="Black suede halter top with studs">Top halter de gamuza negra con tachas</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5339.jpg" alt="Top halter de cuero en rombos negro y crema" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero en rombos negro y crema" data-en="Black and cream diamond leather halter top">Top halter de cuero en rombos negro y crema</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5244.jpg" alt="Tops de cuero y crochet" loading="lazy"><figcaption><b style="font-weight:400" data-es="Tops de cuero y crochet" data-en="Leather and crochet tops">Tops de cuero y crochet</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5202.jpg" alt="Top halter de cuero camel" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero camel" data-en="Camel leather halter top">Top halter de cuero camel</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
+<figure><img src="img/web-r1.jpg" alt="Top halter de cuero rojo en rombos" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top halter de cuero rojo en rombos" data-en="Red diamond leather halter top">Top halter de cuero rojo en rombos</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 <figure><img src="img/web-5257.jpg" alt="Top de cuero en rombos con chaqueta" loading="lazy"><figcaption><b style="font-weight:400" data-es="Top de cuero en rombos con chaqueta" data-en="Diamond leather top with jacket">Top de cuero en rombos con chaqueta</b><span data-es="PIEZA ÚNICA" data-en="ONE OF A KIND">PIEZA ÚNICA</span></figcaption></figure>
 </div>
-<div class="centro"><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
+<div class="centro acciones" style="justify-content:center"><a class="btn b-osc" href="galeria.html" data-es="Ver la galería completa" data-en="See the full gallery">Ver la galería completa</a><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
 </div></section>
 
 <section class="sec" id="materiales"><div class="cont">
@@ -257,23 +141,8 @@ footer a{font-family:'Corbert Wide',sans-serif;font-size:11px;letter-spacing:.2e
 <span style="display:flex;gap:28px;align-items:center"><a class="ig" href="https://instagram.com/marale.atelier" target="_blank" rel="noopener" style="display:inline-flex;gap:8px;align-items:center;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@marale.atelier</a><a class="portal" href="#contacto" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</a></span>
 </div></footer>
 
+<script src="comun.js"></script>
 <script>
-/* ===== AJUSTES (lo único que se cambia a mano) ===== */
-// Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
-var PORTAL_URL = 'https://script.google.com/macros/s/AKfycbzxwPooQ1sxNlZEyZf-bldH7tVaPmbnX8NFg0BTQqTuYjIRLjcK6uSWPsD68MDydlJA/exec';
-var CORREO = 'info@maraleatelier.com';
-/* =================================================== */
-if (PORTAL_URL) document.querySelectorAll('a.portal').forEach(function(a){ a.href = PORTAL_URL; a.target = '_blank'; a.rel = 'noopener'; });
-document.getElementById('anio').textContent = new Date().getFullYear();
-var lg = 'es';
-function idioma(){
-  lg = lg === 'es' ? 'en' : 'es';
-  document.documentElement.lang = lg;
-  document.querySelectorAll('[data-' + lg + ']').forEach(function(el){ el.textContent = el.getAttribute('data-' + lg); });
-  document.getElementById('lgES').innerHTML = lg === 'es' ? '<b>ES</b> · EN' : 'ES · <b>EN</b>';
-}
-function menu(){ var h = document.getElementById('cab'); var ab = h.classList.toggle('abierto'); h.querySelector('.hamb').setAttribute('aria-expanded', ab); }
-function cerrar(){ document.getElementById('cab').classList.remove('abierto'); }
 function enviar(e){
   e.preventDefault();
   var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
