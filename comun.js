@@ -1,7 +1,7 @@
 /* Marale · página web V1.5 · código común (index.html y galeria.html) */
 /* ===== AJUSTES (lo único que se cambia a mano) ===== */
 // Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
-var PORTAL_URL = 'https://script.google.com/macros/s/AKfycbzxwPooQ1sxNlZEyZf-bldH7tVaPmbnX8NFg0BTQqTuYjIRLjcK6uSWPsD68MDydlJA/exec';
+var PORTAL_URL = 'https://maraleatelier.com/portal/';
 var CORREO = 'info@maraleatelier.com';
 /* =================================================== */
 if (PORTAL_URL) document.querySelectorAll('a.portal').forEach(function(a){ a.href = PORTAL_URL; a.target = '_blank'; a.rel = 'noopener'; });
