@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Google Analytics (visitas) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMFXJPSGWP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BMFXJPSGWP');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marale Atelier · Leather · Natural Luxury</title>
@@ -182,6 +185,7 @@
 <script src="comun.js"></script>
 <script>
 function enviar(e){
+  if (window.gtag) gtag('event', 'enviar_formulario');
   e.preventDefault();
   var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
   var asunto = 'Web Marale · ' + v('boutique');

@@ -1,4 +1,4 @@
-/* Marale · página web V1.7 · código común (index.html y galeria.html) */
+/* Marale · página web V1.8 · código común (index.html y galeria.html) */
 /* ===== AJUSTES (lo único que se cambia a mano) ===== */
 // Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
 var PORTAL_URL = 'https://maraleatelier.com/portal/';
@@ -36,3 +36,13 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     dest.scrollIntoView({behavior: 'smooth'});
   });
 })();
+/* Google Analytics: cuenta clics importantes (se ven en Analytics › Informes › Eventos). */
+document.addEventListener('click', function(e){
+  if (!window.gtag || !e.target.closest) return;
+  var a = e.target.closest('a'); if (!a) return;
+  var ev = a.classList.contains('portal') ? 'acceso_clientes'
+    : /boutique/i.test(a.getAttribute('data-es') || '') ? 'quiero_boutique'
+    : a.classList.contains('ig') ? 'instagram'
+    : /galeria\.html/.test(a.getAttribute('href') || '') ? 'ver_galeria' : '';
+  if (ev) gtag('event', ev);
+}, true);
