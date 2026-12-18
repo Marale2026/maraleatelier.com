@@ -127,6 +127,7 @@ var caja = document.getElementById('caja'), cajaImg = document.getElementById('c
 function abrir(i){ actual = i; mostrar(); caja.classList.add('abierta'); document.body.style.overflow = 'hidden'; caja.querySelector('.x').focus(); }
 function mostrar(){
   var f = FOTOS[actual]; cajaImg.src = 'galeria/g/' + f.id + '.jpg'; cajaImg.alt = f.alt;
+  if (window.gtag) gtag('event', 'select_content', { content_type: 'foto', content_id: f.id });
   document.getElementById('cajaNum').textContent = (actual + 1) + ' / ' + FOTOS.length;
   [actual - 1, actual + 1].forEach(function(j){ if (FOTOS[j]) (new Image()).src = 'galeria/g/' + FOTOS[j].id + '.jpg'; });
 }
