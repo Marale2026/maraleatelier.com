@@ -1,4 +1,4 @@
-/* Marale · página web V1.5 · código común (index.html y galeria.html) */
+/* Marale · página web V1.7 · código común (index.html y galeria.html) */
 /* ===== AJUSTES (lo único que se cambia a mano) ===== */
 // Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
 var PORTAL_URL = 'https://maraleatelier.com/portal/';
@@ -19,3 +19,20 @@ function idioma(){ ponerIdioma(lg === 'es' ? 'en' : 'es'); }
 try { if (localStorage.getItem('marale.lg') === 'en') ponerIdioma('en'); } catch (e) {}
 function menu(){ var h = document.getElementById('cab'); var ab = h.classList.toggle('abierto'); h.querySelector('.hamb').setAttribute('aria-expanded', ab); }
 function cerrar(){ document.getElementById('cab').classList.remove('abierto'); }
+/* Al cargar o recargar, la página empieza arriba (no recuerda dónde quedó ni salta a un #ancla viejo).
+   Los enlaces del menú siguen bajando a su sección, pero sin dejar el #ancla en la dirección. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(function(){
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (location.hash && nav.type !== 'navigate') { history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); }
+  else if (location.hash) { setTimeout(function(){ history.replaceState(null, '', location.pathname + location.search); }, 50); }
+  else window.scrollTo(0, 0);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var dest = document.getElementById(a.getAttribute('href').slice(1));
+    if (!dest) return;
+    e.preventDefault();
+    dest.scrollIntoView({behavior: 'smooth'});
+  });
+})();
