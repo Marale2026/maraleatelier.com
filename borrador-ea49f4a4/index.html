@@ -39,6 +39,7 @@
 <div class="enlaces" onclick="cerrar()">
 <a href="#atelier" data-es="ATELIER" data-en="ATELIER">ATELIER</a>
 <a href="#piezas" data-es="PIEZAS" data-en="PIECES">PIEZAS</a>
+<a href="#looks" data-es="LOOKS" data-en="LOOKS">LOOKS</a>
 <a href="galeria.html" data-es="GALERÍA" data-en="GALLERY">GALERÍA</a>
 <a href="#materiales" data-es="HECHO A MANO" data-en="HANDMADE">HECHO A MANO</a>
 <a href="#boutiques" data-es="BOUTIQUES" data-en="BOUTIQUES">BOUTIQUES</a>
@@ -110,6 +111,25 @@
 </div>
 <div class="centro acciones iguales2" style="justify-content:center"><a class="btn b-osc" href="galeria.html" data-es="Ver la galería completa" data-en="See the full gallery">Ver la galería completa</a><a class="btn b-linea-o portal" href="#contacto" data-es="Ver piezas disponibles · clientes" data-en="Available pieces · clients">Ver piezas disponibles · clientes</a></div>
 </div></section>
+
+<section class="sec looks" id="looks">
+<div class="cont cab-looks"><p class="rotulo" data-es="Looks" data-en="Looks">Looks</p><h2 data-es="Tus looks con Marale" data-en="Your looks with Marale">Tus looks con Marale</h2>
+<p class="nota" data-es="Un top de cuero o crochet cambia todo el look: con pantalón ancho, shorts, falda o jeans." data-en="A leather or crochet top changes the whole look: with wide-leg pants, shorts, a skirt or jeans.">Un top de cuero o crochet cambia todo el look: con pantalón ancho, shorts, falda o jeans.</p></div>
+<div class="looks-marco">
+<div class="looks-pista" id="looksPista">
+<figure class="look" data-es="Top camel con pantalón ancho" data-en="Camel top with wide-leg pants"><img src="galeria/m/mg5170.jpg" alt="Look Marale: top camel con pantalón ancho" loading="lazy"></figure>
+<figure class="look" data-es="Rombos con shorts y botas" data-en="Diamonds with shorts and boots"><img src="galeria/m/mg5339.jpg" alt="Look Marale: rombos con shorts y botas" loading="lazy"></figure>
+<figure class="look" data-es="Arena con shorts negros" data-en="Sand with black shorts"><img src="galeria/m/mg5272.jpg" alt="Look Marale: arena con shorts negros" loading="lazy"></figure>
+<figure class="look" data-es="Gamuza negra con pantalón claro" data-en="Black suede with light pants"><img src="galeria/m/mg5222.jpg" alt="Look Marale: gamuza negra con pantalón claro" loading="lazy"></figure>
+<figure class="look" data-es="Con chaqueta y botas altas" data-en="With a jacket and tall boots"><img src="galeria/m/mg5292.jpg" alt="Look Marale: con chaqueta y botas altas" loading="lazy"></figure>
+<figure class="look" data-es="Rombos con falda negra" data-en="Diamonds with a black skirt"><img src="galeria/m/mg5257.jpg" alt="Look Marale: rombos con falda negra" loading="lazy"></figure>
+<figure class="look" data-es="Paseo por el Casco Viejo" data-en="A walk through Casco Viejo"><img src="galeria/m/mg5202.jpg" alt="Look Marale: paseo por el casco viejo" loading="lazy"></figure>
+<figure class="look" data-es="Arena con botas altas" data-en="Sand with tall boots"><img src="galeria/m/mg5268.jpg" alt="Look Marale: arena con botas altas" loading="lazy"></figure>
+</div>
+</div>
+<p class="looks-nombre" id="looksNombre" aria-live="polite"></p>
+<div class="looks-nav"><button class="looks-fl izq" type="button" aria-label="Look anterior">‹</button><div class="looks-puntos" id="looksPuntos"></div><button class="looks-fl der" type="button" aria-label="Look siguiente">›</button></div>
+</section>
 
 <section class="sec" id="material"><div class="cont material">
 <div class="texto">
@@ -191,6 +211,34 @@ function enviar(e){
   window.location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
   return false;
 }
+</script>
+<script>
+/* Tus looks con Marale: carrusel (se desliza con el dedo, flechas, o tocando el look de al lado) */
+(function(){
+  var pista = document.getElementById('looksPista'); if (!pista) return;
+  var looks = [].slice.call(pista.querySelectorAll('.look')), nombre = document.getElementById('looksNombre'), puntos = document.getElementById('looksPuntos'), act = -1;
+  looks.forEach(function(l, i){
+    var p = document.createElement('button'); p.type = 'button'; p.setAttribute('aria-label', 'Look ' + (i + 1)); p.onclick = function(){ ir(i); }; puntos.appendChild(p);
+    l.addEventListener('click', function(){ if (i !== act) ir(i); });
+  });
+  function ir(i){ i = Math.max(0, Math.min(looks.length - 1, i)); var l = looks[i]; pista.scrollTo({ left: l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2, behavior: 'smooth' }); }
+  function marcar(){
+    var c = pista.scrollLeft + pista.clientWidth / 2, mejor = 0, d = 1e9;
+    looks.forEach(function(l, i){ var x = Math.abs(l.offsetLeft + l.offsetWidth / 2 - c); if (x < d) { d = x; mejor = i; } });
+    if (mejor === act) return; act = mejor;
+    looks.forEach(function(l, i){ l.classList.toggle('activo', i === act); });
+    [].forEach.call(puntos.children, function(p, i){ p.classList.toggle('activo', i === act); });
+    var lg = document.documentElement.lang === 'en' ? 'en' : 'es';
+    nombre.textContent = looks[act].getAttribute('data-' + lg);
+  }
+  var t = null; pista.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(marcar, 60); }, { passive: true });
+  document.querySelector('.looks-fl.izq').onclick = function(){ ir(act - 1); };
+  document.querySelector('.looks-fl.der').onclick = function(){ ir(act + 1); };
+  window.addEventListener('resize', function(){ ir(act); });
+  var antes = window.alCambiarIdioma; window.alCambiarIdioma = function(){ if (antes) antes(); var a = act; act = -1; marcar(); };
+  window.addEventListener('load', function(){ ir(Math.min(1, looks.length - 1)); setTimeout(marcar, 400); });
+  marcar();
+})();
 </script>
 </body>
 </html>
