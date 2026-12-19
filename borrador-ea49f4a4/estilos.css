@@ -176,3 +176,20 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
   .looks-pista{gap:14px;padding:10px 16vw}
   .look{flex-basis:68vw}
 }
+
+/* Looks como primera pantalla (borrador) */
+.looks.primero{padding:22px 0 40px}
+.looks.primero .cab-looks{margin-bottom:22px}
+.looks.primero .cab-looks h2{font-size:clamp(34px,4vw,48px)}
+.looks.primero .cab-looks .nota{margin-top:8px}
+.looks.primero .look{flex-basis:290px}
+.looks.primero .looks-pista{padding:6px calc(50% - 145px)}
+.looks.primero .looks-nombre{margin-top:16px}
+.looks-acc{margin-top:22px;gap:14px;flex-wrap:wrap}
+@media (max-width:760px){ .looks.primero .look{flex-basis:64vw} .looks.primero .looks-pista{padding:6px 18vw} .looks.primero .rotulo{letter-spacing:.2em} .looks.primero .cab-looks .nota{font-size:15px} }
+.gran-logo{display:flex;flex-direction:column;align-items:center;line-height:1;margin:0}
+.gran-logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:clamp(64px,7vw,96px);color:var(--osc)}
+.gran-logo span{font-family:'Syncopate',sans-serif;font-size:13px;letter-spacing:.5em;margin-top:10px;padding-left:.5em;color:var(--osc)}
+.looks.primero .frase{font-family:'Jost',sans-serif;font-weight:300;font-style:italic;font-size:19px;letter-spacing:.03em;color:var(--rot);margin:18px 0 0}
+.enlace-sutil{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--osc);text-decoration:none;border-bottom:1px solid var(--oro);padding-bottom:6px}
+@media (max-width:760px){ .gran-logo b{font-size:58px} .gran-logo span{font-size:11px} .looks.primero .frase{font-size:17px} }
