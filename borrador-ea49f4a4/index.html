@@ -55,8 +55,13 @@
 
 <main>
 <section class="looks primero" id="looks">
-<div class="cont cab-looks"><p class="gran-logo" aria-label="Marale Atelier"><b>Marale</b><span>ATELIER</span></p>
-<p class="frase" data-es="Cuero que se lleva a tu manera" data-en="Leather, worn your way">Cuero que se lleva a tu manera</p></div>
+<div class="looks-texto">
+<p class="rotulo" data-es="Tus looks con Marale" data-en="Your looks with Marale">Tus looks con Marale</p>
+<p class="frase-gr" data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p>
+<p class="frase" data-es="Cuero que se lleva a tu manera. Desliza para ver cómo llevarlo." data-en="Leather, worn your way. Swipe to see how to wear it.">Cuero que se lleva a tu manera. Desliza para ver cómo llevarlo.</p>
+<p class="looks-acc"><a class="enlace-sutil" href="#piezas" data-es="Descubre las piezas" data-en="Discover the pieces">Descubre las piezas</a></p>
+</div>
+<div class="looks-der">
 <div class="looks-marco">
 <div class="looks-pista" id="looksPista">
 <figure class="look" data-es="Knox · la pieza" data-en="Knox · the piece"><img src="looks/knox-p102901-01.jpg" alt="Top Knox de cuero, en maniquí invisible" loading="lazy"></figure>
@@ -66,7 +71,7 @@
 </div>
 <p class="looks-nombre" id="looksNombre" aria-live="polite"></p>
 <div class="looks-nav"><button class="looks-fl izq" type="button" aria-label="Look anterior">‹</button><div class="looks-puntos" id="looksPuntos"></div><button class="looks-fl der" type="button" aria-label="Look siguiente">›</button></div>
-<p class="centro looks-acc"><a class="enlace-sutil" href="#piezas" data-es="Descubre las piezas" data-en="Discover the pieces">Descubre las piezas</a></p>
+</div>
 </section>
 
 <section class="portada" id="inicio">
@@ -217,10 +222,11 @@ function enviar(e){
     var p = document.createElement('button'); p.type = 'button'; p.setAttribute('aria-label', 'Look ' + (i + 1)); p.onclick = function(){ ir(i); }; puntos.appendChild(p);
     l.addEventListener('click', function(){ if (i !== act) ir(i); });
   });
-  function ir(i){ i = Math.max(0, Math.min(looks.length - 1, i)); var l = looks[i]; pista.scrollTo({ left: l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2, behavior: 'smooth' }); }
+  function alInicio(){ return getComputedStyle(looks[0]).scrollSnapAlign.indexOf('start') === 0; }
+  function ir(i){ i = Math.max(0, Math.min(looks.length - 1, i)); var l = looks[i]; var x = alInicio() ? l.offsetLeft - parseFloat(getComputedStyle(pista).paddingLeft) : l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2; pista.scrollTo({ left: x, behavior: 'smooth' }); }
   function marcar(){
-    var c = pista.scrollLeft + pista.clientWidth / 2, mejor = 0, d = 1e9;
-    looks.forEach(function(l, i){ var x = Math.abs(l.offsetLeft + l.offsetWidth / 2 - c); if (x < d) { d = x; mejor = i; } });
+    var ini = alInicio(), c = ini ? pista.scrollLeft + parseFloat(getComputedStyle(pista).paddingLeft) : pista.scrollLeft + pista.clientWidth / 2, mejor = 0, d = 1e9;
+    looks.forEach(function(l, i){ var x = Math.abs((ini ? l.offsetLeft : l.offsetLeft + l.offsetWidth / 2) - c); if (x < d) { d = x; mejor = i; } });
     if (mejor === act) return; act = mejor;
     looks.forEach(function(l, i){ l.classList.toggle('activo', i === act); });
     [].forEach.call(puntos.children, function(p, i){ p.classList.toggle('activo', i === act); });
