@@ -180,7 +180,8 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 /* Looks como primera pantalla (borrador) */
 /* ===== Carrusel de inicio (borrador) ===== */
 .carrusel{background:var(--arena);padding:40px 0 34px;overflow:hidden}
-.car-frase{text-align:center;font-family:'Luxiachy',serif;font-size:clamp(28px,3vw,40px);color:var(--osc);margin:0 20px 22px;line-height:1.15}
+.car-ideas{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 26px;font-family:'Luxiachy',serif;font-size:clamp(20px,2vw,26px);color:var(--osc);margin:0 20px 26px;line-height:1.2}
+.car-ideas i{font-style:normal;color:var(--oro)}
 .car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center;padding:6px calc(50% - 150px);-webkit-overflow-scrolling:touch}
 .car-pista::-webkit-scrollbar{display:none}
 .car-it{flex:0 0 300px;margin:0;scroll-snap-align:center;transform:scale(.74);transition:transform .5s ease;cursor:pointer}
@@ -190,9 +191,14 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .car-info{text-align:center;margin:18px 20px 0;min-height:64px}
 .car-nombre{font-family:'Luxiachy',serif;font-size:clamp(24px,2.4vw,30px);color:var(--osc);margin:0;line-height:1.2;min-height:1.2em}
 .car-desc{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--rot);margin:8px 0 0}
-.carrusel .looks-nav{margin-top:14px}
-.carrusel .looks-fl{background:transparent}
-@media (max-width:760px){ .car-it{flex-basis:62vw} .car-pista{padding:6px 19vw} .car-frase{font-size:28px} }
+.car-nav{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:12px}
+.car-fl{background:none;border:0;padding:10px 6px;color:var(--osc);cursor:pointer;opacity:.75;transition:opacity .25s,transform .25s}
+.car-fl:hover{opacity:1}
+#carIzq:hover{transform:translateX(-4px)}#carDer:hover{transform:translateX(4px)}
+.car-cont{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.25em;color:var(--cafe);min-width:84px;text-align:center}
+.cita{background:var(--crema);padding:70px 24px 10px;text-align:center}
+.cita p{font-family:'Luxiachy',serif;font-size:clamp(30px,3.6vw,48px);color:var(--osc);margin:0;line-height:1.15}
+@media (max-width:760px){ .car-it{flex-basis:62vw} .car-pista{padding:6px 19vw} .car-ideas{font-size:15px;gap:4px 8px;margin-bottom:20px} }
 /* ===== Página Looks (borrador) ===== */
 .looks-pag{padding:60px 0 80px}
 .looks-cab{text-align:center;margin:0 auto 46px;padding:0 24px;max-width:900px}

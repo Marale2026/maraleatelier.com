@@ -55,13 +55,13 @@
 
 <main>
 <section class="carrusel" id="inicio">
-<p class="car-frase" data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p>
+<p class="car-ideas"><span data-es="Ediciones limitadas" data-en="Limited editions">Ediciones limitadas</span><i aria-hidden="true">·</i><span data-es="Hecho a mano" data-en="Handmade">Hecho a mano</span><i aria-hidden="true">·</i><span>Natural luxury</span></p>
 <div class="car-pista" id="carPista">
 <figure class="car-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/knox-p102901.jpg" alt="Top Knox de cuero vacuno negro con crochet" width="750" height="1000"></figure>
 <figure class="car-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/sienna-p103101.jpg" alt="Top Sienna de cuero vacuno verde con crochet" width="750" height="1000"></figure>
 </div>
 <div class="car-info" aria-live="polite"><p class="car-nombre" id="carNombre"></p><p class="car-desc" id="carDesc"></p></div>
-<div class="looks-nav"><button class="looks-fl izq" id="carIzq" type="button" aria-label="Anterior">‹</button><button class="looks-fl der" id="carDer" type="button" aria-label="Siguiente">›</button></div>
+<div class="car-nav"><button class="car-fl" id="carIzq" type="button" aria-label="Anterior"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M45 7H1M7 1L1 7l6 6"/></svg></button><span class="car-cont" id="carCont"></span><button class="car-fl" id="carDer" type="button" aria-label="Siguiente"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 7h44M39 1l6 6-6 6"/></svg></button></div>
 </section>
 
 <section class="portada" id="portada">
@@ -77,11 +77,8 @@
 <div class="der2"><img src="img/hero.jpg" alt="Top Sienna de cuero y crochet"><span class="firma">Sienna</span></div>
 </section>
 
-<section class="ideas"><div class="cont">
-<div><h3 data-es="Ediciones limitadas" data-en="Limited editions">Ediciones limitadas</h3></div>
-<div><h3 data-es="Hecho a mano" data-en="Handmade">Hecho a mano</h3></div>
-<div><h3>Natural luxury</h3></div>
-</div></section>
+
+<section class="cita"><p data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p></section>
 
 <section class="sec" id="atelier"><div class="cont atelier">
 <div class="foto"><img src="img/quienes.jpg" alt="Dos modelos con tops de cuero Marale caminando por el Casco Viejo" loading="lazy"></div>
@@ -207,12 +204,12 @@ function enviar(e){
 /* Carrusel de inicio sin fin: se desliza con el dedo, con las flechas o tocando la foto de al lado */
 (function(){
   var pista = document.getElementById('carPista'); if (!pista) return;
-  var base = [].slice.call(pista.children), k = 0; /* con pocos tops se repiten para que el carrusel siempre se vea lleno */
+  var base = [].slice.call(pista.children), B = base.length, k = 0; /* con pocos tops se repiten para que el carrusel siempre se vea lleno */
   while (pista.children.length < 6) { var r = base[k++ % base.length].cloneNode(true); r.setAttribute('aria-hidden', 'true'); r.querySelector('img').alt = ''; pista.appendChild(r); }
   var orig = [].slice.call(pista.children), N = orig.length;
   orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.insertBefore(c, orig[0]); });
   orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.appendChild(c); });
-  var it = [].slice.call(pista.children), act = -1, nombre = document.getElementById('carNombre'), desc = document.getElementById('carDesc');
+  var it = [].slice.call(pista.children), act = -1, nombre = document.getElementById('carNombre'), desc = document.getElementById('carDesc'), cont = document.getElementById('carCont');
   function x(i){ var l = it[i]; return l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2; }
   function ir(i, suave){ pista.scrollTo({ left: x(i), behavior: suave === false ? 'auto' : 'smooth' }); }
   function cerca(){ var c = pista.scrollLeft + pista.clientWidth / 2, m = 0, d = 1e9; it.forEach(function(l, i){ var v = Math.abs(l.offsetLeft + l.offsetWidth / 2 - c); if (v < d) { d = v; m = i; } }); return m; }
@@ -220,6 +217,7 @@ function enviar(e){
     act = i; it.forEach(function(l, k){ l.classList.toggle('activo', k === i); });
     var lg = document.documentElement.lang === 'en' ? 'en' : 'es', l = it[i];
     nombre.textContent = l.getAttribute('data-n'); desc.textContent = l.getAttribute('data-' + lg);
+    var n = (i % N) % B + 1, dd = function(v){ return (v < 10 ? '0' : '') + v; }; cont.textContent = dd(n) + ' / ' + dd(B);
   }
   function saltar(i){ /* pasa de una copia a la del medio sin que se note */
     pista.classList.add('quieto'); pista.style.scrollSnapType = 'none';
