@@ -114,17 +114,12 @@
 
 <section class="sec looks" id="looks">
 <div class="cont cab-looks"><p class="rotulo" data-es="Looks" data-en="Looks">Looks</p><h2 data-es="Tus looks con Marale" data-en="Your looks with Marale">Tus looks con Marale</h2>
-<p class="nota" data-es="Un top de cuero o crochet cambia todo el look: con pantalón ancho, shorts, falda o jeans." data-en="A leather or crochet top changes the whole look: with wide-leg pants, shorts, a skirt or jeans.">Un top de cuero o crochet cambia todo el look: con pantalón ancho, shorts, falda o jeans.</p></div>
+<p class="nota" data-es="Ideas para llevar tu Marale: la pieza, el outfit y el look completo. Desliza para verlas." data-en="Ideas to wear your Marale: the piece, the outfit and the full look. Swipe to see them.">Ideas para llevar tu Marale: la pieza, el outfit y el look completo. Desliza para verlas.</p></div>
 <div class="looks-marco">
 <div class="looks-pista" id="looksPista">
-<figure class="look" data-es="Top camel con pantalón ancho" data-en="Camel top with wide-leg pants"><img src="galeria/m/mg5170.jpg" alt="Look Marale: top camel con pantalón ancho" loading="lazy"></figure>
-<figure class="look" data-es="Rombos con shorts y botas" data-en="Diamonds with shorts and boots"><img src="galeria/m/mg5339.jpg" alt="Look Marale: rombos con shorts y botas" loading="lazy"></figure>
-<figure class="look" data-es="Arena con shorts negros" data-en="Sand with black shorts"><img src="galeria/m/mg5272.jpg" alt="Look Marale: arena con shorts negros" loading="lazy"></figure>
-<figure class="look" data-es="Gamuza negra con pantalón claro" data-en="Black suede with light pants"><img src="galeria/m/mg5222.jpg" alt="Look Marale: gamuza negra con pantalón claro" loading="lazy"></figure>
-<figure class="look" data-es="Con chaqueta y botas altas" data-en="With a jacket and tall boots"><img src="galeria/m/mg5292.jpg" alt="Look Marale: con chaqueta y botas altas" loading="lazy"></figure>
-<figure class="look" data-es="Rombos con falda negra" data-en="Diamonds with a black skirt"><img src="galeria/m/mg5257.jpg" alt="Look Marale: rombos con falda negra" loading="lazy"></figure>
-<figure class="look" data-es="Paseo por el Casco Viejo" data-en="A walk through Casco Viejo"><img src="galeria/m/mg5202.jpg" alt="Look Marale: paseo por el casco viejo" loading="lazy"></figure>
-<figure class="look" data-es="Arena con botas altas" data-en="Sand with tall boots"><img src="galeria/m/mg5268.jpg" alt="Look Marale: arena con botas altas" loading="lazy"></figure>
+<figure class="look" data-es="Knox · la pieza" data-en="Knox · the piece"><img src="looks/knox-p102901-01.jpg" alt="Top Knox de cuero, en maniquí invisible" loading="lazy"></figure>
+<figure class="look" data-es="Knox · el outfit" data-en="Knox · the outfit"><img src="looks/knox-p102901-02.jpg" alt="Outfit con el top Knox: falda de mezclilla, cartera y sandalias negras" loading="lazy"></figure>
+<figure class="look" data-es="Knox · el look" data-en="Knox · the look"><img src="looks/knox-p102901-03.jpg" alt="Modelo con el top Knox y falda larga de mezclilla" loading="lazy"></figure>
 </div>
 </div>
 <p class="looks-nombre" id="looksNombre" aria-live="polite"></p>
@@ -236,7 +231,7 @@ function enviar(e){
   document.querySelector('.looks-fl.der').onclick = function(){ ir(act + 1); };
   window.addEventListener('resize', function(){ ir(act); });
   var antes = window.alCambiarIdioma; window.alCambiarIdioma = function(){ if (antes) antes(); var a = act; act = -1; marcar(); };
-  window.addEventListener('load', function(){ ir(Math.min(1, looks.length - 1)); setTimeout(marcar, 400); });
+  window.addEventListener('load', function(){ ir(0); setTimeout(marcar, 400); });
   marcar();
 })();
 </script>

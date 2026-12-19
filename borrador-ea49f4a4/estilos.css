@@ -165,7 +165,7 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .looks-pista::-webkit-scrollbar{display:none}
 .look{flex:0 0 380px;margin:0;scroll-snap-align:center;cursor:pointer;transform:scale(.8);opacity:.55;transition:transform .5s ease,opacity .5s ease}
 .look.activo{transform:scale(1);opacity:1;cursor:default}
-.look img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 35%;display:block;background:var(--arena)}
+.look img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;display:block;background:#fff}
 .looks-nombre{text-align:center;font-family:'Luxiachy',serif;font-size:clamp(24px,3vw,34px);color:var(--osc);margin:30px 20px 0;min-height:1.3em}
 .looks-nav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
 .looks-puntos{display:flex;justify-content:center;gap:12px}
