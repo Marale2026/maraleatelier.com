@@ -57,12 +57,8 @@
 <section class="carrusel" id="inicio">
 <p class="car-frase" data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p>
 <div class="car-pista" id="carPista">
-<figure class="car-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/knox.jpg" alt="Modelo con el top Knox de cuero vacuno" width="750" height="1000"></figure>
-<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/dsc07466.jpg" alt="Modelo con top de cuero crema y crochet" width="750" height="1000"></figure>
-<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/f1.jpg" alt="Modelo con top halter de cuero rojo en rombos" width="750" height="1000"></figure>
-<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5272.jpg" alt="Modelo con top de cuero camel en el Casco Viejo" width="750" height="1000"></figure>
-<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5339.jpg" alt="Modelo con top de cuero en rombos blanco y negro" width="750" height="1000"></figure>
-<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5305.jpg" alt="Modelo con top de cuero negro y crochet" width="750" height="1000"></figure>
+<figure class="car-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/knox-p102901.jpg" alt="Top Knox de cuero vacuno negro con crochet" width="750" height="1000"></figure>
+<figure class="car-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/sienna-p103101.jpg" alt="Top Sienna de cuero vacuno verde con crochet" width="750" height="1000"></figure>
 </div>
 <div class="car-info" aria-live="polite"><p class="car-nombre" id="carNombre"></p><p class="car-desc" id="carDesc"></p></div>
 <div class="looks-nav"><button class="looks-fl izq" id="carIzq" type="button" aria-label="Anterior">‹</button><button class="looks-fl der" id="carDer" type="button" aria-label="Siguiente">›</button></div>
@@ -211,6 +207,8 @@ function enviar(e){
 /* Carrusel de inicio sin fin: se desliza con el dedo, con las flechas o tocando la foto de al lado */
 (function(){
   var pista = document.getElementById('carPista'); if (!pista) return;
+  var base = [].slice.call(pista.children), k = 0; /* con pocos tops se repiten para que el carrusel siempre se vea lleno */
+  while (pista.children.length < 6) { var r = base[k++ % base.length].cloneNode(true); r.setAttribute('aria-hidden', 'true'); r.querySelector('img').alt = ''; pista.appendChild(r); }
   var orig = [].slice.call(pista.children), N = orig.length;
   orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.insertBefore(c, orig[0]); });
   orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.appendChild(c); });
