@@ -39,7 +39,7 @@
 <div class="enlaces" onclick="cerrar()">
 <a href="#atelier" data-es="ATELIER" data-en="ATELIER">ATELIER</a>
 <a href="#piezas" data-es="PIEZAS" data-en="PIECES">PIEZAS</a>
-<a href="#looks" data-es="LOOKS" data-en="LOOKS">LOOKS</a>
+<a href="looks.html" data-es="LOOKS" data-en="LOOKS">LOOKS</a>
 <a href="galeria.html" data-es="GALERÍA" data-en="GALLERY">GALERÍA</a>
 <a href="#materiales" data-es="HECHO A MANO" data-en="HANDMADE">HECHO A MANO</a>
 <a href="#boutiques" data-es="BOUTIQUES" data-en="BOUTIQUES">BOUTIQUES</a>
@@ -54,27 +54,21 @@
 </header>
 
 <main>
-<section class="looks primero" id="looks">
-<div class="looks-texto">
-<p class="rotulo" data-es="Tus looks con Marale" data-en="Your looks with Marale">Tus looks con Marale</p>
-<p class="frase-gr" data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p>
-<p class="frase" data-es="Cuero que se lleva a tu manera. Desliza para ver cómo llevarlo." data-en="Leather, worn your way. Swipe to see how to wear it.">Cuero que se lleva a tu manera. Desliza para ver cómo llevarlo.</p>
-<p class="looks-acc"><a class="enlace-sutil" href="#piezas" data-es="Descubre las piezas" data-en="Discover the pieces">Descubre las piezas</a></p>
+<section class="carrusel" id="inicio">
+<p class="car-frase" data-es="El cuero habla, nosotros escuchamos" data-en="Leather speaks, we listen">El cuero habla, nosotros escuchamos</p>
+<div class="car-pista" id="carPista">
+<figure class="car-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/knox.jpg" alt="Modelo con el top Knox de cuero vacuno" width="750" height="1000"></figure>
+<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/dsc07466.jpg" alt="Modelo con top de cuero crema y crochet" width="750" height="1000"></figure>
+<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/f1.jpg" alt="Modelo con top halter de cuero rojo en rombos" width="750" height="1000"></figure>
+<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5272.jpg" alt="Modelo con top de cuero camel en el Casco Viejo" width="750" height="1000"></figure>
+<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5339.jpg" alt="Modelo con top de cuero en rombos blanco y negro" width="750" height="1000"></figure>
+<figure class="car-it" data-n="" data-es="Nombre y descripción pendientes" data-en="Name and description pending"><img src="inicio/mg5305.jpg" alt="Modelo con top de cuero negro y crochet" width="750" height="1000"></figure>
 </div>
-<div class="looks-der">
-<div class="looks-marco">
-<div class="looks-pista" id="looksPista">
-<figure class="look" data-es="Knox · la pieza" data-en="Knox · the piece"><img src="looks/knox-p102901-01.jpg" alt="Top Knox de cuero, en maniquí invisible" loading="lazy"></figure>
-<figure class="look" data-es="Knox · el outfit" data-en="Knox · the outfit"><img src="looks/knox-p102901-02.jpg" alt="Outfit con el top Knox: falda de mezclilla, cartera y sandalias negras" loading="lazy"></figure>
-<figure class="look" data-es="Knox · el look" data-en="Knox · the look"><img src="looks/knox-p102901-03.jpg" alt="Modelo con el top Knox y falda larga de mezclilla" loading="lazy"></figure>
-</div>
-</div>
-<p class="looks-nombre" id="looksNombre" aria-live="polite"></p>
-<div class="looks-nav"><button class="looks-fl izq" type="button" aria-label="Look anterior">‹</button><div class="looks-puntos" id="looksPuntos"></div><button class="looks-fl der" type="button" aria-label="Look siguiente">›</button></div>
-</div>
+<div class="car-info" aria-live="polite"><p class="car-nombre" id="carNombre"></p><p class="car-desc" id="carDesc"></p></div>
+<div class="looks-nav"><button class="looks-fl izq" id="carIzq" type="button" aria-label="Anterior">‹</button><button class="looks-fl der" id="carDer" type="button" aria-label="Siguiente">›</button></div>
 </section>
 
-<section class="portada" id="inicio">
+<section class="portada" id="portada">
 <div class="izq"><div>
 <p class="rotulo" style="color:var(--oro)">Leather · Natural Luxury</p>
 <h1 data-es="Hecho a mano, en ediciones limitadas" data-en="Handmade, in limited editions">Hecho a mano, en ediciones limitadas</h1>
@@ -214,32 +208,34 @@ function enviar(e){
 }
 </script>
 <script>
-/* Tus looks con Marale: carrusel (se desliza con el dedo, flechas, o tocando el look de al lado) */
+/* Carrusel de inicio sin fin: se desliza con el dedo, con las flechas o tocando la foto de al lado */
 (function(){
-  var pista = document.getElementById('looksPista'); if (!pista) return;
-  var looks = [].slice.call(pista.querySelectorAll('.look')), nombre = document.getElementById('looksNombre'), puntos = document.getElementById('looksPuntos'), act = -1;
-  looks.forEach(function(l, i){
-    var p = document.createElement('button'); p.type = 'button'; p.setAttribute('aria-label', 'Look ' + (i + 1)); p.onclick = function(){ ir(i); }; puntos.appendChild(p);
-    l.addEventListener('click', function(){ if (i !== act) ir(i); });
-  });
-  function alInicio(){ return getComputedStyle(looks[0]).scrollSnapAlign.indexOf('start') === 0; }
-  function ir(i){ i = Math.max(0, Math.min(looks.length - 1, i)); var l = looks[i]; var x = alInicio() ? l.offsetLeft - parseFloat(getComputedStyle(pista).paddingLeft) : l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2; pista.scrollTo({ left: x, behavior: 'smooth' }); }
-  function marcar(){
-    var ini = alInicio(), c = ini ? pista.scrollLeft + parseFloat(getComputedStyle(pista).paddingLeft) : pista.scrollLeft + pista.clientWidth / 2, mejor = 0, d = 1e9;
-    looks.forEach(function(l, i){ var x = Math.abs((ini ? l.offsetLeft : l.offsetLeft + l.offsetWidth / 2) - c); if (x < d) { d = x; mejor = i; } });
-    if (mejor === act) return; act = mejor;
-    looks.forEach(function(l, i){ l.classList.toggle('activo', i === act); });
-    [].forEach.call(puntos.children, function(p, i){ p.classList.toggle('activo', i === act); });
-    var lg = document.documentElement.lang === 'en' ? 'en' : 'es';
-    nombre.textContent = looks[act].getAttribute('data-' + lg);
+  var pista = document.getElementById('carPista'); if (!pista) return;
+  var orig = [].slice.call(pista.children), N = orig.length;
+  orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.insertBefore(c, orig[0]); });
+  orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; pista.appendChild(c); });
+  var it = [].slice.call(pista.children), act = -1, nombre = document.getElementById('carNombre'), desc = document.getElementById('carDesc');
+  function x(i){ var l = it[i]; return l.offsetLeft - (pista.clientWidth - l.offsetWidth) / 2; }
+  function ir(i, suave){ pista.scrollTo({ left: x(i), behavior: suave === false ? 'auto' : 'smooth' }); }
+  function cerca(){ var c = pista.scrollLeft + pista.clientWidth / 2, m = 0, d = 1e9; it.forEach(function(l, i){ var v = Math.abs(l.offsetLeft + l.offsetWidth / 2 - c); if (v < d) { d = v; m = i; } }); return m; }
+  function marcar(i){
+    act = i; it.forEach(function(l, k){ l.classList.toggle('activo', k === i); });
+    var lg = document.documentElement.lang === 'en' ? 'en' : 'es', l = it[i];
+    nombre.textContent = l.getAttribute('data-n'); desc.textContent = l.getAttribute('data-' + lg);
   }
-  var t = null; pista.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(marcar, 60); }, { passive: true });
-  document.querySelector('.looks-fl.izq').onclick = function(){ ir(act - 1); };
-  document.querySelector('.looks-fl.der').onclick = function(){ ir(act + 1); };
-  window.addEventListener('resize', function(){ ir(act); });
-  var antes = window.alCambiarIdioma; window.alCambiarIdioma = function(){ if (antes) antes(); var a = act; act = -1; marcar(); };
-  window.addEventListener('load', function(){ ir(0); setTimeout(marcar, 400); });
-  marcar();
+  function saltar(i){ /* pasa de una copia a la del medio sin que se note */
+    pista.classList.add('quieto'); pista.style.scrollSnapType = 'none';
+    marcar(i); pista.scrollLeft = x(i); void pista.offsetWidth;
+    pista.style.scrollSnapType = ''; requestAnimationFrame(function(){ pista.classList.remove('quieto'); });
+  }
+  function revisar(){ var i = cerca(); if (i < N) saltar(i + N); else if (i >= 2 * N) saltar(i - N); else if (i !== act) marcar(i); }
+  var t = null; pista.addEventListener('scroll', function(){ var i = cerca(); if (i !== act) marcar(i); clearTimeout(t); t = setTimeout(revisar, 140); }, { passive: true });
+  it.forEach(function(l, i){ l.addEventListener('click', function(){ if (i !== act) ir(i); }); });
+  document.getElementById('carIzq').onclick = function(){ ir(act - 1); };
+  document.getElementById('carDer').onclick = function(){ ir(act + 1); };
+  window.addEventListener('resize', function(){ saltar(act); });
+  var antes = window.alCambiarIdioma; window.alCambiarIdioma = function(){ if (antes) antes(); marcar(act); };
+  saltar(N); window.addEventListener('load', function(){ saltar(act); });
 })();
 </script>
 </body>
