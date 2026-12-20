@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrusel elíptico (prueba) · Marale Atelier</title>
+<meta name="description" content="Marale Atelier: tops de cuero, gamuza y crochet hechos a mano. Piezas numeradas en ediciones limitadas, para boutiques seleccionadas.">
+<meta property="og:title" content="Marale Atelier · Leather · Natural Luxury">
+<meta property="og:description" content="Piezas de cuero, gamuza y crochet hechas a mano, en ediciones limitadas.">
+<link rel="icon" href="img/icono.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maraleatelier.com/">
+<meta property="og:site_name" content="Marale Atelier">
+<meta property="og:locale" content="es_PA">
+<meta property="og:image" content="https://maraleatelier.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Top Sienna de cuero y crochet hecho a mano por Marale">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marale Atelier · Leather · Natural Luxury">
+<meta name="twitter:description" content="Piezas de cuero, gamuza y crochet hechas a mano, en ediciones limitadas.">
+<meta name="twitter:image" content="https://maraleatelier.com/img/compartir.jpg">
+<link rel="apple-touch-icon" href="img/icono.png">
+
+<link rel="preload" href="fonts/luxiachy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/syncopate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header id="cab">
+<nav class="cont">
+<button class="hamb" type="button" aria-label="Menú" aria-expanded="false" onclick="menu()"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D120D" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<a class="logo" href="index.html#inicio"><b>Marale</b><span>ATELIER</span></a>
+<div class="enlaces" onclick="cerrar()">
+<a href="index.html" data-es="INICIO" data-en="HOME">INICIO</a>
+<a href="galeria.html" data-es="GALERÍA" data-en="GALLERY">GALERÍA</a>
+<a href="looks.html" data-es="LOOKS" data-en="LOOKS">LOOKS</a>
+<a href="hecho-a-mano.html" data-es="HECHO A MANO" data-en="HANDMADE">HECHO A MANO</a>
+<a href="contacto.html" data-es="CONTACTO" data-en="CONTACT">CONTACTO</a>
+</div>
+<div class="der">
+<a class="ig" href="https://instagram.com/marale.atelier" target="_blank" rel="noopener" aria-label="Instagram @marale.atelier"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+<button class="idioma" type="button" onclick="idioma()" aria-label="Cambiar idioma / Change language"><span id="lgES"><b>ES</b> · EN</span></button>
+<a class="btn b-osc acceso portal" href="contacto.html" aria-label="Acceso clientes"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B8955E" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="txt-acc" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</span></a>
+</div>
+</nav>
+</header>
+
+<style>
+.prueba{background:#8A2E1F;color:#fff;text-align:center;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.2em;padding:8px 14px}
+.elipse{background:var(--arena);padding:40px 0 34px;overflow:hidden}
+.el-escena{position:relative;height:520px;max-width:1280px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.el-escena.arrastra{cursor:grabbing}
+.el-it{position:absolute;left:50%;top:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
+.el-it img{width:100%;height:auto;display:block;pointer-events:none;box-shadow:0 18px 40px -24px rgba(29,18,13,.45)}
+.el-it.activo{cursor:default}
+.el-info{text-align:center;margin-top:6px}
+</style>
+<p class="prueba">PÁGINA DE PRUEBA · CARRUSEL ELÍPTICO</p>
+<main><section class="elipse" id="inicio">
+<p class="car-ideas"><span data-es="Ediciones limitadas" data-en="Limited editions">Ediciones limitadas</span><i aria-hidden="true">·</i><span data-es="Hecho a mano" data-en="Handmade">Hecho a mano</span><i aria-hidden="true">·</i><span>Natural luxury</span></p>
+<div class="el-escena" id="elEscena" aria-roledescription="carrusel" aria-label="Tops Marale">
+<figure class="el-it" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/86-aurora.jpg" alt="Top Aurora de cuero vacuno, blanco con argollas" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio/67-serena.jpg" alt="Top Serena de cuero vacuno y de oveja, naranja con flores de crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/34-sienna.jpg" alt="Top Sienna de cuero vacuno, rojo con crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio/70-serena.jpg" alt="Top Serena de cuero vacuno y de oveja, fucsia con flores de crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio/68-serena.jpg" alt="Top Serena de cuero vacuno y de oveja, vino y malva con crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/69-sienna.jpg" alt="Top Sienna de cuero vacuno, café con crochet verde" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/31-sienna.jpg" alt="Top Sienna de cuero vacuno, verde oliva con crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/29-knox.jpg" alt="Top Knox de cuero vacuno, negro con crochet" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Austral" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio/38-austral.jpg" alt="Top Austral de cuero vacuno y de oveja, negro con tachas" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/84-aurora.jpg" alt="Top Aurora de cuero vacuno, negro con argollas" width="750" height="1000"></figure>
+<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio/78-serena.jpg" alt="Top Serena de cuero vacuno, negro y crema con crochet" width="750" height="1000"></figure>
+</div>
+<div class="el-info car-info"><p class="car-nombre" id="carNombre"></p><p class="car-desc" id="carDesc"></p></div>
+<div class="car-nav"><button class="car-fl" id="carIzq" type="button" aria-label="Anterior"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M45 7H1M7 1L1 7l6 6"/></svg></button><span class="car-puntos" id="carPuntos"></span><button class="car-fl" id="carDer" type="button" aria-label="Siguiente"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 7h44M39 1l6 6-6 6"/></svg></button></div>
+</section></main>
+<footer><div class="cont">
+<b>Marale</b>
+<span>STEIJN GROUP, S.A. · Panamá · © <span id="anio">2026</span></span>
+<span style="display:flex;gap:28px;align-items:center"><a class="ig" href="https://instagram.com/marale.atelier" target="_blank" rel="noopener" style="display:inline-flex;gap:8px;align-items:center;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@marale.atelier</a><a class="portal" href="contacto.html" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</a></span>
+</div></footer>
+
+<script src="comun.js"></script>
+<script>
+/* Carrusel elíptico: los tops giran sobre un óvalo; el de adelante (abajo, al centro) es el activo. */
+(function(){
+  var esc = document.getElementById('elEscena'), it = [].slice.call(esc.querySelectorAll('.el-it')), N = it.length;
+  var puntos = document.getElementById('carPuntos'), nom = document.getElementById('carNombre'), des = document.getElementById('carDesc');
+  var pos = 0, meta = 0, activo = -1, auto = true, ultimo = 0;
+  it.forEach(function(f, i){
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', f.getAttribute('data-n') + ' ' + (i + 1));
+    b.onclick = function(){ ir(i); }; puntos.appendChild(b);
+    f.addEventListener('click', function(){ if (!movio) ir(i); });
+  });
+  function cerca(i){ var d = ((i - meta) % N + N) % N; if (d > N / 2) d -= N; return meta + d; }
+  function ir(i){ auto = false; meta = cerca(i); }
+  function paso(d){ auto = false; meta = Math.round(meta) + d; }
+  document.getElementById('carIzq').onclick = function(){ paso(-1); };
+  document.getElementById('carDer').onclick = function(){ paso(1); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
+  function pintar(){
+    var W = esc.clientWidth, cel = W < 700;
+    var w = cel ? W * 0.36 : Math.min(W * 0.2, 270), h = w * 4 / 3;
+    var rx = cel ? W * 0.36 : Math.min(W * 0.36, 480), ry = h * (cel ? 0.45 : 0.42);
+    var H = Math.round(h + 2 * ry * 0.98 - h * 0.45 + 30);
+    if (esc.style.height !== H + 'px') esc.style.height = H + 'px';
+    if (it[0].style.width !== w + 'px') it.forEach(function(f){ f.style.width = w + 'px'; });
+    it.forEach(function(f, i){
+      var a = (i - pos) / N * 2 * Math.PI, z = Math.cos(a);          /* z = 1 adelante, -1 atrás */
+      var s = 0.45 + 0.55 * Math.pow((z + 1) / 2, 1.3);
+      var x = Math.sin(a) * rx, base = H - 12 - (1 - z) * ry;      /* el de adelante apoya abajo; los de atrás, más arriba */
+      f.style.transform = 'translate(' + (x - w / 2) + 'px,' + (base - h) + 'px) scale(' + s + ')';
+      f.style.zIndex = Math.round((z + 1) * 100);
+      f.style.filter = 'brightness(' + (0.72 + 0.28 * (z + 1) / 2).toFixed(3) + ')';
+    });
+    var a = ((Math.round(pos) % N) + N) % N;
+    if (a !== activo) {
+      activo = a;
+      it.forEach(function(f, i){ f.classList.toggle('activo', i === a); puntos.children[i].classList.toggle('activo', i === a); });
+      nom.textContent = it[a].getAttribute('data-n');
+      des.textContent = it[a].getAttribute('data-' + (window.lg || 'es')) || it[a].getAttribute('data-es');
+    }
+  }
+  window.alCambiarIdioma = function(){ activo = -1; pintar(); };
+  /* arrastrar con el dedo o el mouse */
+  var x0 = null, p0 = 0, movio = false;
+  esc.addEventListener('pointerdown', function(e){ x0 = e.clientX; p0 = meta; movio = false; auto = false; esc.classList.add('arrastra'); });
+  window.addEventListener('pointermove', function(e){ if (x0 === null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6) movio = true; meta = p0 - dx / (esc.clientWidth * 0.28); });
+  window.addEventListener('pointerup', function(){ if (x0 === null) return; x0 = null; meta = Math.round(meta); esc.classList.remove('arrastra'); setTimeout(function(){ movio = false; }, 0); });
+  function cuadro(t){
+    var dt = Math.min(64, t - (ultimo || t)); ultimo = t;
+    if (auto && !document.hidden) meta += dt / 4200;                 /* gira solo, despacio, hasta que alguien lo toca */
+    pos += (meta - pos) * Math.min(1, dt / 140);
+    if (Math.abs(meta - pos) < 0.0005) pos = meta;
+    pintar(); requestAnimationFrame(cuadro);
+  }
+  window.addEventListener('resize', pintar);
+  requestAnimationFrame(cuadro);
+})();
+</script>
+</body>
+</html>
