@@ -57,23 +57,28 @@
 .el-it{position:absolute;left:50%;top:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
 .el-it img{width:100%;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(29,18,13,.22))}
 .el-it.activo{cursor:default}
+.el-modo{display:flex;justify-content:center;gap:0;margin:0 0 6px}
+.el-modo button{background:none;border:0;border-bottom:1px solid transparent;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--rot);padding:8px 14px;cursor:pointer}
+.el-modo button.act{color:var(--osc);border-bottom-color:var(--oro)}
+.el-it[hidden]{display:none}
 .el-info{text-align:center;margin-top:6px}
 </style>
 <main><section class="elipse" id="inicio">
 <p class="car-ideas"><span data-es="Ediciones limitadas" data-en="Limited editions">Ediciones limitadas</span><i aria-hidden="true">·</i><span data-es="Hecho a mano" data-en="Handmade">Hecho a mano</span><i aria-hidden="true">·</i><span>Natural luxury</span></p>
+<div class="el-modo" role="group" aria-label="Ver"><button type="button" class="act" data-modo="pieza">LA PIEZA</button><button type="button" data-modo="modelo">CON MODELO</button></div>
 <div class="el-escena" id="elEscena" aria-roledescription="carrusel" aria-label="Tops Marale">
-<figure class="el-it" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/86-aurora.webp" alt="Top Aurora de cuero vacuno, blanco con argollas" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/67-serena.webp" alt="Top Serena de cuero vacuno y de oveja, naranja con flores de crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/34-sienna.webp" alt="Top Sienna de cuero vacuno, rojo con crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/70-serena.webp" alt="Top Serena de cuero vacuno y de oveja, fucsia con flores de crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/68-serena.webp" alt="Top Serena de cuero vacuno y de oveja, vino y malva con crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/69-sienna.webp" alt="Top Sienna de cuero vacuno, café con crochet verde" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/31-sienna.webp" alt="Top Sienna de cuero vacuno, verde oliva con crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/29-knox.webp" alt="Top Knox de cuero vacuno, negro con crochet" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Austral" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/38-austral.webp" alt="Top Austral de cuero vacuno y de oveja, negro con tachas" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/84-aurora.webp" alt="Top Aurora de cuero vacuno, negro con argollas" width="750" height="1000"></figure>
-<figure class="el-it" data-n="Top Serena" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/78-serena.webp" alt="Top Serena de cuero vacuno, negro y crema con crochet" width="750" height="1000"></figure>
-</div>
+<figure class="el-it el-pie" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/86-aurora.webp" alt="Top Aurora de cuero vacuno, blanco con argollas" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/67-serena.webp" alt="Top Serena de cuero vacuno y de oveja, naranja con flores de crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/34-sienna.webp" alt="Top Sienna de cuero vacuno, rojo con crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/70-serena.webp" alt="Top Serena de cuero vacuno y de oveja, fucsia con flores de crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/68-serena.webp" alt="Top Serena de cuero vacuno y de oveja, vino y malva con crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/69-sienna.webp" alt="Top Sienna de cuero vacuno, café con crochet verde" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/31-sienna.webp" alt="Top Sienna de cuero vacuno, verde oliva con crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/29-knox.webp" alt="Top Knox de cuero vacuno, negro con crochet" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Austral" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="inicio-sf/38-austral.webp" alt="Top Austral de cuero vacuno y de oveja, negro con tachas" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Aurora" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/84-aurora.webp" alt="Top Aurora de cuero vacuno, negro con argollas" width="750" height="1000"></figure>
+<figure class="el-it el-pie" data-n="Top Serena" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="inicio-sf/78-serena.webp" alt="Top Serena de cuero vacuno, negro y crema con crochet" width="750" height="1000"></figure>
+<figure class="el-it el-mod" hidden data-n="Top Serena" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="modelo-sf/serena-p206701.webp" alt="Modelo con el Top Serena" width="750" height="1000" loading="lazy"></figure><figure class="el-it el-mod" hidden data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="modelo-sf/sienna-p103401.webp" alt="Modelo con el Top Sienna" width="750" height="1000" loading="lazy"></figure><figure class="el-it el-mod" hidden data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="modelo-sf/sienna-p106901.webp" alt="Modelo con el Top Sienna" width="750" height="1000" loading="lazy"></figure><figure class="el-it el-mod" hidden data-n="Top Sienna" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="modelo-sf/sienna-p103101.webp" alt="Modelo con el Top Sienna" width="750" height="1000" loading="lazy"></figure><figure class="el-it el-mod" hidden data-n="Top Knox" data-es="Cuero vacuno" data-en="Cowhide leather"><img src="modelo-sf/knox-p102901.webp" alt="Modelo con el Top Knox" width="750" height="1000" loading="lazy"></figure><figure class="el-it el-mod" hidden data-n="Top Austral" data-es="Cuero vacuno y de oveja" data-en="Cowhide and sheepskin leather"><img src="modelo-sf/austral-p103801.webp" alt="Modelo con el Top Austral" width="750" height="1000" loading="lazy"></figure></div>
 <div class="el-info car-info"><p class="car-nombre" id="carNombre"></p><p class="car-desc" id="carDesc"></p></div>
 <div class="car-nav"><button class="car-fl" id="carIzq" type="button" aria-label="Anterior"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M45 7H1M7 1L1 7l6 6"/></svg></button><span class="car-puntos" id="carPuntos"></span><button class="car-fl" id="carDer" type="button" aria-label="Siguiente"><svg aria-hidden="true" width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 7h44M39 1l6 6-6 6"/></svg></button></div>
 </section></main>
@@ -87,14 +92,20 @@
 <script>
 /* Carrusel elíptico: los tops giran sobre un óvalo; el de adelante (abajo, al centro) es el activo. */
 (function(){
-  var esc = document.getElementById('elEscena'), it = [].slice.call(esc.querySelectorAll('.el-it')), N = it.length;
+  var esc = document.getElementById('elEscena'), it = [], N = 0;
   var puntos = document.getElementById('carPuntos'), nom = document.getElementById('carNombre'), des = document.getElementById('carDesc');
-  var pos = 0, meta = 0, activo = -1, auto = true, ultimo = 0;
-  it.forEach(function(f, i){
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', f.getAttribute('data-n') + ' ' + (i + 1));
-    b.onclick = function(){ ir(i); }; puntos.appendChild(b);
-    f.addEventListener('click', function(){ if (!movio) ir(i); });
-  });
+  var pos = 0, meta = 0, activo = -1, auto = true, ultimo = 0, movio = false;
+  [].forEach.call(esc.querySelectorAll('.el-it'), function(f){ f.addEventListener('click', function(){ var i = it.indexOf(f); if (!movio && i >= 0) ir(i); }); });
+  function modo(m){ /* LA PIEZA o CON MODELO */
+    [].forEach.call(esc.querySelectorAll('.el-it'), function(f){ f.hidden = !f.classList.contains(m === 'modelo' ? 'el-mod' : 'el-pie'); f.style.width = ''; });
+    it = [].slice.call(esc.querySelectorAll(m === 'modelo' ? '.el-mod' : '.el-pie')); N = it.length;
+    puntos.innerHTML = '';
+    it.forEach(function(f, i){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', f.getAttribute('data-n') + ' ' + (i + 1)); b.onclick = function(){ ir(i); }; puntos.appendChild(b); });
+    pos = meta = 0; activo = -1;
+    [].forEach.call(document.querySelectorAll('.el-modo button'), function(b){ b.classList.toggle('act', b.getAttribute('data-modo') === m); });
+  }
+  [].forEach.call(document.querySelectorAll('.el-modo button'), function(b){ b.onclick = function(){ modo(b.getAttribute('data-modo')); }; });
+  modo('pieza');
   function cerca(i){ var d = ((i - meta) % N + N) % N; if (d > N / 2) d -= N; return meta + d; }
   function ir(i){ auto = false; meta = cerca(i); }
   function paso(d){ auto = false; meta = Math.round(meta) + d; }
@@ -130,7 +141,7 @@
   }
   window.alCambiarIdioma = function(){ activo = -1; pintar(); };
   /* arrastrar con el dedo o el mouse */
-  var x0 = null, p0 = 0, movio = false;
+  var x0 = null, p0 = 0;
   esc.addEventListener('pointerdown', function(e){ x0 = e.clientX; p0 = meta; movio = false; auto = false; esc.classList.add('arrastra'); });
   window.addEventListener('pointermove', function(e){ if (x0 === null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6) movio = true; meta = p0 - dx / (esc.clientWidth * 0.28); });
   window.addEventListener('pointerup', function(){ if (x0 === null) return; x0 = null; meta = Math.round(meta); esc.classList.remove('arrastra'); setTimeout(function(){ movio = false; }, 0); });
