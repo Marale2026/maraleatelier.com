@@ -50,8 +50,8 @@
 </header>
 
 <style>
-.prueba{background:#8A2E1F;color:#fff;text-align:center;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.2em;padding:8px 14px}
-.elipse{background:var(--arena);padding:40px 0 34px;overflow:hidden}
+.elipse{background:var(--arena);padding:26px 0 26px;overflow:hidden}
+.elipse .car-ideas{margin-bottom:10px}
 .el-escena{position:relative;height:520px;max-width:1280px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .el-escena.arrastra{cursor:grabbing}
 .el-it{position:absolute;left:50%;top:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
@@ -59,7 +59,6 @@
 .el-it.activo{cursor:default}
 .el-info{text-align:center;margin-top:6px}
 </style>
-<p class="prueba">PÁGINA DE PRUEBA · CARRUSEL ELÍPTICO · TOPS SIN FONDO</p>
 <main><section class="elipse" id="inicio">
 <p class="car-ideas"><span data-es="Ediciones limitadas" data-en="Limited editions">Ediciones limitadas</span><i aria-hidden="true">·</i><span data-es="Hecho a mano" data-en="Handmade">Hecho a mano</span><i aria-hidden="true">·</i><span>Natural luxury</span></p>
 <div class="el-escena" id="elEscena" aria-roledescription="carrusel" aria-label="Tops Marale">
@@ -104,8 +103,12 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
   function pintar(){
     var W = esc.clientWidth, cel = W < 700;
-    var w = cel ? W * 0.36 : Math.min(W * 0.2, 270), h = w * 4 / 3;
-    var rx = cel ? W * 0.36 : Math.min(W * 0.36, 480), ry = h * (cel ? 0.45 : 0.42);
+    var w = cel ? W * 0.36 : Math.min(W * 0.2, 270), k = cel ? 0.45 : 0.42;
+    /* que quepa todo en la pantalla: frase, carrusel, nombre y flechas */
+    var resto = document.getElementById('cab').offsetHeight + esc.offsetTop - esc.parentNode.offsetTop + 125;
+    var hMax = (window.innerHeight - resto - 30) / (0.55 + 2 * k * 0.98);
+    w = Math.max(110, Math.min(w, hMax * 0.75));
+    var h = w * 4 / 3, rx = cel ? W * 0.36 : Math.min(W * 0.36, 480), ry = h * k;
     var H = Math.round(h + 2 * ry * 0.98 - h * 0.45 + 30);
     if (esc.style.height !== H + 'px') esc.style.height = H + 'px';
     if (it[0].style.width !== w + 'px') it.forEach(function(f){ f.style.width = w + 'px'; });
