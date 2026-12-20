@@ -153,7 +153,8 @@
 
 <div class="paso" id="paso2">
 <div class="sorpresa"><p>¿No sabes con qué combinarlo? Cada vez que lo tocas te proponemos un look distinto.</p><button class="btn b-osc" type="button" onclick="azar()">SORPRÉNDEME</button></div>
-<div class="grupo"><h3>PARTE DE ABAJO <em id="nAbajo"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oAbajo',-1)">‹</button><div class="pista" id="oAbajo"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oAbajo',1)">›</button></div></div>
+<div class="grupo"><h3>PANTALONES Y SHORTS <em id="nPant"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oPant',-1)">‹</button><div class="pista" id="oPant"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oPant',1)">›</button></div></div>
+<div class="grupo"><h3>FALDAS <em id="nFalda"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oFalda',-1)">‹</button><div class="pista" id="oFalda"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oFalda',1)">›</button></div></div>
 <div class="grupo"><h3>ZAPATOS <em id="nZapatos"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oZapatos',-1)">‹</button><div class="pista" id="oZapatos"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oZapatos',1)">›</button></div></div>
 <div class="grupo"><h3>CINTURÓN <em id="nCinturon"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCinturon',-1)">‹</button><div class="pista" id="oCinturon"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCinturon',1)">›</button></div></div>
 <div class="grupo"><h3>CARTERA <em id="nCartera"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCartera',-1)">‹</button><div class="pista" id="oCartera"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCartera',1)">›</button></div></div>
@@ -206,6 +207,18 @@ function rayas(d, c){ return par(d, 'stroke="' + c + '" stroke-width="1.1" fill=
 var ANCHO = 'M124 248 L151 248 L151 350 L147 808 L90 808 C93 600 100 420 108 320 C112 290 122 270 124 248Z';
 var RECTO = 'M124 248 L151 248 L151 352 L145 802 L111 802 C110 650 104 450 108 320 C112 290 122 270 124 248Z';
 var SLIM = 'M124 248 L151 248 L151 352 L143 792 L122 792 C116 650 106 450 108 320 C112 290 122 270 124 248Z';
+/* pantalón: largo (y), bota por fuera (x) y por dentro (xi) */
+function PAN(y, x, xi){ return 'M124 248 L151 248 L151 352 L' + xi + ' ' + y + ' L' + x + ' ' + y + ' C' + (x + 4) + ' ' + Math.round(y - (y - 320) * .4) + ' 104 400 108 320 C112 290 122 270 124 248Z'; }
+/* falda: largo (y) y vuelo del ruedo (x) */
+function FAL(y, x){ return 'M124 248 L151 248 L151 ' + y + ' L' + x + ' ' + y + ' C' + (x + 6) + ' ' + Math.round(y - (y - 320) * .45) + ' 104 380 110 320 C114 290 122 270 124 248Z'; }
+/* volantes: líneas de cada piso y ruedo ondulado */
+function VOL(y, x, pisos, c){
+  var o = '', h = (y - 300) / pisos;
+  for (var k = 1; k < pisos; k++) { var yy = Math.round(300 + h * k), xx = Math.round(110 + (x - 110) * (yy - 300) / (y - 300)); o += 'M' + xx + ' ' + yy + ' Q' + Math.round((xx + 151) / 2) + ' ' + (yy + 6) + ' 151 ' + yy + ' '; }
+  var w = '', n = 5, d = (151 - x) / n; for (var m = 0; m < n; m++) w += ' Q' + Math.round(x + d * (m + .5)) + ' ' + (y + 9) + ' ' + Math.round(x + d * (m + 1)) + ' ' + y;
+  return rayas(o, 'rgba(0,0,0,.16)') + par('M' + x + ' ' + y + w + ' L151 ' + (y - 2) + ' L' + x + ' ' + (y - 2) + 'Z', 'fill="' + c + '" ' + LINEA);
+}
+function PLI(y, x, c){ var o = ''; for (var k = 0; k < 6; k++) o += 'M' + (112 + k * 7) + ' 300 L' + Math.round(x + 4 + k * (147 - x) / 6) + ' ' + (y - 2) + ' '; return rayas(o, c || 'rgba(0,0,0,.14)'); }
 var ABAJO = [
   {n:'Pantalón ancho de lino', c:'#E4D9C7', s:function(c){ return tela(ANCHO, c) + rayas('M100 560 L106 804 M132 600 L134 804','rgba(150,130,100,.25)'); }},
   {n:'Pantalón ancho negro', c:'#2E2724', s:function(c){ return tela(ANCHO, c) + rayas('M118 330 L110 804','rgba(255,255,255,.08)'); }},
@@ -230,6 +243,35 @@ var ABAJO = [
   {n:'Falda de lentejuelas plateada', c:'#C9C6C2', s:function(c){ return tela('M124 248 L151 248 L151 470 L98 470 C102 400 106 350 110 320 C114 290 122 270 124 248Z', c) + par('M110 300 L112 302 M120 330 L122 332 M106 360 L108 362 M130 380 L132 382 M114 410 L116 412 M126 440 L128 442 M138 300 L140 302 M140 350 L142 352','stroke="#fff" stroke-width="2.4" stroke-linecap="round"'); }},
   {n:'Falda larga verde salvia', c:'#A7B09A', s:function(c){ return tela('M124 248 L151 248 L151 792 L82 792 C90 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M112 340 L96 788 M132 340 L124 790','rgba(255,255,255,.25)'); }},
   {n:'Falda tubo vino', c:'#6E2433', s:function(c){ return tela('M124 248 L151 248 L151 600 L110 600 C108 480 106 380 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Pantalón acampanado negro', c:'#211C1A', s:function(c){ return tela(PAN(808, 92, 146), c); }},
+  {n:'Pantalón acampanado crema', c:'#EDE3D2', s:function(c){ return tela(PAN(808, 92, 146), c) + rayas('M128 300 L118 804','rgba(150,130,100,.2)'); }},
+  {n:'Jean negro ajustado', c:'#33302F', s:function(c){ return tela(PAN(796, 121, 143), c) + rayas('M126 262 C130 290 140 300 150 300','#4D4846'); }},
+  {n:'Pantalón de cuero café', c:'#5B3A28', s:function(c){ return tela(PAN(800, 114, 145), c) + rayas('M118 330 L124 796','rgba(255,255,255,.14)'); }},
+  {n:'Pantalón sastre beige', c:'#CDB89C', s:function(c){ return tela(PAN(804, 108, 146), c) + rayas('M128 300 L128 800','rgba(255,255,255,.3)'); }},
+  {n:'Pantalón satinado champaña', c:'#E2CFAE', s:function(c){ return tela(PAN(808, 96, 147), c) + rayas('M112 340 L100 804 M134 340 L132 804','rgba(255,255,255,.45)'); }},
+  {n:'Pantalón verde oliva', c:'#5F6440', s:function(c){ return tela(PAN(806, 100, 146), c); }},
+  {n:'Pantalón de rayas gris', c:'#77736F', s:function(c){ return tela(PAN(804, 106, 146), c) + rayas('M112 330 L108 800 M120 300 L118 800 M128 300 L128 800 M136 300 L138 800 M144 330 L144 800','rgba(255,255,255,.28)'); }},
+  {n:'Short de cuero negro', c:'#1F1A18', s:function(c){ return tela(PAN(380, 106, 147), c); }},
+  {n:'Short de jean', c:'#7D97B3', s:function(c){ return tela(PAN(386, 104, 147), c) + rayas('M126 262 C130 290 140 300 150 300 M106 378 L147 378','#62809F'); }},
+  {n:'Short blanco', c:'#F6F2EA', s:function(c){ return tela(PAN(392, 104, 147), c); }},
+  {n:'Short de gamuza camel', c:'#B07D52', s:function(c){ return tela(PAN(384, 105, 147), c); }},
+  {n:'Short satinado rosa', c:'#E3B9B4', s:function(c){ return tela(PAN(394, 100, 147), c) + rayas('M114 320 L108 390','rgba(255,255,255,.45)'); }},
+  {n:'Bermuda negra', c:'#2A2523', s:function(c){ return tela(PAN(480, 102, 147), c); }},
+  {n:'Minifalda de cuero negro', c:'#1F1A18', s:function(c){ return tela(FAL(420, 104), c) + rayas('M120 320 L114 416','rgba(255,255,255,.14)'); }},
+  {n:'Minifalda de jean', c:'#7D97B3', s:function(c){ return tela(FAL(424, 104), c) + rayas('M126 262 C130 290 140 300 150 300 M151 380 L151 424','#62809F'); }},
+  {n:'Minifalda blanca', c:'#F6F2EA', s:function(c){ return tela(FAL(418, 102), c); }},
+  {n:'Minifalda plisada blanca', c:'#F4F0E8', s:function(c){ return tela(FAL(430, 92), c) + PLI(430, 92, 'rgba(150,130,100,.25)'); }},
+  {n:'Minifalda de tweed rosa', c:'#D9A3A8', s:function(c){ return tela(FAL(424, 104), c) + par('M110 340 L148 340 M108 370 L148 370 M106 400 L148 400','stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-dasharray="2 2"'); }},
+  {n:'Minifalda de volantes negra', c:'#2A2523', s:function(c){ return tela(FAL(440, 90), c) + VOL(440, 90, 3, c); }},
+  {n:'Falda de volantes blanca', c:'#F6F2EA', s:function(c){ return tela(FAL(600, 86), c) + VOL(600, 86, 3, c); }},
+  {n:'Falda larga de volantes terracota', c:'#B5653F', s:function(c){ return tela(FAL(796, 78), c) + VOL(796, 78, 4, c); }},
+  {n:'Falda de volantes rosa palo', c:'#E0BDB4', s:function(c){ return tela(FAL(640, 84), c) + VOL(640, 84, 4, c); }},
+  {n:'Falda larga de lino beige', c:'#D9C9AE', s:function(c){ return tela(FAL(792, 84), c) + rayas('M112 340 L98 788','rgba(150,130,100,.2)'); }},
+  {n:'Falda larga negra con abertura', c:'#211C1A', s:function(c){ return tela(FAL(792, 90), c) + par('M104 600 L100 792','stroke="#D8CBBE" stroke-width="2"'); }},
+  {n:'Falda maxi de gasa rosa', c:'#E8C9C4', s:function(c){ return tela(FAL(800, 74), c) + rayas('M110 330 L90 796 M126 330 L116 796 M140 330 L136 796','rgba(255,255,255,.4)'); }},
+  {n:'Falda midi plisada dorada', c:'#C9A86A', s:function(c){ return tela(FAL(620, 88), c) + PLI(620, 88, 'rgba(255,255,255,.3)'); }},
+  {n:'Falda de crochet crema', c:'#EDE3D2', s:function(c){ return tela(FAL(600, 94), c) + par('M106 340 L150 340 M104 380 L150 380 M102 420 L150 420 M100 460 L150 460 M98 500 L150 500 M96 540 L150 540 M95 580 L150 580','stroke="#CDBFAA" stroke-width="1.4" stroke-dasharray="3 3"'); }},
+  {n:'Falda cruzada camel', c:'#B58658', s:function(c){ return tela(FAL(590, 94), c) + par('M151 300 L120 586','stroke="rgba(0,0,0,.18)" stroke-width="1.2" fill="none"'); }},
   {n:'Falda midi de cuero café', c:'#5E3E2C', s:function(c){ return tela('M124 248 L151 248 L151 610 L96 610 C100 480 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M120 330 L108 606','rgba(255,255,255,.12)'); }}
 ];
 var ZAPATOS = [
@@ -304,10 +346,10 @@ function degrade(a){ var sin = a[0].c ? [] : [a[0]], resto = a.slice(sin.length)
 ABAJO = degrade(ABAJO); ZAPATOS = degrade(ZAPATOS); CINTURONES = degrade(CINTURONES); CARTERAS = degrade(CARTERAS); ARETES = degrade(ARETES); LENTES = degrade(LENTES);
 var GRUPOS = {abajo:ABAJO, zapatos:ZAPATOS, cinturon:CINTURONES, cartera:CARTERAS, aretes:ARETES, lentes:LENTES};
 var CAPAS = {abajo:'capaAbajo', zapatos:'capaZapatos', cinturon:'capaCinturon', cartera:'capaCartera', aretes:'capaAretes', lentes:'capaLentes'};
-var OPC = {abajo:'oAbajo', zapatos:'oZapatos', cinturon:'oCinturon', cartera:'oCartera', aretes:'oAretes', lentes:'oLentes'};
+var OPC = {abajo:'oPant', zapatos:'oZapatos', cinturon:'oCinturon', cartera:'oCartera', aretes:'oAretes', lentes:'oLentes'};
 function idx(a, n){ for (var i = 0; i < a.length; i++) if (a[i].n === n) return i; return 0; }
 var sel = {top:2, abajo:idx(ABAJO,'Pantalón ancho de lino'), zapatos:idx(ZAPATOS,'Sandalias doradas'), cinturon:idx(CINTURONES,'Café con hebilla dorada'), cartera:idx(CARTERAS,'Tote de paja'), aretes:idx(ARETES,'Argollas doradas'), lentes:0};
-var NOMS = {abajo:'nAbajo', zapatos:'nZapatos', cinturon:'nCinturon', cartera:'nCartera', aretes:'nAretes', lentes:'nLentes'};
+var NOMS = {abajo:'nPant', zapatos:'nZapatos', cinturon:'nCinturon', cartera:'nCartera', aretes:'nAretes', lentes:'nLentes'};
 var $ = function(id){ return document.getElementById(id); };
 
 function pintarFigura(cambio){
@@ -324,18 +366,25 @@ function pintarFigura(cambio){
   $('bWa').href = 'https://wa.me/50766138730?text=' + encodeURIComponent('Hola Marale, armé este look en la web y quisiera más información del ' + t[1] + ': ' + partes.join(', ') + '.');
 }
 var NADA = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#B19D85" stroke-width="1.2"/><path d="M12 28 L28 12" stroke="#B19D85" stroke-width="1.2"/></svg>';
+function esFalda(o){ return /^(Mini)?[Ff]alda/.test(o.n); }
+/* contenedores de cada grupo: la parte de abajo se reparte en pantalones/shorts y faldas */
+function cajas(k){
+  if (k !== 'abajo') return [{p:OPC[k], n:NOMS[k], f:function(){ return true; }}];
+  return [{p:'oPant', n:'nPant', f:function(o){ return !esFalda(o); }}, {p:'oFalda', n:'nFalda', f:function(o){ return esFalda(o); }}];
+}
 function armarOpciones(){
-  for (var k in GRUPOS) {
-    $(OPC[k]).innerHTML = GRUPOS[k].map(function(o, i){
+  for (var k in GRUPOS) cajas(k).forEach(function(cj){
+    $(cj.p).innerHTML = GRUPOS[k].map(function(o, i){
+      if (!cj.f(o)) return '';
       return '<button type="button" data-k="' + k + '" data-i="' + i + '" onclick="elegir(\'' + k + '\',' + i + ')"><div class="mini">' + (o.c ? '<svg aria-hidden="true"><g>' + o.s(o.c) + '</g></svg>' : NADA) + '</div><span>' + o.n + '</span></button>';
     }).join('');
-    [].forEach.call($(OPC[k]).querySelectorAll('.mini svg'), function(sv){
+    [].forEach.call($(cj.p).querySelectorAll('.mini svg'), function(sv){
       var g = sv.querySelector('g'); if (!g) return;
       var b = g.getBBox(), m = Math.max(b.width, b.height) * .08 + 2;
       sv.setAttribute('viewBox', (b.x - m) + ' ' + (b.y - m) + ' ' + (b.width + 2*m) + ' ' + (b.height + 2*m));
     });
-    $(OPC[k]).addEventListener('scroll', flechas);
-  }
+    $(cj.p).addEventListener('scroll', flechas);
+  });
   flechas();
 }
 function flechas(){
@@ -347,15 +396,17 @@ function flechas(){
 }
 function mover(id, d){ var p = $(id); p.scrollBy({left: d * (p.clientWidth - 60), behavior:'smooth'}); }
 function centrar(k){
-  var p = $(OPC[k]), b = p.querySelector('[data-i="' + sel[k] + '"]'); if (!b) return;
+  var p = null, b = null; cajas(k).forEach(function(cj){ var x = $(cj.p).querySelector('[data-i="' + sel[k] + '"]'); if (x) { p = $(cj.p); b = x; } }); if (!b) return;
   var x = b.offsetLeft - p.offsetLeft - (p.clientWidth - b.offsetWidth) / 2;
   p.scrollTo({left: Math.max(0, x), behavior:'smooth'});
 }
 function pintarOpciones(){
   $('oTop').innerHTML = TOPS.map(function(t, i){ return '<button type="button" class="' + (sel.top === i ? 'act' : '') + '" onclick="elegir(\'top\',' + i + ')" aria-label="' + t[1] + '"><img src="inicio-sf/' + t[0] + '.webp" alt="" loading="lazy"></button>'; }).join('');
   for (var k in GRUPOS) {
-    [].forEach.call($(OPC[k]).children, function(b){ b.classList.toggle('act', +b.getAttribute('data-i') === sel[k]); b.setAttribute('aria-pressed', +b.getAttribute('data-i') === sel[k]); });
-    $(NOMS[k]).textContent = GRUPOS[k][sel[k]].n;
+    cajas(k).forEach(function(cj){
+      [].forEach.call($(cj.p).children, function(b){ b.classList.toggle('act', +b.getAttribute('data-i') === sel[k]); b.setAttribute('aria-pressed', +b.getAttribute('data-i') === sel[k]); });
+      $(cj.n).textContent = cj.f(GRUPOS[k][sel[k]]) ? GRUPOS[k][sel[k]].n : '';
+    });
   }
 }
 function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
