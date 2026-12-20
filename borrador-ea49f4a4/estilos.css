@@ -293,3 +293,5 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
  .el-modo button b{font-size:11px}
  .el-modo button small{font-size:12px}
 }
+/* TU LOOK: chicas un poco más grandes, sin mover el carrusel */
+.el-mod img{transform:scale(1.12);transform-origin:50% 95%}
