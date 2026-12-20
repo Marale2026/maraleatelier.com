@@ -165,6 +165,7 @@
 <div class="falta-f"><input id="fPrenda" required maxlength="80" placeholder="Ej.: jean negro, blazer camel…" aria-label="Prenda que te falta"><button class="btn b-osc" type="submit">ENVIAR</button></div>
 <label class="falta-c"><input type="email" id="fCorreo" maxlength="120" placeholder="Tu correo (opcional)" aria-label="Tu correo, opcional"></label>
 <label class="falta-a" id="fAcepta" style="display:none!important"><input type="checkbox" id="fOk"><span>Acepto que Marale me escriba para avisarme cuando la agregue. Solo usaremos tu correo para eso y puedes pedir que lo borremos cuando quieras.</span></label>
+<label class="falta-a" id="fNoticias" style="display:none!important"><input type="checkbox" id="fNot"><span>Quiero recibir noticias de Marale: piezas nuevas y lanzamientos. Puedes darte de baja cuando quieras.</span></label>
 <p class="falta-ok" id="fGracias" hidden>¡Gracias! Ya nos llegó tu idea.</p>
 </form>
 <div class="resumen"><p id="resumen"></p><p><button class="cambiar" type="button" onclick="irPaso(1)">Cambiar el top</button></p>
@@ -378,18 +379,18 @@ function azar(){
   var f = $('figura'); f.style.transition = 'none'; f.style.opacity = .3; setTimeout(function(){ f.style.transition = 'opacity .35s'; f.style.opacity = 1; }, 20);
 }
 var armado = false;
-$('fCorreo').addEventListener('input', function(){ $('fAcepta').style.cssText = this.value.trim() ? '' : 'display:none!important'; });
+$('fCorreo').addEventListener('input', function(){ var v = this.value.trim() ? '' : 'display:none!important'; $('fAcepta').style.cssText = v; $('fNoticias').style.cssText = v; });
 /* ¿Te falta una pieza? En el borrador todavía no se envía a ningún lado: falta conectarlo a la app. */
 function pedirPrenda(e){
   e.preventDefault();
   var prenda = $('fPrenda').value.trim(), correo = $('fCorreo').value.trim();
   if (!prenda) return false;
   if (correo && !$('fOk').checked) { $('fOk').focus(); $('fAcepta').style.color = '#9E2B2B'; return false; }
-  var datos = {prenda: prenda, correo: correo, acepta: !!(correo && $('fOk').checked), top: TOPS[sel.top][1]};
+  var datos = {prenda: prenda, correo: correo, acepta: !!(correo && $('fOk').checked), noticias: !!(correo && $('fNot').checked), origen: 'Arma tu look', fecha: new Date().toISOString(), top: TOPS[sel.top][1]};
   if (window.PRENDAS_URL) fetch(window.PRENDAS_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(datos)}).catch(function(){});
   if (window.gtag) gtag('event', 'pedir_prenda', {prenda: prenda});
   $('fGracias').textContent = correo ? '¡Gracias! Ya nos llegó tu idea. Te escribimos cuando "' + prenda + '" esté en el juego.' : '¡Gracias! Ya nos llegó tu idea.';
-  $('fGracias').hidden = false; $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important';
+  $('fGracias').hidden = false; $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important'; $('fNoticias').style.cssText = 'display:none!important'; $('fNot').checked = false;
   return false;
 }
 pintarOpciones(); pintarFigura();
