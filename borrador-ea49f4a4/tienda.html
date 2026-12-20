@@ -58,15 +58,15 @@
 .tienda .sub{max-width:520px;margin:10px 0 0}
 .carrito-btn{display:inline-flex;align-items:center;gap:10px;background:var(--osc);color:var(--crema);border:0;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.18em;padding:15px 22px;cursor:pointer}
 .carrito-btn b{background:var(--oro);color:var(--osc);border-radius:20px;min-width:22px;padding:2px 7px;font-size:11px}
-.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 26px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:30px 22px}
 .prod{display:flex;flex-direction:column;min-width:0}
-.prod .foto{position:relative;background:#EDE7E0;aspect-ratio:3/4;overflow:hidden}
+.prod .foto{position:relative;background:#EDE7E0;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
 .prod .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .prod.agotado .foto img{opacity:.45}
 .prod .sello{position:absolute;left:12px;top:12px;background:var(--crema);font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.2em;padding:6px 9px}
-.prod h3{font-size:24px;margin:14px 0 2px}
-.prod .mtl{font-size:14px;color:var(--cafe);margin:0}
-.prod .fila{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 12px;font-size:14px}
+.prod h3{font-size:21px;margin:10px 0 2px}
+.prod .mtl{font-size:13px;font-size:14px;color:var(--cafe);margin:0}
+.prod .fila{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px;font-size:13px}
 .prod .precio{font-size:18px;font-weight:500;color:var(--osc)}
 .prod .quedan{color:var(--rot)}
 .prod button{margin-top:auto}
@@ -116,6 +116,40 @@
 .escena .vacio{color:var(--rot);font-size:14px}
 .escena .hora{color:var(--taupe);font-size:12px;margin-right:6px}
 @media (max-width:640px){.tienda{padding-top:40px}.rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.b-agregar{font-size:9px;letter-spacing:.12em;padding:12px 6px}.carrito-btn{width:100%;justify-content:center}.prod h3{font-size:19px}.prod .fila{flex-direction:column;gap:2px}.escena{padding:22px 18px}}
+.minis{display:flex;gap:5px;margin-top:6px;min-height:42px}
+.minis img{width:32px;height:42px;object-fit:cover;cursor:pointer;opacity:.55;border:1px solid transparent;background:#EDE7E0}
+.minis img.act{opacity:1;border-color:var(--cafe)}
+.mas-fotos{position:absolute;right:10px;bottom:10px;background:rgba(243,240,237,.92);font-size:11px;padding:4px 8px}
+.filtros{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;padding:18px 0 22px;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena);margin-bottom:30px}
+.filtros label{min-width:150px;flex:0 1 180px}
+.filtros select{padding:10px 12px;font-size:14px}
+.filtros .cuenta{margin-left:auto;font-size:14px;color:var(--rot);align-self:center}
+.filtros .limpiar{background:none;border:0;text-decoration:underline;color:var(--cafe);cursor:pointer;font-size:13px;align-self:center}
+.sin-res{grid-column:1/-1;text-align:center;color:var(--rot);padding:40px 0}
+/* ficha de la pieza */
+.ficha{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;padding:30px}
+.ficha.ver{display:flex}
+.ficha .caja{position:relative;background:var(--crema);width:min(1080px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding:34px}
+.ficha .x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:30px;cursor:pointer;color:var(--osc);z-index:2}
+.galeria-f .grande{position:relative;background:#EDE7E0;aspect-ratio:3/4}
+.galeria-f .grande img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria-f .fl{position:absolute;top:50%;transform:translateY(-50%);background:rgba(243,240,237,.85);border:0;width:38px;height:38px;cursor:pointer;font-size:20px;color:var(--osc)}
+.galeria-f .fl.i{left:10px}.galeria-f .fl.d{right:10px}
+.galeria-f .minis img{width:54px;height:72px}
+.ficha h2{font-size:clamp(34px,4vw,46px);margin:0 0 4px}
+.ficha .sku{font-size:12px;color:var(--taupe);letter-spacing:.1em;margin:0 0 14px}
+.ficha .precio{font-size:24px;color:var(--osc);margin:0}
+.ficha .quedan{color:var(--rot);font-size:14px;margin:4px 0 18px}
+.ficha .b-agregar{padding:16px;margin-bottom:22px}
+.ficha h4{font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--rot);margin:18px 0 6px;font-weight:400}
+.ficha p.t,.ficha ul{font-size:15px;line-height:1.6;margin:0}
+.ficha ul{padding-left:18px}
+#fDatos{display:block}
+.dir-grupo{display:none}.dir-grupo.ver{display:block}
+.panel .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.panel textarea{margin-top:6px}
+@media (max-width:820px){.ficha{padding:0}.ficha .caja{grid-template-columns:1fr;gap:20px;padding:20px;height:100%;max-height:none}}
+@media (max-width:640px){.filtros label{flex:1 1 calc(50% - 9px);min-width:0}.filtros .cuenta{margin-left:0}.minis img{width:26px;height:35px}.minis{min-height:35px}}
 </style>
 
 <div class="sim-aviso">SIMULACIÓN · precios y existencias de mentira · no se cobra ni se envía nada</div>
@@ -127,6 +161,15 @@
 <p class="sub">Hechas a mano en ediciones limitadas. Las existencias se actualizan en vivo.</p></div>
 <button class="carrito-btn" type="button" onclick="abrir('bolsa')">CARRITO <b id="nBolsa">0</b></button>
 </div>
+<div class="filtros" id="filtros">
+<label>CATEGORÍA<select id="fCat"></select></label>
+<label>MODELO<select id="fMod"></select></label>
+<label>MATERIAL<select id="fMat"></select></label>
+<label>DISPONIBILIDAD<select id="fDisp"><option value="">Todas</option><option value="si">Disponibles</option><option value="no">Agotadas</option></select></label>
+<label>ORDENAR<select id="fOrd"><option value="">Destacadas</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option></select></label>
+<button class="limpiar" type="button" onclick="limpiarFiltros()">Quitar filtros</button>
+<span class="cuenta" id="cuenta"></span>
+</div>
 <div class="rejilla" id="rejilla"></div>
 
 <section class="escena" aria-live="polite">
@@ -137,7 +180,8 @@
 </section>
 </div></main>
 
-<div class="velo" id="velo" onclick="cerrarPanel()"></div>
+<div class="velo" id="velo" onclick="cerrarTodo()"></div>
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-label="Detalle de la pieza" onclick="if(event.target===this)cerrarFicha()"><div class="caja" id="fichaCaja"></div></div>
 <aside class="panel" id="panel" aria-label="Carrito de compra">
 <div class="pcab"><p id="pTit">TU CARRITO</p><button class="x" type="button" aria-label="Cerrar" onclick="cerrarPanel()">×</button></div>
 <div class="pcuerpo" id="pCuerpo"></div>
@@ -151,30 +195,48 @@
 
 <script src="comun.js"></script>
 <script>
-/* ====== SIMULACIÓN: todo es de mentira (precios, existencias, pedido y pago). Nada se guarda ni se envía. ====== */
+/* ====== SIMULACIÓN: todo es de mentira (precios, existencias, textos, pedido y pago). Nada se guarda ni se envía. ====== */
 var VACUNO = 'Cuero vacuno', MIXTO = 'Cuero vacuno y de oveja';
+/* Textos por modelo (de ejemplo). En la tienda real vendrían de la ficha de la pieza en la app. */
+var MODELOS = {
+  'Aurora': {d:'Top halter de líneas limpias con cierre frontal de argollas metálicas. El cuero se corta y se cose a mano, con una puntada visible en todo el borde que enmarca la pieza.',
+    det:['Cierre frontal con dos argollas metálicas','Cuello alto que se abrocha en la nuca','Borde terminado a mano con puntada decorativa','Espalda descubierta']},
+  'Serena': {d:'Top de cuero con flores tejidas a crochet que se aplican una a una. Une la firmeza del cuero con la suavidad del tejido y da una pieza ligera y con mucho movimiento.',
+    det:['Flores tejidas a crochet y cosidas a mano','Cuello halter con amarre','Bordes de cuero rematados a mano','Espalda descubierta']},
+  'Sienna': {d:'Top de paneles de cuero en rombo unidos con crochet. Cada unión se teje a mano, por eso cada pieza tiene pequeñas diferencias que la hacen propia.',
+    det:['Paneles de cuero en rombo','Uniones tejidas a crochet a mano','Cuello alto con cierre en la nuca','Terminación en puntas en el bajo']},
+  'Knox': {d:'Top halter de rombos de cuero unidos con crochet, con lazo para amarrar en el cuello. Una pieza de carácter, fácil de llevar de día o de noche.',
+    det:['Rombos de cuero unidos con crochet','Lazo para amarrar en el cuello','Escote en V','Espalda descubierta']},
+  'Austral': {d:'Top de cuero vacuno y de oveja con tachas metálicas aplicadas a mano. Estructurado, con hebillas en la espalda para ajustarlo al cuerpo.',
+    det:['Tachas metálicas aplicadas a mano','Hebillas en la espalda para ajustar','Combinación de cuero vacuno y de oveja','Cuello alto']}
+};
+var L = function(s){ return ['inicio/' + s + '.jpg']; };
+var LK = function(f, s){ return ['inicio/' + f + '.jpg', 'looks/' + s + '-01.jpg', 'looks/' + s + '-02.jpg', 'looks/' + s + '-03.jpg']; };
 var PIEZAS = [ /* en la tienda real esta lista la daría la app en vivo */
-  {sku:'01-0086', n:'Top Aurora',  m:VACUNO, t:'Talla ajustable XS-L', p:185, s:3, f:'86-aurora'},
-  {sku:'01-0067', n:'Top Serena',  m:MIXTO,  t:'Talla S',              p:240, s:1, f:'67-serena'},
-  {sku:'01-0034', n:'Top Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:2, f:'34-sienna'},
-  {sku:'01-0070', n:'Top Serena',  m:MIXTO,  t:'Talla M',              p:240, s:0, f:'70-serena'},
-  {sku:'01-0068', n:'Top Serena',  m:MIXTO,  t:'Talla S',              p:255, s:2, f:'68-serena'},
-  {sku:'01-0069', n:'Top Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:1, f:'69-sienna'},
-  {sku:'01-0031', n:'Top Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:4, f:'31-sienna'},
-  {sku:'01-0029', n:'Top Knox',    m:VACUNO, t:'Talla M',              p:195, s:2, f:'29-knox'},
-  {sku:'01-0038', n:'Top Austral', m:MIXTO,  t:'Talla S',              p:290, s:1, f:'38-austral'},
-  {sku:'01-0084', n:'Top Aurora',  m:VACUNO, t:'Talla ajustable XS-L', p:185, s:0, f:'84-aurora'},
-  {sku:'01-0078', n:'Top Serena',  m:VACUNO, t:'Talla M',              p:230, s:3, f:'78-serena'}
+  {sku:'01-0086', cat:'Tops', mod:'Aurora',  m:VACUNO, t:'Talla ajustable XS-L', p:185, s:3, fotos:L('86-aurora')},
+  {sku:'01-0067', cat:'Tops', mod:'Serena',  m:MIXTO,  t:'Talla S',              p:240, s:1, fotos:LK('67-serena','serena-p206701')},
+  {sku:'01-0034', cat:'Tops', mod:'Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:2, fotos:LK('34-sienna','sienna-p103401')},
+  {sku:'01-0070', cat:'Tops', mod:'Serena',  m:MIXTO,  t:'Talla M',              p:240, s:0, fotos:L('70-serena')},
+  {sku:'01-0068', cat:'Tops', mod:'Serena',  m:MIXTO,  t:'Talla S',              p:255, s:2, fotos:L('68-serena')},
+  {sku:'01-0069', cat:'Tops', mod:'Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:1, fotos:LK('69-sienna','sienna-p106901')},
+  {sku:'01-0031', cat:'Tops', mod:'Sienna',  m:VACUNO, t:'Talla ajustable XS-L', p:210, s:4, fotos:LK('31-sienna','sienna-p103101')},
+  {sku:'01-0029', cat:'Tops', mod:'Knox',    m:VACUNO, t:'Talla M',              p:195, s:2, fotos:LK('29-knox','knox-p102901')},
+  {sku:'01-0038', cat:'Tops', mod:'Austral', m:MIXTO,  t:'Talla S',              p:290, s:1, fotos:LK('38-austral','austral-p103801')},
+  {sku:'01-0084', cat:'Tops', mod:'Aurora',  m:VACUNO, t:'Talla ajustable XS-L', p:185, s:0, fotos:L('84-aurora')},
+  {sku:'01-0078', cat:'Tops', mod:'Serena',  m:VACUNO, t:'Talla M',              p:230, s:3, fotos:L('78-serena')}
 ];
+PIEZAS.forEach(function(x, i){ x.n = 'Top ' + x.mod; x.orden = i; x.fa = 0; });
 var ENVIOS = [
-  {id:'retiro', t:'Retiro en el atelier, Ciudad de Panamá', d:'Te avisamos cuando esté lista.', c:0},
-  {id:'pty',    t:'Envío dentro de Panamá', d:'2 a 4 días hábiles (precio de prueba).', c:8},
-  {id:'int',    t:'Envío internacional', d:'7 a 12 días hábiles (precio de prueba).', c:35}
+  {id:'ciudad', t:'Envío en Ciudad de Panamá', d:'De 1 a 3 días hábiles.', c:0},
+  {id:'interior', t:'Envío al interior del país', d:'Tarifa y plazo por definir (precio de prueba).', c:10},
+  {id:'int', t:'Envío internacional', d:'Tarifa y plazo por definir (precio de prueba).', c:35}
 ];
+var PROVINCIAS = ['Bocas del Toro','Coclé','Colón','Chiriquí','Darién','Herrera','Los Santos','Panamá','Panamá Oeste','Veraguas','Comarca Guna Yala','Comarca Emberá-Wounaan','Comarca Ngäbe-Buglé','Comarca Naso Tjër Di'];
 var ITBMS = 0.07, MIN_APARTE = 15;
-var bolsa = {}, paso = 'bolsa', envio = 'retiro', datos = {}, reloj = null, vence = 0, nPedido = 0;
+var bolsa = {}, paso = 'bolsa', envio = 'ciudad', datos = {}, reloj = null, vence = 0, nPedido = 0, fichaSku = null, fichaFoto = 0;
 var $ = function(id){ return document.getElementById(id); };
 var dinero = function(v){ return '$' + v.toFixed(2); };
+var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 var pieza = function(sku){ return PIEZAS.filter(function(x){ return x.sku === sku; })[0]; };
 function contar(){ var n = 0; for (var k in bolsa) n += bolsa[k]; return n; }
 function subtotal(){ var s = 0; for (var k in bolsa) s += bolsa[k] * pieza(k).p; return s; }
@@ -187,26 +249,72 @@ function escena(txt){
   $('escena').innerHTML = lineas.join('');
 }
 
-function pintarRejilla(){
-  $('rejilla').innerHTML = PIEZAS.map(function(x){
-    var libres = x.s - (bolsa[x.sku] || 0), ago = x.s === 0;
-    return '<article class="prod' + (ago ? ' agotado' : '') + '">' +
-      '<div class="foto"><img src="inicio/' + x.f + '.jpg" alt="' + x.n + ', ' + x.m.toLowerCase() + '" loading="lazy" width="750" height="1000">' +
-      (ago ? '<span class="sello">AGOTADA</span>' : x.s === 1 ? '<span class="sello">ÚLTIMA</span>' : '') + '</div>' +
-      '<h3>' + x.n + '</h3><p class="mtl">' + x.m + ' · ' + x.t + '</p>' +
-      '<div class="fila"><span class="precio">' + dinero(x.p) + '</span><span class="quedan">' + (ago ? 'Sin existencias' : 'Edición limitada · quedan ' + x.s) + '</span></div>' +
-      '<button class="b-agregar" type="button" ' + (libres <= 0 ? 'disabled' : '') + ' onclick="agregar(\'' + x.sku + '\')">' +
-      (ago ? 'AGOTADA' : libres <= 0 ? 'YA ESTÁN EN TU CARRITO' : 'AGREGAR AL CARRITO') + '</button></article>';
-  }).join('');
-  $('nBolsa').textContent = contar();
+/* ---------- filtros (como el portal) ---------- */
+function opciones(id, campo, todas){
+  var vals = []; PIEZAS.forEach(function(x){ if (vals.indexOf(x[campo]) < 0) vals.push(x[campo]); });
+  vals.sort();
+  $(id).innerHTML = '<option value="">' + todas + '</option>' + vals.map(function(v){ return '<option>' + esc(v) + '</option>'; }).join('');
+}
+opciones('fCat', 'cat', 'Todas'); opciones('fMod', 'mod', 'Todos'); opciones('fMat', 'm', 'Todos');
+['fCat','fMod','fMat','fDisp','fOrd'].forEach(function(id){ $(id).addEventListener('change', pintarRejilla); });
+function limpiarFiltros(){ ['fCat','fMod','fMat','fDisp','fOrd'].forEach(function(id){ $(id).value = ''; }); pintarRejilla(); }
+function filtradas(){
+  var c = $('fCat').value, mo = $('fMod').value, ma = $('fMat').value, d = $('fDisp').value, o = $('fOrd').value;
+  var r = PIEZAS.filter(function(x){ return (!c || x.cat === c) && (!mo || x.mod === mo) && (!ma || x.m === ma) && (!d || (d === 'si' ? x.s > 0 : x.s === 0)); });
+  r.sort(function(a, b){
+    if (o === 'pa') return a.p - b.p || a.orden - b.orden;
+    if (o === 'pd') return b.p - a.p || a.orden - b.orden;
+    return (a.s === 0) - (b.s === 0) || a.orden - b.orden; /* agotadas al final, como en el portal */
+  });
+  return r;
 }
 
+function textoBoton(x){ var libres = x.s - (bolsa[x.sku] || 0); return x.s === 0 ? 'AGOTADA' : libres <= 0 ? 'YA ESTÁN EN TU CARRITO' : 'AGREGAR AL CARRITO'; }
+function pintarRejilla(){
+  var lista = filtradas();
+  $('cuenta').textContent = lista.length + (lista.length === 1 ? ' pieza' : ' piezas');
+  $('rejilla').innerHTML = lista.length ? lista.map(function(x){
+    var libres = x.s - (bolsa[x.sku] || 0), ago = x.s === 0;
+    return '<article class="prod' + (ago ? ' agotado' : '') + '">' +
+      '<div class="foto" onclick="abrirFicha(\'' + x.sku + '\')" title="Ver detalles"><img src="' + x.fotos[x.fa] + '" alt="' + esc(x.n + ', ' + x.m.toLowerCase()) + '" loading="lazy" width="750" height="1000">' +
+      (ago ? '<span class="sello">AGOTADA</span>' : x.s === 1 ? '<span class="sello">ÚLTIMA</span>' : '') +
+      (x.fotos.length > 1 ? '<span class="mas-fotos">' + x.fotos.length + ' fotos</span>' : '') + '</div>' +
+      '<div class="minis">' + (x.fotos.length > 1 ? x.fotos.map(function(f, i){ return '<img src="' + f + '" alt="Foto ' + (i + 1) + '" loading="lazy" class="' + (i === x.fa ? 'act' : '') + '" onclick="fotoTarjeta(\'' + x.sku + '\',' + i + ')">'; }).join('') : '') + '</div>' +
+      '<h3>' + esc(x.n) + '</h3><p class="mtl">' + esc(x.m + ' · ' + x.t) + '</p>' +
+      '<div class="fila"><span class="precio">' + dinero(x.p) + '</span><span class="quedan">' + (ago ? 'Sin existencias' : 'Quedan ' + x.s) + '</span></div>' +
+      '<button class="b-agregar" type="button" ' + (libres <= 0 ? 'disabled' : '') + ' onclick="agregar(\'' + x.sku + '\')">' + textoBoton(x) + '</button></article>';
+  }).join('') : '<p class="sin-res">No hay piezas con esos filtros.</p>';
+  $('nBolsa').textContent = contar();
+}
+function fotoTarjeta(sku, i){ pieza(sku).fa = i; pintarRejilla(); }
+
+/* ---------- ficha de la pieza: todas las fotos y la descripción completa ---------- */
+function abrirFicha(sku){ fichaSku = sku; fichaFoto = pieza(sku).fa; pintarFicha(); $('ficha').classList.add('ver'); $('velo').classList.add('ver'); }
+function cerrarFicha(){ $('ficha').classList.remove('ver'); if (!$('panel').classList.contains('ver')) $('velo').classList.remove('ver'); fichaSku = null; }
+function moverFoto(d){ var x = pieza(fichaSku), n = x.fotos.length; fichaFoto = (fichaFoto + d + n) % n; pintarFicha(); }
+function pintarFicha(){
+  var x = pieza(fichaSku), md = MODELOS[x.mod], libres = x.s - (bolsa[x.sku] || 0), varias = x.fotos.length > 1;
+  $('fichaCaja').innerHTML = '<button class="x" type="button" aria-label="Cerrar" onclick="cerrarFicha()">×</button>' +
+    '<div class="galeria-f"><div class="grande"><img src="' + x.fotos[fichaFoto] + '" alt="' + esc(x.n) + ', foto ' + (fichaFoto + 1) + '">' +
+    (varias ? '<button class="fl i" type="button" aria-label="Foto anterior" onclick="moverFoto(-1)">‹</button><button class="fl d" type="button" aria-label="Foto siguiente" onclick="moverFoto(1)">›</button>' : '') + '</div>' +
+    (varias ? '<div class="minis">' + x.fotos.map(function(f, i){ return '<img src="' + f + '" alt="Foto ' + (i + 1) + '" class="' + (i === fichaFoto ? 'act' : '') + '" onclick="fichaFoto=' + i + ';pintarFicha()">'; }).join('') + '</div>' : '') + '</div>' +
+    '<div><p class="rotulo">' + esc(x.cat) + '</p><h2>' + esc(x.n) + '</h2><p class="sku">SKU ' + x.sku + '</p>' +
+    '<p class="precio">' + dinero(x.p) + '</p><p class="quedan">' + (x.s === 0 ? 'Agotada' : 'Edición limitada · quedan ' + x.s) + ' · ITBMS incluido</p>' +
+    '<button class="b-agregar" type="button" ' + (libres <= 0 ? 'disabled' : '') + ' onclick="agregar(\'' + x.sku + '\')">' + textoBoton(x) + '</button>' +
+    '<h4>DESCRIPCIÓN</h4><p class="t">' + esc(md.d) + '</p>' +
+    '<h4>DETALLES</h4><ul>' + md.det.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '<li>Hecho a mano en nuestro taller en Panamá</li><li>Pieza numerada, de una edición limitada</li></ul>' +
+    '<h4>MATERIAL</h4><p class="t">' + esc(x.m) + '. Cada cuero tiene su propia textura y marcas naturales: no son defectos, son parte de la pieza.</p>' +
+    '<h4>TALLA</h4><p class="t">' + esc(x.t) + (/ajustable/.test(x.t) ? ': se ajusta con el amarre, así que sirve para varias tallas.' : '. Si tienes dudas con la talla, escríbenos por WhatsApp antes de comprar.') + '</p>' +
+    '<h4>CUIDADO</h4><p class="t">Limpia con un paño suave y seco. No lavar ni mojar. Guárdala en su bolsa de tela, lejos del sol directo y la humedad.</p></div>';
+}
+
+/* ---------- carrito ---------- */
 function agregar(sku){
   var x = pieza(sku);
   if ((bolsa[sku] || 0) >= x.s) return;
   bolsa[sku] = (bolsa[sku] || 0) + 1;
   escena('Se agregó <b>' + x.n + ' (SKU ' + sku + ')</b> al carrito. La app <b>todavía no aparta</b> la pieza: solo revisa que queden ' + x.s + ' en existencia.');
-  pintarRejilla(); paso = 'bolsa'; abrir('bolsa');
+  pintarRejilla(); if (fichaSku) cerrarFicha(); paso = 'bolsa'; abrir('bolsa');
 }
 function cambiar(sku, d){
   var x = pieza(sku), n = (bolsa[sku] || 0) + d;
@@ -214,18 +322,25 @@ function cambiar(sku, d){
   if (n <= 0) delete bolsa[sku]; else bolsa[sku] = n;
   pintarRejilla(); pintarPanel();
 }
-
 function abrir(p){ if (p) paso = p; pintarPanel(); $('velo').classList.add('ver'); $('panel').classList.add('ver'); }
 function cerrarPanel(){ if (paso === 'pago') return; $('velo').classList.remove('ver'); $('panel').classList.remove('ver'); if (paso === 'listo') { paso = 'bolsa'; } }
+function cerrarTodo(){ if (fichaSku) cerrarFicha(); else cerrarPanel(); }
 
 function resumen(){
   var sub = subtotal(), env = costoEnvio(), total = sub + env, imp = total - total / (1 + ITBMS);
   return '<div class="tot"><span>Piezas</span><span>' + dinero(sub) + '</span></div>' +
     (paso !== 'bolsa' ? '<div class="tot"><span>Envío</span><span>' + (env ? dinero(env) : 'Gratis') + '</span></div>' : '') +
     '<div class="tot g"><span>Total</span><span>' + dinero(paso === 'bolsa' ? sub : total) + '</span></div>' +
-    '<p class="nota">Precios en USD con ITBMS (7 %) incluido' + (paso !== 'bolsa' ? ': ' + dinero(imp) + ' de ITBMS' : '') + '.</p>';
+    '<p class="nota">Precios en USD con ITBMS (7 %) incluido' + (paso !== 'bolsa' ? ': ' + dinero(imp) + ' de ITBMS' : '') + '.' + (paso === 'bolsa' ? ' El envío en Ciudad de Panamá es gratis.' : '') + '</p>';
 }
 
+function campo(nombre, etiqueta, extra){ return '<label>' + etiqueta + '<input name="' + nombre + '" value="' + esc(datos[nombre]) + '" ' + (extra || '') + '></label>'; }
+function campoDir(){ /* dirección completa, como se da en Panamá */
+  return campo('calle', 'CALLE O AVENIDA', 'autocomplete="address-line1"') +
+    campo('resid', 'RESIDENCIAL, EDIFICIO O PH') +
+    '<div class="dos">' + campo('casa', 'CASA O APTO. N.º') + campo('torre', 'TORRE O PISO (SI APLICA)') + '</div>' +
+    '<label>SEÑAS O PUNTOS DE REFERENCIA<textarea name="senas" rows="2" placeholder="Ej.: frente al parque, portón negro, al lado del supermercado">' + esc(datos.senas) + '</textarea></label>';
+}
 function pintarPanel(){
   var c = $('pCuerpo'), pie = $('pPie');
   if (paso === 'bolsa') {
@@ -233,7 +348,7 @@ function pintarPanel(){
     var ks = Object.keys(bolsa);
     if (!ks.length) { c.innerHTML = '<p>Tu carrito está vacío.</p>'; pie.innerHTML = ''; return; }
     c.innerHTML = ks.map(function(k){ var x = pieza(k);
-      return '<div class="lin"><img src="inicio/' + x.f + '.jpg" alt=""><div><p class="nom">' + x.n + '</p><p>' + x.m + ' · ' + x.t + '</p>' +
+      return '<div class="lin"><img src="' + x.fotos[0] + '" alt=""><div><p class="nom">' + esc(x.n) + '</p><p>' + esc(x.m + ' · ' + x.t) + '</p>' +
         '<div class="cant"><button type="button" aria-label="Quitar una" onclick="cambiar(\'' + k + '\',-1)">−</button><span>' + bolsa[k] + '</span>' +
         '<button type="button" aria-label="Agregar una" ' + (bolsa[k] >= x.s ? 'disabled' : '') + ' onclick="cambiar(\'' + k + '\',1)">+</button></div></div>' +
         '<p>' + dinero(x.p * bolsa[k]) + '</p></div>'; }).join('');
@@ -242,14 +357,18 @@ function pintarPanel(){
   else if (paso === 'datos') {
     $('pTit').textContent = 'TUS DATOS';
     c.innerHTML = '<div class="reloj" id="reloj"></div><form id="fDatos" onsubmit="return aPago(event)">' +
-      '<label>NOMBRE Y APELLIDO<input name="nombre" required autocomplete="name" value="' + (datos.nombre || '') + '"></label>' +
-      '<label>CORREO<input name="correo" type="email" required autocomplete="email" value="' + (datos.correo || '') + '"></label>' +
-      '<label>TELÉFONO O WHATSAPP<input name="tel" type="tel" required autocomplete="tel" value="' + (datos.tel || '') + '"></label>' +
-      '<label>RUC O CÉDULA (PARA LA FACTURA, OPCIONAL)<input name="ruc" value="' + (datos.ruc || '') + '"></label>' +
+      campo('nombre', 'NOMBRE Y APELLIDO', 'required autocomplete="name"') +
+      campo('correo', 'CORREO', 'type="email" required autocomplete="email"') +
+      campo('tel', 'TELÉFONO O WHATSAPP', 'type="tel" required autocomplete="tel"') +
+      campo('ruc', 'RUC O CÉDULA (PARA LA FACTURA, OPCIONAL)') +
       '<p style="font-family:Syncopate,sans-serif;font-size:9.5px;letter-spacing:.18em;color:var(--rot);margin:18px 0 8px">ENTREGA</p><div class="envio">' +
       ENVIOS.map(function(e){ return '<label><input type="radio" name="envio" value="' + e.id + '" ' + (envio === e.id ? 'checked' : '') + ' onchange="ponerEnvio(this.value)"><span><b>' + e.t + '</b> · ' + (e.c ? dinero(e.c) : 'Gratis') + '<br><small>' + e.d + '</small></span></label>'; }).join('') +
-      '</div><label style="margin-top:8px">DIRECCIÓN DE ENTREGA (SI ES ENVÍO)<input name="dir" autocomplete="street-address" value="' + (datos.dir || '') + '"></label></form>';
-    pintarPie(); tic();
+      '</div><p style="font-family:Syncopate,sans-serif;font-size:9.5px;letter-spacing:.18em;color:var(--rot);margin:18px 0 8px">DIRECCIÓN DE ENTREGA</p>' +
+      '<div class="dir-grupo" id="dirPais"><label>PAÍS<input name="pais" value="' + esc(datos.pais) + '" autocomplete="country-name"></label><div class="dos">' + campo('ciudadInt', 'CIUDAD', 'autocomplete="address-level2"') + campo('cp', 'CÓDIGO POSTAL', 'autocomplete="postal-code"') + '</div></div>' +
+      '<div class="dir-grupo" id="dirProv"><label>PROVINCIA<select name="prov"><option value="">Elige la provincia</option>' + PROVINCIAS.filter(function(p){ return p !== 'Panamá'; }).map(function(p){ return '<option' + (datos.prov === p ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>' + campo('distrito', 'DISTRITO O CIUDAD') + '</div>' +
+      '<div class="dir-grupo" id="dirCorr">' + campo('corr', 'CORREGIMIENTO O BARRIO') + '</div>' +
+      campoDir() + '</form>';
+    mostrarDir(); pintarPie(); tic();
   }
   else if (paso === 'pago') {
     $('pTit').textContent = 'PAGO';
@@ -263,27 +382,32 @@ function pintarPanel(){
   }
   else if (paso === 'listo') {
     $('pTit').textContent = 'PEDIDO CONFIRMADO';
-    c.innerHTML = '<div class="ok"><p class="rotulo">Gracias, ' + (datos.nombre || '').split(' ')[0] + '</p><h3>Pedido WEB-26-' + ('000' + nPedido).slice(-4) + '</h3>' +
-      '<p>Te enviamos la confirmación y la factura a <b>' + datos.correo + '</b>.</p><p>' + (envio === 'retiro' ? 'Te avisaremos cuando tu pieza esté lista para retirar.' : 'Te escribiremos con el número de guía cuando salga el envío.') + '</p></div>';
+    c.innerHTML = '<div class="ok"><p class="rotulo">Gracias, ' + esc((datos.nombre || '').split(' ')[0]) + '</p><h3>Pedido WEB-26-' + ('000' + nPedido).slice(-4) + '</h3>' +
+      '<p>Te enviamos la confirmación y la factura a <b>' + esc(datos.correo) + '</b>.</p><p>Te escribiremos por WhatsApp para coordinar la entrega' + (envio === 'ciudad' ? '.' : ' y te enviaremos el número de guía.') + '</p></div>';
     pie.innerHTML = '<button class="btn b-osc" type="button" onclick="cerrarPanel()">SEGUIR VIENDO</button>';
   }
 }
-function ponerEnvio(v){ envio = v; pintarPie(); }
-function pintarPie(){ $('pPie').innerHTML = resumen() + '<button class="btn b-osc" type="submit" form="fDatos">IR A PAGAR</button><button class="btn-s" type="button" onclick="soltar(\'Volviste al carrito\')">Volver al carrito</button>'; }
+function guardarDatos(){ var f = $('fDatos'); if (!f) return; Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'envio') datos[el.name] = el.value.trim(); }); }
+function mostrarDir(){
+  var f = $('fDatos'); if (!f) return;
+  $('dirPais').classList.toggle('ver', envio === 'int');
+  $('dirProv').classList.toggle('ver', envio === 'interior');
+  $('dirCorr').classList.toggle('ver', envio !== 'int');
+  var req = {calle:1, casa:1, senas:envio !== 'int', corr:envio !== 'int', prov:envio === 'interior', distrito:envio === 'interior', pais:envio === 'int', ciudadInt:envio === 'int'};
+  for (var k in req) if (f.elements[k]) f.elements[k].required = !!req[k];
+}
+function ponerEnvio(v){ envio = v; mostrarDir(); pintarPie(); }
+function pintarPie(){ $('pPie').innerHTML = resumen() + '<button class="btn b-osc" type="submit" form="fDatos">IR A PAGAR</button><button class="btn-s" type="button" onclick="guardarDatos();soltar(\'Volviste al carrito\')">Volver al carrito</button>'; }
 
 function aDatos(){
-  var faltan = Object.keys(bolsa).filter(function(k){ return bolsa[k] > pieza(k).s; });
-  if (faltan.length) { alertaStock(); return; }
   paso = 'datos'; vence = Date.now() + MIN_APARTE * 60000;
   escena('El cliente pasó a datos. La app <b>aparta ' + contar() + ' pieza(s) por ' + MIN_APARTE + ' minutos</b> (como el portal aparta por 48 h a las boutiques): mientras tanto nadie más puede comprarlas, en la web ni en el portal.');
   pintarPanel();
 }
 function aPago(e){
-  e.preventDefault();
-  var f = e.target.elements; datos = {nombre:f.nombre.value.trim(), correo:f.correo.value.trim(), tel:f.tel.value.trim(), ruc:f.ruc.value.trim(), dir:f.dir.value.trim()};
-  if (envio !== 'retiro' && !datos.dir) { f.dir.focus(); f.dir.setCustomValidity('Escribe la dirección de entrega'); f.dir.reportValidity(); f.dir.oninput = function(){ this.setCustomValidity(''); }; return false; }
-  paso = 'pago';
-  escena('La app crea el <b>pedido pendiente</b> con los datos del cliente y el total (' + dinero(subtotal() + costoEnvio()) + ') y le pide a Tilopay una <b>ventana de pago</b> por ese monto. El cliente paga dentro de Tilopay.');
+  e.preventDefault(); guardarDatos(); paso = 'pago';
+  var lugar = envio === 'ciudad' ? 'Ciudad de Panamá, ' + datos.corr : envio === 'interior' ? datos.distrito + ', ' + datos.prov : datos.ciudadInt + ', ' + datos.pais;
+  escena('La app crea el <b>pedido pendiente</b> con los datos del cliente, la dirección (' + esc(lugar) + ') y el total (' + dinero(subtotal() + costoEnvio()) + '), y le pide a Tilopay una <b>ventana de pago</b> por ese monto. El cliente paga dentro de Tilopay.');
   pintarPanel(); return false;
 }
 function pagado(ok){
@@ -294,9 +418,9 @@ function pagado(ok){
   Object.keys(bolsa).forEach(function(k){ pieza(k).s -= bolsa[k]; });
   escena('Tilopay avisa a la app: <b>pago aprobado</b>. La app, sola:' +
     '<br>• descuenta del stock ' + detalle + ' (salen de la tienda y del portal al instante);' +
-    '<br>• registra la venta como <b>nota de entrega modalidad VENTA WEB</b>, cliente final ' + datos.nombre + ', y la <b>CxC ya cobrada</b> (entra a TESORERÍA en la cuenta de Tilopay, menos su comisión);' +
+    '<br>• registra la venta como <b>nota de entrega modalidad VENTA WEB</b>, cliente final ' + esc(datos.nombre) + ', y la <b>CxC ya cobrada</b> (entra a TESORERÍA en la cuenta de Tilopay, menos su comisión);' +
     '<br>• emite la <b>factura electrónica</b> con ITBMS 7 % y se la manda al cliente;' +
-    '<br>• te avisa a ti por correo para preparar ' + (envio === 'retiro' ? 'el retiro' : 'el envío') + '.');
+    '<br>• te avisa a ti por correo con la dirección completa para preparar el envío.');
   bolsa = {}; paso = 'listo'; pintarRejilla(); pintarPanel();
 }
 function soltar(motivo){
@@ -308,12 +432,15 @@ function tic(){
   clearInterval(reloj);
   var f = function(){ var r = Math.max(0, vence - Date.now()), m = Math.floor(r / 60000), s = Math.floor(r % 60000 / 1000);
     var el = $('reloj'); if (el) el.innerHTML = 'Tus piezas están apartadas por <b>' + m + ':' + ('0' + s).slice(-2) + '</b> min.';
-    if (!r) { soltar('Se acabaron los ' + MIN_APARTE + ' minutos'); } };
+    if (!r) { guardarDatos(); soltar('Se acabaron los ' + MIN_APARTE + ' minutos'); } };
   f(); reloj = setInterval(f, 1000);
 }
-function alertaStock(){ escena('Otra persona compró primero: la app avisa que ya no hay suficientes y ajustal carrito.'); }
 pintarRejilla();
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrarPanel(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') cerrarTodo();
+  if (fichaSku && e.key === 'ArrowRight') moverFoto(1);
+  if (fichaSku && e.key === 'ArrowLeft') moverFoto(-1);
+});
 </script>
 </body>
 </html>
