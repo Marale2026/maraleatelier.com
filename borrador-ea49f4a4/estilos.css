@@ -295,3 +295,5 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 }
 /* TU LOOK: chicas un poco más grandes, sin mover el carrusel */
 .el-mod img{transform:scale(1.12);transform-origin:50% 95%}
+/* el carrusel no tapa el menú del celular */
+.el-escena{isolation:isolate;z-index:0}
