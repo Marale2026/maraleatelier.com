@@ -213,3 +213,6 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .trio-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#fff}
 .trio-fotos figcaption{text-align:center;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cafe);margin-top:10px}
 @media (max-width:760px){ .trio-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px} .trio-fotos figure{flex:0 0 74vw;scroll-snap-align:center} }
+/* Página de contacto (borrador) */
+.pag-contacto{min-height:calc(100vh - 194px);display:flex;align-items:center}
+.pag-contacto > section{width:100%}
