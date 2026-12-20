@@ -195,7 +195,9 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .car-fl{background:none;border:0;padding:10px 6px;color:var(--osc);cursor:pointer;opacity:.75;transition:opacity .25s,transform .25s}
 .car-fl:hover{opacity:1}
 #carIzq:hover{transform:translateX(-4px)}#carDer:hover{transform:translateX(4px)}
-.car-cont{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.25em;color:var(--cafe);min-width:84px;text-align:center}
+.car-puntos{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.car-puntos button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--taupe);opacity:.45;cursor:pointer;transition:opacity .3s,transform .3s}
+.car-puntos button.activo{opacity:1;background:var(--osc);transform:scale(1.25)}
 .cita{background:var(--crema);padding:70px 24px 10px;text-align:center}
 .cita p{font-family:'Luxiachy',serif;font-size:clamp(30px,3.6vw,48px);color:var(--osc);margin:0;line-height:1.15}
 @media (max-width:760px){ .car-it{flex-basis:62vw} .car-pista{padding:6px 19vw} .car-ideas{font-size:15px;gap:4px 8px;margin-bottom:20px} }
