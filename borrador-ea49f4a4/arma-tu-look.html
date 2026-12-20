@@ -459,14 +459,19 @@ function pintarOpciones(){
 function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
 function irPaso(n){
   $('paso1').classList.toggle('ver', n === 1); $('paso2').classList.toggle('ver', n === 2);
-  if (n === 2) { if (!armado) { armarOpciones(); armado = true; pintarOpciones(); for (var g in GRUPOS) centrar(g); } flechas(); }
+  if (n === 2) { if (!armado) { armarOpciones(); armado = true; azar(); } flechas(); }
   $('tab1').classList.toggle('act', n === 1); $('tab2').classList.toggle('act', n === 2);
   document.body.classList.toggle('en-paso2', n === 2);
   if (window.innerWidth <= 900) {
     /* que las pestañas queden justo debajo del maniquí (que va fijo arriba), con SORPRÉNDEME a la vista */
-    var esc = document.querySelector('.escenario'), op = document.querySelector('.opciones');
-    var y = op.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(esc).top) || 0) - esc.offsetHeight - 6;
-    window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    var subir = function(){
+      var esc = document.querySelector('.escenario'), atl = document.querySelector('.atl');
+      var y = atl.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(esc).top) || 0);
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+    };
+    /* si las pestañas ya se ven, no se mueve nada; si quedaron abajo o tapadas, se sube hasta el maniquí */
+    var r = document.querySelector('.pasos-atl').getBoundingClientRect(), esc0 = document.querySelector('.escenario').getBoundingClientRect();
+    if (r.top < esc0.bottom - 2 || r.top > window.innerHeight - 120) { subir(); requestAnimationFrame(subir); setTimeout(subir, 250); setTimeout(subir, 700); }
   }
 }
 /* SORPRÉNDEME: el top se queda; todo lo demás cambia al azar, sin repetir el look anterior */
