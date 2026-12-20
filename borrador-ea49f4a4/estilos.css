@@ -25,7 +25,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo b{font-family:'Luxiachy',serif;font-weight:400;font-size:54px;color:var(--osc)}
 .logo span{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.45em;margin-top:6px;color:var(--osc)}
-.enlaces{display:flex;gap:22px;white-space:nowrap;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
+.enlaces{display:flex;gap:40px;align-items:center;white-space:nowrap;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.22em}
 .enlaces a{text-decoration:none}
 .der{display:flex;align-items:center;gap:14px;white-space:nowrap}
 .idioma{background:none;border:0;cursor:pointer;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--cafe);padding:10px 4px}
@@ -103,7 +103,7 @@ footer span{font-size:15px;color:var(--cafe)}
 footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 /* celular */
 @media (max-width:1180px){
- .enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;gap:0;border-bottom:1px solid var(--arena)}
+ .enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;gap:0;align-items:stretch;border-bottom:1px solid var(--arena)}
  .enlaces a{padding:18px 24px;border-top:1px solid var(--arena)}
  header.abierto .enlaces{display:flex}
  .hamb{display:block}
@@ -120,7 +120,8 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
  header nav.cont{padding-left:24px;padding-right:24px}
 }
 /* galería V1.5 */
-.enlaces a.activo{color:var(--osc);border-bottom:1px solid var(--oro);padding-bottom:4px}
+@media (min-width:1181px){ .enlaces a{padding:6px 0;border-bottom:1px solid transparent} .enlaces a.activo{border-bottom-color:var(--oro)} }
+.enlaces a.activo{color:var(--osc)}
 .gal-intro{padding:72px 0 40px}
 .gal-intro p.nota{margin:18px 0 0;max-width:620px;font-size:18px;color:var(--cafe)}
 .gal{display:flex;gap:16px;align-items:flex-start;padding-bottom:40px}
