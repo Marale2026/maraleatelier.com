@@ -459,7 +459,7 @@ function pintarOpciones(){
 function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
 function irPaso(n){
   $('paso1').classList.toggle('ver', n === 1); $('paso2').classList.toggle('ver', n === 2);
-  if (n === 2) { if (!armado) { armarOpciones(); armado = true; azar(); } flechas(); }
+  if (n === 2) { if (!armado) { armarOpciones(); armado = true; azar(); sel.debajo = 0; pintarOpciones(); pintarFigura(); } flechas(); }
   $('tab1').classList.toggle('act', n === 1); $('tab2').classList.toggle('act', n === 2);
   document.body.classList.toggle('en-paso2', n === 2);
   if (window.innerWidth <= 900) {
