@@ -97,6 +97,18 @@
 .resumen .btns .btn{padding:14px 20px}
 .b-linea2{background:none;border:1px solid var(--osc);color:var(--osc)}
 #figura .capa{transition:opacity .35s}
+.falta{display:block!important;border:1px solid var(--oro);padding:20px 20px 18px;margin:4px 0 26px;background:rgba(243,240,237,.6)}
+.falta-t{font-family:'Luxiachy',serif;font-size:24px;color:var(--osc);margin:0 0 4px}
+.falta-s{margin:0 0 14px;font-size:14px;color:var(--cafe)}
+.falta-f{display:flex;gap:8px}
+.falta input[type=text],.falta input:not([type]),.falta input[type=email]{flex:1;min-width:0;width:100%;border:1px solid var(--taupe);background:#fff;padding:11px 12px;font-family:'Jost',sans-serif;font-size:15px;color:var(--osc);box-sizing:border-box}
+.falta .btn{border:0;padding:0 18px;flex:none;width:auto!important}
+.falta label{font-family:'Jost',sans-serif;letter-spacing:0;text-transform:none}
+.falta-c{display:block;margin-top:8px}
+.falta-a{display:flex!important;flex-direction:row!important;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--cafe);margin-top:10px}
+.falta-a span{flex:1}
+.falta-a input{flex:none;width:16px!important;height:16px;padding:0!important;margin-top:2px;accent-color:#1D120D}
+.falta-ok{margin:12px 0 0;font-size:15px;color:var(--osc)}
 @media (max-width:900px){
  .atl{grid-template-columns:1fr;gap:24px;padding:0 20px}
  .escenario{position:sticky;top:64px;z-index:3;height:min(380px,42vh)}
@@ -147,6 +159,14 @@
 <div class="grupo"><h3>CARTERA <em id="nCartera"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCartera',-1)">‹</button><div class="pista" id="oCartera"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCartera',1)">›</button></div></div>
 <div class="grupo"><h3>ARETES <em id="nAretes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oAretes',-1)">‹</button><div class="pista" id="oAretes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oAretes',1)">›</button></div></div>
 <div class="grupo"><h3>LENTES <em id="nLentes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oLentes',-1)">‹</button><div class="pista" id="oLentes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oLentes',1)">›</button></div></div>
+<form class="falta" id="falta" onsubmit="return pedirPrenda(event)">
+<p class="falta-t">¿Te falta una pieza de tu clóset?</p>
+<p class="falta-s">Dinos qué prenda quieres combinar y la sumamos al juego.</p>
+<div class="falta-f"><input id="fPrenda" required maxlength="80" placeholder="Ej.: jean negro, blazer camel…" aria-label="Prenda que te falta"><button class="btn b-osc" type="submit">ENVIAR</button></div>
+<label class="falta-c"><input type="email" id="fCorreo" maxlength="120" placeholder="Tu correo (opcional)" aria-label="Tu correo, opcional"></label>
+<label class="falta-a" id="fAcepta" style="display:none!important"><input type="checkbox" id="fOk"><span>Acepto que Marale me escriba para avisarme cuando la agregue. Solo usaremos tu correo para eso y puedes pedir que lo borremos cuando quieras.</span></label>
+<p class="falta-ok" id="fGracias" hidden>¡Gracias! Ya nos llegó tu idea.</p>
+</form>
 <div class="resumen"><p id="resumen"></p><p><button class="cambiar" type="button" onclick="irPaso(1)">Cambiar el top</button></p>
 <div class="btns"><a class="btn b-osc" id="bWa" target="_blank" rel="noopener">CONSULTAR ESTE LOOK POR WHATSAPP</a><a class="btn b-linea2" href="looks.html">VER LOOKS MARALE</a></div></div>
 </div>
@@ -358,6 +378,20 @@ function azar(){
   var f = $('figura'); f.style.transition = 'none'; f.style.opacity = .3; setTimeout(function(){ f.style.transition = 'opacity .35s'; f.style.opacity = 1; }, 20);
 }
 var armado = false;
+$('fCorreo').addEventListener('input', function(){ $('fAcepta').style.cssText = this.value.trim() ? '' : 'display:none!important'; });
+/* ¿Te falta una pieza? En el borrador todavía no se envía a ningún lado: falta conectarlo a la app. */
+function pedirPrenda(e){
+  e.preventDefault();
+  var prenda = $('fPrenda').value.trim(), correo = $('fCorreo').value.trim();
+  if (!prenda) return false;
+  if (correo && !$('fOk').checked) { $('fOk').focus(); $('fAcepta').style.color = '#9E2B2B'; return false; }
+  var datos = {prenda: prenda, correo: correo, acepta: !!(correo && $('fOk').checked), top: TOPS[sel.top][1]};
+  if (window.PRENDAS_URL) fetch(window.PRENDAS_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(datos)}).catch(function(){});
+  if (window.gtag) gtag('event', 'pedir_prenda', {prenda: prenda});
+  $('fGracias').textContent = correo ? '¡Gracias! Ya nos llegó tu idea. Te escribimos cuando "' + prenda + '" esté en el juego.' : '¡Gracias! Ya nos llegó tu idea.';
+  $('fGracias').hidden = false; $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important';
+  return false;
+}
 pintarOpciones(); pintarFigura();
 window.addEventListener('resize', flechas);
 </script>
