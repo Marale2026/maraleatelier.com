@@ -60,13 +60,28 @@
 .pasos-atl button.act{color:var(--osc);border-bottom-color:var(--oro)}
 .paso{display:none}.paso.ver{display:block}
 .opciones h3{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.25em;color:var(--rot);font-weight:400;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.opciones h3 small{font-family:'Jost',sans-serif;letter-spacing:0;font-size:14px;color:var(--osc);text-transform:none}
+.opciones h3 em{font-style:normal}
+.opciones h3 small,.opciones h3 em{font-family:'Jost',sans-serif;letter-spacing:0;font-size:14px;color:var(--osc);text-transform:none}
 .grupo{margin-bottom:26px}
 .tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .tops button{background:#EDE7E0;border:1px solid transparent;padding:4px;cursor:pointer;aspect-ratio:3/4}
 .tops button img{width:100%;height:100%;object-fit:contain;display:block}
 .tops button.act{border-color:var(--osc);background:var(--crema)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.opciones,.escenario{min-width:0}
+.carril{position:relative}
+.pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista button{flex:0 0 96px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:var(--txt)}
+.pista .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#EDE7E0;border:1px solid transparent;transition:border-color .2s,background .2s}
+.pista .mini svg{width:82%;height:82%;overflow:visible}
+.pista button span{display:block;font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.25;margin-top:6px;min-height:2.5em}
+.pista button:hover .mini{border-color:var(--taupe)}
+.pista button.act .mini{border-color:var(--osc);background:var(--crema)}
+.pista button.act span{color:var(--osc);font-weight:500}
+.carril .fl{position:absolute;top:calc(50% - 26px);transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid var(--taupe);background:var(--crema);color:var(--osc);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;font-size:16px;line-height:1;padding:0;opacity:.95}
+.carril .fl.iz{left:-14px}.carril .fl.de{right:-14px}
+.carril .fl[disabled]{opacity:0;pointer-events:none}
 .chips button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--taupe);padding:8px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--txt);cursor:pointer}
 .chips button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(29,18,13,.15)}
 .chips button.act{background:var(--osc);color:var(--crema);border-color:var(--osc)}
@@ -84,8 +99,10 @@
 #figura .capa{transition:opacity .35s}
 @media (max-width:900px){
  .atl{grid-template-columns:1fr;gap:24px;padding:0 20px}
- .escenario{position:sticky;top:64px;z-index:3;height:min(420px,52vh)}
+ .escenario{position:sticky;top:64px;z-index:3;height:min(380px,42vh)}
  .pasos-atl{gap:18px}
+ .carril .fl.iz{left:2px}.carril .fl.de{right:2px}
+ .pista button{flex-basis:84px}
 }
 </style>
 <main class="looks-pag">
@@ -124,12 +141,12 @@
 
 <div class="paso" id="paso2">
 <div class="sorpresa"><p>¿No sabes con qué combinarlo? Cada vez que lo tocas te proponemos un look distinto.</p><button class="btn b-osc" type="button" onclick="azar()">SORPRÉNDEME</button></div>
-<div class="grupo"><h3>PARTE DE ABAJO</h3><div class="chips" id="oAbajo"></div></div>
-<div class="grupo"><h3>ZAPATOS</h3><div class="chips" id="oZapatos"></div></div>
-<div class="grupo"><h3>CINTURÓN</h3><div class="chips" id="oCinturon"></div></div>
-<div class="grupo"><h3>CARTERA</h3><div class="chips" id="oCartera"></div></div>
-<div class="grupo"><h3>ARETES</h3><div class="chips" id="oAretes"></div></div>
-<div class="grupo"><h3>LENTES</h3><div class="chips" id="oLentes"></div></div>
+<div class="grupo"><h3>PARTE DE ABAJO <em id="nAbajo"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oAbajo',-1)">‹</button><div class="pista" id="oAbajo"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oAbajo',1)">›</button></div></div>
+<div class="grupo"><h3>ZAPATOS <em id="nZapatos"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oZapatos',-1)">‹</button><div class="pista" id="oZapatos"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oZapatos',1)">›</button></div></div>
+<div class="grupo"><h3>CINTURÓN <em id="nCinturon"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCinturon',-1)">‹</button><div class="pista" id="oCinturon"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCinturon',1)">›</button></div></div>
+<div class="grupo"><h3>CARTERA <em id="nCartera"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCartera',-1)">‹</button><div class="pista" id="oCartera"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCartera',1)">›</button></div></div>
+<div class="grupo"><h3>ARETES <em id="nAretes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oAretes',-1)">‹</button><div class="pista" id="oAretes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oAretes',1)">›</button></div></div>
+<div class="grupo"><h3>LENTES <em id="nLentes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oLentes',-1)">‹</button><div class="pista" id="oLentes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oLentes',1)">›</button></div></div>
 <div class="resumen"><p id="resumen"></p><p><button class="cambiar" type="button" onclick="irPaso(1)">Cambiar el top</button></p>
 <div class="btns"><a class="btn b-osc" id="bWa" target="_blank" rel="noopener">CONSULTAR ESTE LOOK POR WHATSAPP</a><a class="btn b-linea2" href="looks.html">VER LOOKS MARALE</a></div></div>
 </div>
@@ -180,7 +197,19 @@ var ABAJO = [
   {n:'Falda plisada oliva', c:'#6E7246', s:function(c){ return tela('M124 248 L151 248 L151 600 L88 600 C96 470 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M114 300 L98 598 M122 300 L112 598 M130 300 L124 598 M140 300 L138 598','rgba(0,0,0,.16)'); }},
   {n:'Falda larga blanca', c:'#F4F0E8', s:function(c){ return tela('M124 248 L151 248 L151 792 L78 792 C88 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M110 340 L92 788 M130 340 L120 790','rgba(150,130,100,.18)'); }},
   {n:'Falda de jean midi', c:'#5F7C9C', s:function(c){ return tela('M124 248 L151 248 L151 590 L98 590 C102 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M126 262 C130 290 140 300 150 300 M151 480 L151 590','#4A6584'); }},
-  {n:'Minifalda de gamuza', c:'#8A6247', s:function(c){ return tela('M124 248 L151 248 L151 440 L100 440 C104 380 106 340 110 320 C114 290 122 270 124 248Z', c); }}
+  {n:'Minifalda de gamuza', c:'#8A6247', s:function(c){ return tela('M124 248 L151 248 L151 440 L100 440 C104 380 106 340 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Pantalón de cuero negro', c:'#1F1A18', s:function(c){ return tela(SLIM, c) + rayas('M116 330 L124 790','rgba(255,255,255,.18)'); }},
+  {n:'Palazzo blanco', c:'#F6F2EA', s:function(c){ return tela('M124 248 L151 248 L151 350 L150 810 L80 810 C86 600 98 420 108 320 C112 290 122 270 124 248Z', c) + rayas('M96 520 L88 806 M124 520 L120 806','rgba(150,130,100,.18)'); }},
+  {n:'Pantalón cargo caqui', c:'#A39A73', s:function(c){ return tela(RECTO, c) + par('M104 450 L128 450 L128 500 L104 500Z','fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"'); }},
+  {n:'Pantalón rosa palo', c:'#D9B3AA', s:function(c){ return tela(ANCHO, c) + rayas('M128 300 L118 804','rgba(255,255,255,.3)'); }},
+  {n:'Pantalón azul marino', c:'#2C3850', s:function(c){ return tela(RECTO, c) + rayas('M128 300 L128 800','rgba(255,255,255,.15)'); }},
+  {n:'Culotte camel', c:'#B58658', s:function(c){ return tela('M124 248 L151 248 L151 352 L148 640 L96 640 C98 520 104 400 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Bermuda de jean', c:'#7D97B3', s:function(c){ return tela('M124 248 L151 248 L151 352 L147 500 L104 500 C104 420 106 360 110 320 C114 290 122 270 124 248Z', c) + rayas('M126 262 C130 290 140 300 150 300 M104 492 L147 492','#62809F'); }},
+  {n:'Falda lápiz negra', c:'#24201E', s:function(c){ return tela('M124 248 L151 248 L151 560 L112 560 C108 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M151 500 L151 560','rgba(255,255,255,.2)'); }},
+  {n:'Falda de lentejuelas plateada', c:'#C9C6C2', s:function(c){ return tela('M124 248 L151 248 L151 470 L98 470 C102 400 106 350 110 320 C114 290 122 270 124 248Z', c) + par('M110 300 L112 302 M120 330 L122 332 M106 360 L108 362 M130 380 L132 382 M114 410 L116 412 M126 440 L128 442 M138 300 L140 302 M140 350 L142 352','stroke="#fff" stroke-width="2.4" stroke-linecap="round"'); }},
+  {n:'Falda larga verde salvia', c:'#A7B09A', s:function(c){ return tela('M124 248 L151 248 L151 792 L82 792 C90 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M112 340 L96 788 M132 340 L124 790','rgba(255,255,255,.25)'); }},
+  {n:'Falda tubo vino', c:'#6E2433', s:function(c){ return tela('M124 248 L151 248 L151 600 L110 600 C108 480 106 380 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Falda midi de cuero café', c:'#5E3E2C', s:function(c){ return tela('M124 248 L151 248 L151 610 L96 610 C100 480 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M120 330 L108 606','rgba(255,255,255,.12)'); }}
 ];
 var ZAPATOS = [
   {n:'Sandalias doradas', c:'#B8955E', s:function(c){ return par('M126 798 L141 806 M126 808 L141 798 M128 790 L140 790','stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"'); }},
@@ -189,6 +218,12 @@ var ZAPATOS = [
   {n:'Tenis blancos', c:'#FFFFFF', s:function(c){ return par('M123 794 L143 794 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M123 812 L144 812','stroke="#D9D2C8" stroke-width="2"'); }},
   {n:'Plataforma de yute', c:'#C9A878', s:function(c){ return par('M123 812 L144 812 L144 824 L123 824Z','fill="'+c+'" '+LINEA) + par('M126 798 L141 806 M126 806 L141 798','stroke="#6B4A35" stroke-width="2.2" fill="none"'); }},
   {n:'Botines negros', c:'#2B2522', s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
+  {n:'Sandalias planas café', c:'#6B4A35', s:function(c){ return par('M124 814 L143 814 L143 820 L124 820Z M127 800 L140 810 M127 810 L140 800','fill="'+c+'" stroke="'+c+'" stroke-width="2.2"'); }},
+  {n:'Stilettos rojos', c:'#A3262A', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'"') + par('M141 806 L143 824','stroke="'+c+'" stroke-width="1.8"'); }},
+  {n:'Mocasines camel', c:'#B07D52', s:function(c){ return par('M123 800 L143 800 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M127 806 L139 806','stroke="#B8955E" stroke-width="1.6"'); }},
+  {n:'Botines blancos', c:'#F4F0E8', s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
+  {n:'Alpargatas crema', c:'#E9DFCC', s:function(c){ return par('M123 800 L143 800 L144 816 L122 816Z','fill="'+c+'" '+LINEA) + par('M122 816 L144 816 L144 822 L122 822Z','fill="#C9A878"'); }},
+  {n:'Tacones nude', c:'#D7B9A0', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'" '+LINEA); }},
   {n:'Botas altas de cuero', c:'#5A3B28', s:function(c){ return par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="'+c+'" '+LINEA) + par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="url(#gTela)"'); }}
 ];
 var CINTURONES = [
@@ -197,6 +232,10 @@ var CINTURONES = [
   {n:'Negro fino', c:'#1D120D', s:function(c){ return '<path d="M124 255 Q150 261 176 255 L176 260 Q150 266 124 260Z" fill="'+c+'"/><rect x="146" y="254" width="8" height="9" rx="1.5" fill="none" stroke="#C9C9C9" stroke-width="1.6"/>'; }},
   {n:'Ancho camel', c:'#B07D52', s:function(c){ return '<path d="M123 249 Q150 256 177 249 L177 267 Q150 274 123 267Z" fill="'+c+'" '+LINEA+'/><circle cx="150" cy="261" r="5" fill="none" stroke="#B8955E" stroke-width="2"/>'; }},
   {n:'Trenzado de cuero', c:'#8A6247', s:function(c){ return '<path d="M124 254 Q150 260 176 254 L176 263 Q150 269 124 263Z" fill="'+c+'"/><path d="M124 258 Q150 265 176 258" fill="none" stroke="#5A3B28" stroke-width="1.4" stroke-dasharray="4 3"/>'; }},
+  {n:'Cadena plateada', c:'#AFAFAF', s:function(c){ return '<path d="M124 258 Q150 266 176 258" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="3 2"/>'; }},
+  {n:'Blanco con hebilla dorada', c:'#F4F0E8', s:function(c){ return '<path d="M124 252 Q150 258 176 252 L176 263 Q150 269 124 263Z" fill="'+c+'" '+LINEA+'/><rect x="143" y="252" width="14" height="13" rx="2" fill="none" stroke="#B8955E" stroke-width="2.2"/>'; }},
+  {n:'Rojo delgado', c:'#9E2B2B', s:function(c){ return '<path d="M124 255 Q150 261 176 255 L176 260 Q150 266 124 260Z" fill="'+c+'"/><rect x="146" y="254" width="8" height="9" rx="1.5" fill="none" stroke="#B8955E" stroke-width="1.6"/>'; }},
+  {n:'Obi negro ancho', c:'#1D120D', s:function(c){ return '<path d="M122 246 Q150 254 178 246 L178 272 Q150 280 122 272Z" fill="'+c+'"/><path d="M150 262 L136 290 M150 262 L162 292" stroke="'+c+'" stroke-width="3"/>'; }},
   {n:'Cadena dorada', c:'#B8955E', s:function(c){ return '<path d="M124 258 Q150 266 176 258" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="3 2"/><path d="M150 263 L150 280" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 2"/>'; }}
 ];
 var CARTERAS = [
@@ -207,24 +246,47 @@ var CARTERAS = [
   {n:'Cartera de mano camel', c:'#B07D52', s:function(c){ return '<path d="M196 392 C198 374 222 374 224 392" fill="none" stroke="#8A5E3B" stroke-width="2.6"/><path d="M186 392 L234 392 L238 432 L182 432Z" fill="'+c+'" '+LINEA+'/><path d="M186 404 L234 404" stroke="#8A5E3B" stroke-width="1.2"/>'; }},
   {n:'Mini bag roja', c:'#9E2B2B', s:function(c){ return '<path d="M198 394 C200 380 216 380 218 394" fill="none" stroke="#6E1C1C" stroke-width="2.2"/><rect x="190" y="394" width="36" height="28" rx="6" fill="'+c+'" '+LINEA+'/><rect x="204" y="402" width="8" height="5" rx="1" fill="#B8955E"/>'; }},
   {n:'Bolso negro grande', c:'#2B2522', s:function(c){ return '<path d="M114 128 C150 200 196 300 206 360" fill="none" stroke="#2B2522" stroke-width="3"/><path d="M182 356 C182 344 232 344 232 356 L238 430 C220 444 196 444 176 430Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Bucket de cuero café', c:'#6B4A35', s:function(c){ return '<path d="M198 380 C200 360 226 360 228 380" fill="none" stroke="#4A3224" stroke-width="2.2"/><path d="M190 384 L236 384 L232 440 C222 446 204 446 194 440Z" fill="'+c+'" '+LINEA+'/><path d="M190 392 L236 392" stroke="#4A3224" stroke-width="1.4" stroke-dasharray="3 3"/>'; }},
+  {n:'Baguette blanca', c:'#F4F0E8', s:function(c){ return '<path d="M200 388 C204 376 226 376 230 388" fill="none" stroke="#CDBFAA" stroke-width="2"/><rect x="186" y="388" width="56" height="22" rx="6" fill="'+c+'" '+LINEA+'/><rect x="208" y="394" width="10" height="6" rx="1" fill="#B8955E"/>'; }},
+  {n:'Sobre plateado', c:'#C9C6C2', s:function(c){ return '<rect x="186" y="390" width="46" height="24" rx="2" fill="'+c+'" '+LINEA+'/><path d="M186 390 L209 404 L232 390" fill="none" stroke="#9A9692" stroke-width="1.2"/>'; }},
+  {n:'Tote de cuero negro', c:'#24201E', s:function(c){ return '<path d="M196 392 C200 352 236 352 240 392" fill="none" stroke="#24201E" stroke-width="2.6"/><path d="M184 394 L252 394 L258 476 L178 476Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Bolso verde oliva', c:'#6E7246', s:function(c){ return '<path d="M114 126 L196 330" stroke="#4F5232" stroke-width="2.2"/><path d="M182 330 L230 330 L232 370 C220 378 194 378 180 370Z" fill="'+c+'" '+LINEA+'/><circle cx="206" cy="344" r="2.4" fill="#B8955E"/>'; }},
   {n:'Cartera de crochet', c:'#EFE6D8', s:function(c){ return '<path d="M200 396 C204 372 230 372 234 396" fill="none" stroke="#B8955E" stroke-width="2"/><path d="M186 396 L248 396 L244 452 L190 452Z" fill="'+c+'" '+LINEA+'/><path d="M196 410 L238 410 M196 424 L238 424 M198 438 L236 438" stroke="#CDBFAA" stroke-width="1.6" stroke-dasharray="2 3"/>'; }}
 ];
 var ARETES = [
   {n:'Sin aretes', c:'', s:function(){ return ''; }},
   {n:'Argollas doradas', c:'#B8955E', s:function(c){ return '<circle cx="128" cy="70" r="6" fill="none" stroke="'+c+'" stroke-width="1.8"/><circle cx="172" cy="70" r="6" fill="none" stroke="'+c+'" stroke-width="1.8"/>'; }},
   {n:'Perlas', c:'#F7F3EC', s:function(c){ return '<circle cx="128" cy="64" r="3.2" fill="'+c+'" '+LINEA+'/><circle cx="172" cy="64" r="3.2" fill="'+c+'" '+LINEA+'/>'; }},
-  {n:'Largos dorados', c:'#B8955E', s:function(c){ return '<path d="M128 62 L128 86 M172 62 L172 86" stroke="'+c+'" stroke-width="1.6"/><circle cx="128" cy="88" r="3" fill="'+c+'"/><circle cx="172" cy="88" r="3" fill="'+c+'"/>'; }}
+  {n:'Largos dorados', c:'#B8955E', s:function(c){ return '<path d="M128 62 L128 86 M172 62 L172 86" stroke="'+c+'" stroke-width="1.6"/><circle cx="128" cy="88" r="3" fill="'+c+'"/><circle cx="172" cy="88" r="3" fill="'+c+'"/>'; }},
+  {n:'Argollas plateadas', c:'#B5B5B5', s:function(c){ return '<circle cx="128" cy="72" r="8" fill="none" stroke="'+c+'" stroke-width="1.8"/><circle cx="172" cy="72" r="8" fill="none" stroke="'+c+'" stroke-width="1.8"/>'; }},
+  {n:'Flecos dorados', c:'#C9A66B', s:function(c){ return '<path d="M128 62 L124 84 M128 62 L128 86 M128 62 L132 84 M172 62 L168 84 M172 62 L172 86 M172 62 L176 84" stroke="'+c+'" stroke-width="1.3"/>'; }},
+  {n:'Botones de cristal', c:'#E8EEF2', s:function(c){ return '<circle cx="128" cy="64" r="3.6" fill="'+c+'" stroke="#9FB0BC" stroke-width="1"/><circle cx="172" cy="64" r="3.6" fill="'+c+'" stroke="#9FB0BC" stroke-width="1"/>'; }},
+  {n:'Gotas de carey', c:'#6B4226', s:function(c){ return '<path d="M128 62 L128 70" stroke="#B8955E" stroke-width="1.4"/><path d="M128 70 C123 78 123 84 128 86 C133 84 133 78 128 70Z" fill="'+c+'"/><path d="M172 62 L172 70" stroke="#B8955E" stroke-width="1.4"/><path d="M172 70 C167 78 167 84 172 86 C177 84 177 78 172 70Z" fill="'+c+'"/>'; }}
 ];
 var LENTES = [
   {n:'Sin lentes', c:'', s:function(){ return ''; }},
   {n:'De sol negros', c:'#1D120D', s:function(c){ return '<path d="M128 48 L172 48" stroke="'+c+'" stroke-width="1.6"/><rect x="129" y="44" width="18" height="12" rx="5" fill="'+c+'"/><rect x="153" y="44" width="18" height="12" rx="5" fill="'+c+'"/>'; }},
   {n:'Carey', c:'#6B4226', s:function(c){ return '<path d="M128 48 L172 48" stroke="'+c+'" stroke-width="1.6"/><rect x="129" y="44" width="18" height="12" rx="4" fill="'+c+'" opacity=".92"/><rect x="153" y="44" width="18" height="12" rx="4" fill="'+c+'" opacity=".92"/>'; }},
+  {n:'Cat-eye blancos', c:'#F4F0E8', s:function(c){ return '<path d="M128 48 L172 48" stroke="#CDBFAA" stroke-width="1.6"/><path d="M128 44 L148 46 L146 56 L132 56Z" fill="'+c+'" '+LINEA+'/><path d="M172 44 L152 46 L154 56 L168 56Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Aviador dorados', c:'#B8955E', s:function(c){ return '<path d="M130 46 L170 46" stroke="'+c+'" stroke-width="1.2"/><path d="M130 46 L146 46 C147 54 142 58 137 58 C131 58 129 52 130 46Z M154 46 L170 46 C171 52 169 58 163 58 C158 58 153 54 154 46Z" fill="rgba(80,60,40,.4)" stroke="'+c+'" stroke-width="1.2"/>'; }},
   {n:'Redondos dorados', c:'#B8955E', s:function(c){ return '<circle cx="139" cy="50" r="7" fill="rgba(80,60,40,.35)" stroke="'+c+'" stroke-width="1.4"/><circle cx="161" cy="50" r="7" fill="rgba(80,60,40,.35)" stroke="'+c+'" stroke-width="1.4"/><path d="M146 50 L154 50" stroke="'+c+'" stroke-width="1.2"/>'; }}
 ];
+function claveColor(hex){
+  var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
+  var mx = Math.max(r,g,b), mn = Math.min(r,g,b), L = (mx+mn)/2, d = mx-mn, S = d === 0 ? 0 : d/(1-Math.abs(2*L-1)), h = 0;
+  if (d) { h = mx === r ? ((g-b)/d) % 6 : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; h = (h*60 + 360) % 360; }
+  if (L > .82) return 1 - L;                                 /* blancos y cremas */
+  if (L < .2 || S < .12) return L < .45 ? 20 - L : 1 + (1 - L);  /* neutros: claros al inicio, oscuros al final */
+  return 2 + ((70 - h + 360) % 360) / 360 * 10 + (L < .35 ? 4 : 0); /* amarillo → naranja → rojo → rosa → morado → azul → verde; oscuros al final */
+}
+function degrade(a){ var sin = a[0].c ? [] : [a[0]], resto = a.slice(sin.length); resto.sort(function(x, y){ return claveColor(x.c) - claveColor(y.c); }); return sin.concat(resto); }
+ABAJO = degrade(ABAJO); ZAPATOS = degrade(ZAPATOS); CINTURONES = degrade(CINTURONES); CARTERAS = degrade(CARTERAS); ARETES = degrade(ARETES); LENTES = degrade(LENTES);
 var GRUPOS = {abajo:ABAJO, zapatos:ZAPATOS, cinturon:CINTURONES, cartera:CARTERAS, aretes:ARETES, lentes:LENTES};
 var CAPAS = {abajo:'capaAbajo', zapatos:'capaZapatos', cinturon:'capaCinturon', cartera:'capaCartera', aretes:'capaAretes', lentes:'capaLentes'};
 var OPC = {abajo:'oAbajo', zapatos:'oZapatos', cinturon:'oCinturon', cartera:'oCartera', aretes:'oAretes', lentes:'oLentes'};
-var sel = {top:2, abajo:0, zapatos:0, cinturon:1, cartera:1, aretes:1, lentes:0};
+function idx(a, n){ for (var i = 0; i < a.length; i++) if (a[i].n === n) return i; return 0; }
+var sel = {top:2, abajo:idx(ABAJO,'Pantalón ancho de lino'), zapatos:idx(ZAPATOS,'Sandalias doradas'), cinturon:idx(CINTURONES,'Café con hebilla dorada'), cartera:idx(CARTERAS,'Tote de paja'), aretes:idx(ARETES,'Argollas doradas'), lentes:0};
+var NOMS = {abajo:'nAbajo', zapatos:'nZapatos', cinturon:'nCinturon', cartera:'nCartera', aretes:'nAretes', lentes:'nLentes'};
 var $ = function(id){ return document.getElementById(id); };
 
 function pintarFigura(cambio){
@@ -240,13 +302,45 @@ function pintarFigura(cambio){
   $('resumen').innerHTML = '<b>Tu look:</b> ' + partes.join(', ') + '.';
   $('bWa').href = 'https://wa.me/50766138730?text=' + encodeURIComponent('Hola Marale, armé este look en la web y quisiera más información del ' + t[1] + ': ' + partes.join(', ') + '.');
 }
+var NADA = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#B19D85" stroke-width="1.2"/><path d="M12 28 L28 12" stroke="#B19D85" stroke-width="1.2"/></svg>';
+function armarOpciones(){
+  for (var k in GRUPOS) {
+    $(OPC[k]).innerHTML = GRUPOS[k].map(function(o, i){
+      return '<button type="button" data-k="' + k + '" data-i="' + i + '" onclick="elegir(\'' + k + '\',' + i + ')"><div class="mini">' + (o.c ? '<svg aria-hidden="true"><g>' + o.s(o.c) + '</g></svg>' : NADA) + '</div><span>' + o.n + '</span></button>';
+    }).join('');
+    [].forEach.call($(OPC[k]).querySelectorAll('.mini svg'), function(sv){
+      var g = sv.querySelector('g'); if (!g) return;
+      var b = g.getBBox(), m = Math.max(b.width, b.height) * .08 + 2;
+      sv.setAttribute('viewBox', (b.x - m) + ' ' + (b.y - m) + ' ' + (b.width + 2*m) + ' ' + (b.height + 2*m));
+    });
+    $(OPC[k]).addEventListener('scroll', flechas);
+  }
+  flechas();
+}
+function flechas(){
+  [].forEach.call(document.querySelectorAll('.carril'), function(c){
+    var p = c.querySelector('.pista');
+    c.querySelector('.iz').disabled = p.scrollLeft < 4;
+    c.querySelector('.de').disabled = p.scrollLeft + p.clientWidth > p.scrollWidth - 4;
+  });
+}
+function mover(id, d){ var p = $(id); p.scrollBy({left: d * (p.clientWidth - 60), behavior:'smooth'}); }
+function centrar(k){
+  var p = $(OPC[k]), b = p.querySelector('[data-i="' + sel[k] + '"]'); if (!b) return;
+  var x = b.offsetLeft - p.offsetLeft - (p.clientWidth - b.offsetWidth) / 2;
+  p.scrollTo({left: Math.max(0, x), behavior:'smooth'});
+}
 function pintarOpciones(){
   $('oTop').innerHTML = TOPS.map(function(t, i){ return '<button type="button" class="' + (sel.top === i ? 'act' : '') + '" onclick="elegir(\'top\',' + i + ')" aria-label="' + t[1] + '"><img src="inicio-sf/' + t[0] + '.webp" alt="" loading="lazy"></button>'; }).join('');
-  for (var k in GRUPOS) $(OPC[k]).innerHTML = GRUPOS[k].map(function(o, i){ return '<button type="button" class="' + (sel[k] === i ? 'act' : '') + '" onclick="elegir(\'' + k + '\',' + i + ')">' + (o.c ? '<i style="background:' + o.c + '"></i>' : '') + o.n + '</button>'; }).join('');
+  for (var k in GRUPOS) {
+    [].forEach.call($(OPC[k]).children, function(b){ b.classList.toggle('act', +b.getAttribute('data-i') === sel[k]); b.setAttribute('aria-pressed', +b.getAttribute('data-i') === sel[k]); });
+    $(NOMS[k]).textContent = GRUPOS[k][sel[k]].n;
+  }
 }
 function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
 function irPaso(n){
   $('paso1').classList.toggle('ver', n === 1); $('paso2').classList.toggle('ver', n === 2);
+  if (n === 2) { if (!armado) { armarOpciones(); armado = true; pintarOpciones(); for (var g in GRUPOS) centrar(g); } flechas(); }
   $('tab1').classList.toggle('act', n === 1); $('tab2').classList.toggle('act', n === 2);
   if (window.innerWidth <= 900) document.querySelector('.opciones').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -260,9 +354,12 @@ function azar(){
     }
   } while (JSON.stringify(sel) === antes && ++n < 5);
   pintarOpciones(); pintarFigura();
+  for (var g in GRUPOS) centrar(g);
   var f = $('figura'); f.style.transition = 'none'; f.style.opacity = .3; setTimeout(function(){ f.style.transition = 'opacity .35s'; f.style.opacity = 1; }, 20);
 }
+var armado = false;
 pintarOpciones(); pintarFigura();
+window.addEventListener('resize', flechas);
 </script>
 </body>
 </html>

@@ -273,3 +273,23 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 .looks-video video{width:200px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--oro);background:var(--crema)}
 .looks-video p{max-width:300px;margin:0;font-size:16px;line-height:1.6}
 .looks-video b{display:block;font-family:'Luxiachy',serif;font-weight:400;font-size:28px;margin-bottom:8px;color:var(--osc)}
+/* Inicio: TU PIEZA · TU LOOK como botones a la izquierda */
+.elipse{grid-template-columns:190px minmax(0,1fr) 210px;padding-left:40px;column-gap:16px}
+.el-ideas{grid-column:1/-1}
+.el-modo{flex-direction:column;gap:12px;margin:0;align-self:center}
+.el-modo-t{font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.25em;color:var(--oro);text-transform:uppercase;margin:0 0 2px}
+.el-modo button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--oro);background:rgba(243,240,237,.55);color:var(--osc);padding:14px 16px;font-size:inherit;letter-spacing:0;transition:background .25s,color .25s,border-color .25s}
+.el-modo button b{display:block;font-family:'Syncopate',sans-serif;font-weight:400;font-size:12px;letter-spacing:.2em}
+.el-modo button small{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--cafe);margin-top:4px}
+.el-modo button:hover{background:var(--crema)}
+.el-modo button.act{background:var(--osc);color:var(--crema);border-color:var(--osc)}
+.el-modo button.act small{color:#D9CBB8}
+.el-modo button svg{flex:none;color:var(--oro)}
+@media (max-width:900px){
+ .elipse{grid-template-columns:1fr;padding-left:0}
+ .el-modo{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:0 16px;gap:10px}
+ .el-modo-t{flex-basis:100%;text-align:center}
+ .el-modo button{flex:1 1 0;max-width:180px;padding:11px 12px;gap:10px}
+ .el-modo button b{font-size:11px}
+ .el-modo button small{font-size:12px}
+}
