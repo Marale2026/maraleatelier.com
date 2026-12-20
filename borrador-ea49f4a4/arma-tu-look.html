@@ -76,6 +76,11 @@ main.looks-pag{padding-top:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .opciones,.escenario{min-width:0}
 .carril{position:relative}
+.tonos{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:8px 0 0}
+.tonos:empty{display:none}
+.tonos span{font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.22em;color:var(--rot);margin-right:4px}
+.tonos button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(29,18,13,.22);padding:0;cursor:pointer}
+.tonos button.act{box-shadow:0 0 0 2px var(--crema),0 0 0 3.5px var(--osc)}
 .pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:none}
 .pista::-webkit-scrollbar{display:none}
 .pista button{flex:0 0 96px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:var(--txt)}
@@ -237,76 +242,6 @@ function VOL(y, x, pisos, c){
   return rayas(o, 'rgba(0,0,0,.16)') + par('M' + x + ' ' + y + w + ' L151 ' + (y - 2) + ' L' + x + ' ' + (y - 2) + 'Z', 'fill="' + c + '" ' + LINEA);
 }
 function PLI(y, x, c){ var o = ''; for (var k = 0; k < 6; k++) o += 'M' + (112 + k * 7) + ' 300 L' + Math.round(x + 4 + k * (147 - x) / 6) + ' ' + (y - 2) + ' '; return rayas(o, c || 'rgba(0,0,0,.14)'); }
-var ABAJO = [
-  {n:'Pantalón ancho de lino', c:'#E4D9C7', s:function(c){ return tela(ANCHO, c) + rayas('M100 560 L106 804 M132 600 L134 804','rgba(150,130,100,.25)'); }},
-  {n:'Pantalón ancho negro', c:'#2E2724', s:function(c){ return tela(ANCHO, c) + rayas('M118 330 L110 804','rgba(255,255,255,.08)'); }},
-  {n:'Palazzo terracota', c:'#B5653F', s:function(c){ return tela('M124 248 L151 248 L151 350 L150 810 L80 810 C86 600 98 420 108 320 C112 290 122 270 124 248Z', c) + rayas('M96 520 L88 806 M124 520 L120 806','rgba(0,0,0,.12)'); }},
-  {n:'Jean recto', c:'#5F7C9C', s:function(c){ return tela(RECTO, c) + rayas('M126 262 C130 290 140 300 150 300 M120 330 L117 800','#4A6584') + par('M131 266 L133 276','stroke="#C9A66B" stroke-width="1.4"'); }},
-  {n:'Jean ancho claro', c:'#9DB4CC', s:function(c){ return tela(ANCHO, c) + rayas('M126 262 C130 290 140 300 150 300 M112 330 L104 804','#839BB4'); }},
-  {n:'Pantalón sastre gris', c:'#8C8782', s:function(c){ return tela(SLIM, c) + rayas('M128 300 L132 790','rgba(255,255,255,.25)'); }},
-  {n:'Shorts de lino', c:'#E4D9C7', s:function(c){ return tela('M124 248 L151 248 L151 352 L146 402 L104 402 C104 370 106 340 110 320 C114 290 122 270 124 248Z', c) + rayas('M106 390 L146 390','rgba(150,130,100,.3)'); }},
-  {n:'Falda midi satinada', c:'#D8C29E', s:function(c){ return tela('M124 248 L151 248 L151 620 L84 620 C94 480 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M112 330 L98 616 M132 330 L124 618','rgba(255,255,255,.35)'); }},
-  {n:'Falda plisada oliva', c:'#6E7246', s:function(c){ return tela('M124 248 L151 248 L151 600 L88 600 C96 470 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M114 300 L98 598 M122 300 L112 598 M130 300 L124 598 M140 300 L138 598','rgba(0,0,0,.16)'); }},
-  {n:'Falda larga blanca', c:'#F4F0E8', s:function(c){ return tela('M124 248 L151 248 L151 792 L78 792 C88 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M110 340 L92 788 M130 340 L120 790','rgba(150,130,100,.18)'); }},
-  {n:'Falda de jean midi', c:'#5F7C9C', s:function(c){ return tela('M124 248 L151 248 L151 590 L98 590 C102 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M126 262 C130 290 140 300 150 300 M151 480 L151 590','#4A6584'); }},
-  {n:'Minifalda de gamuza', c:'#8A6247', s:function(c){ return tela('M124 248 L151 248 L151 440 L100 440 C104 380 106 340 110 320 C114 290 122 270 124 248Z', c); }},
-  {n:'Pantalón de cuero negro', c:'#1F1A18', s:function(c){ return tela(SLIM, c) + rayas('M116 330 L124 790','rgba(255,255,255,.18)'); }},
-  {n:'Palazzo blanco', c:'#F6F2EA', s:function(c){ return tela('M124 248 L151 248 L151 350 L150 810 L80 810 C86 600 98 420 108 320 C112 290 122 270 124 248Z', c) + rayas('M96 520 L88 806 M124 520 L120 806','rgba(150,130,100,.18)'); }},
-  {n:'Pantalón cargo caqui', c:'#A39A73', s:function(c){ return tela(RECTO, c) + par('M104 450 L128 450 L128 500 L104 500Z','fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"'); }},
-  {n:'Pantalón rosa palo', c:'#D9B3AA', s:function(c){ return tela(ANCHO, c) + rayas('M128 300 L118 804','rgba(255,255,255,.3)'); }},
-  {n:'Pantalón azul marino', c:'#2C3850', s:function(c){ return tela(RECTO, c) + rayas('M128 300 L128 800','rgba(255,255,255,.15)'); }},
-  {n:'Culotte camel', c:'#B58658', s:function(c){ return tela('M124 248 L151 248 L151 352 L148 640 L96 640 C98 520 104 400 110 320 C114 290 122 270 124 248Z', c); }},
-  {n:'Bermuda de jean', c:'#7D97B3', s:function(c){ return tela('M124 248 L151 248 L151 352 L147 500 L104 500 C104 420 106 360 110 320 C114 290 122 270 124 248Z', c) + rayas('M126 262 C130 290 140 300 150 300 M104 492 L147 492','#62809F'); }},
-  {n:'Falda lápiz negra', c:'#24201E', s:function(c){ return tela('M124 248 L151 248 L151 560 L112 560 C108 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M151 500 L151 560','rgba(255,255,255,.2)'); }},
-  {n:'Falda de lentejuelas plateada', c:'#C9C6C2', s:function(c){ return tela('M124 248 L151 248 L151 470 L98 470 C102 400 106 350 110 320 C114 290 122 270 124 248Z', c) + par('M110 300 L112 302 M120 330 L122 332 M106 360 L108 362 M130 380 L132 382 M114 410 L116 412 M126 440 L128 442 M138 300 L140 302 M140 350 L142 352','stroke="#fff" stroke-width="2.4" stroke-linecap="round"'); }},
-  {n:'Falda larga verde salvia', c:'#A7B09A', s:function(c){ return tela('M124 248 L151 248 L151 792 L82 792 C90 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M112 340 L96 788 M132 340 L124 790','rgba(255,255,255,.25)'); }},
-  {n:'Falda tubo vino', c:'#6E2433', s:function(c){ return tela('M124 248 L151 248 L151 600 L110 600 C108 480 106 380 110 320 C114 290 122 270 124 248Z', c); }},
-  {n:'Pantalón acampanado negro', c:'#211C1A', s:function(c){ return tela(PAN(808, 92, 146), c); }},
-  {n:'Pantalón acampanado crema', c:'#EDE3D2', s:function(c){ return tela(PAN(808, 92, 146), c) + rayas('M128 300 L118 804','rgba(150,130,100,.2)'); }},
-  {n:'Jean negro ajustado', c:'#33302F', s:function(c){ return tela(PAN(796, 121, 143), c) + rayas('M126 262 C130 290 140 300 150 300','#4D4846'); }},
-  {n:'Pantalón de cuero café', c:'#5B3A28', s:function(c){ return tela(PAN(800, 114, 145), c) + rayas('M118 330 L124 796','rgba(255,255,255,.14)'); }},
-  {n:'Pantalón sastre beige', c:'#CDB89C', s:function(c){ return tela(PAN(804, 108, 146), c) + rayas('M128 300 L128 800','rgba(255,255,255,.3)'); }},
-  {n:'Pantalón satinado champaña', c:'#E2CFAE', s:function(c){ return tela(PAN(808, 96, 147), c) + rayas('M112 340 L100 804 M134 340 L132 804','rgba(255,255,255,.45)'); }},
-  {n:'Pantalón verde oliva', c:'#5F6440', s:function(c){ return tela(PAN(806, 100, 146), c); }},
-  {n:'Pantalón de rayas gris', c:'#77736F', s:function(c){ return tela(PAN(804, 106, 146), c) + rayas('M112 330 L108 800 M120 300 L118 800 M128 300 L128 800 M136 300 L138 800 M144 330 L144 800','rgba(255,255,255,.28)'); }},
-  {n:'Short de cuero negro', c:'#1F1A18', s:function(c){ return tela(PAN(380, 106, 147), c); }},
-  {n:'Short de jean', c:'#7D97B3', s:function(c){ return tela(PAN(386, 104, 147), c) + rayas('M126 262 C130 290 140 300 150 300 M106 378 L147 378','#62809F'); }},
-  {n:'Short blanco', c:'#F6F2EA', s:function(c){ return tela(PAN(392, 104, 147), c); }},
-  {n:'Short de gamuza camel', c:'#B07D52', s:function(c){ return tela(PAN(384, 105, 147), c); }},
-  {n:'Short satinado rosa', c:'#E3B9B4', s:function(c){ return tela(PAN(394, 100, 147), c) + rayas('M114 320 L108 390','rgba(255,255,255,.45)'); }},
-  {n:'Bermuda negra', c:'#2A2523', s:function(c){ return tela(PAN(480, 102, 147), c); }},
-  {n:'Minifalda de cuero negro', c:'#1F1A18', s:function(c){ return tela(FAL(420, 104), c) + rayas('M120 320 L114 416','rgba(255,255,255,.14)'); }},
-  {n:'Minifalda de jean', c:'#7D97B3', s:function(c){ return tela(FAL(424, 104), c) + rayas('M126 262 C130 290 140 300 150 300 M151 380 L151 424','#62809F'); }},
-  {n:'Minifalda blanca', c:'#F6F2EA', s:function(c){ return tela(FAL(418, 102), c); }},
-  {n:'Minifalda plisada blanca', c:'#F4F0E8', s:function(c){ return tela(FAL(430, 92), c) + PLI(430, 92, 'rgba(150,130,100,.25)'); }},
-  {n:'Minifalda de tweed rosa', c:'#D9A3A8', s:function(c){ return tela(FAL(424, 104), c) + par('M110 340 L148 340 M108 370 L148 370 M106 400 L148 400','stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-dasharray="2 2"'); }},
-  {n:'Minifalda de volantes negra', c:'#2A2523', s:function(c){ return tela(FAL(440, 90), c) + VOL(440, 90, 3, c); }},
-  {n:'Falda de volantes blanca', c:'#F6F2EA', s:function(c){ return tela(FAL(600, 86), c) + VOL(600, 86, 3, c); }},
-  {n:'Falda larga de volantes terracota', c:'#B5653F', s:function(c){ return tela(FAL(796, 78), c) + VOL(796, 78, 4, c); }},
-  {n:'Falda de volantes rosa palo', c:'#E0BDB4', s:function(c){ return tela(FAL(640, 84), c) + VOL(640, 84, 4, c); }},
-  {n:'Falda larga de lino beige', c:'#D9C9AE', s:function(c){ return tela(FAL(792, 84), c) + rayas('M112 340 L98 788','rgba(150,130,100,.2)'); }},
-  {n:'Falda larga negra con abertura', c:'#211C1A', s:function(c){ return tela(FAL(792, 90), c) + par('M104 600 L100 792','stroke="#D8CBBE" stroke-width="2"'); }},
-  {n:'Falda maxi de gasa rosa', c:'#E8C9C4', s:function(c){ return tela(FAL(800, 74), c) + rayas('M110 330 L90 796 M126 330 L116 796 M140 330 L136 796','rgba(255,255,255,.4)'); }},
-  {n:'Falda midi plisada dorada', c:'#C9A86A', s:function(c){ return tela(FAL(620, 88), c) + PLI(620, 88, 'rgba(255,255,255,.3)'); }},
-  {n:'Falda de crochet crema', c:'#EDE3D2', s:function(c){ return tela(FAL(600, 94), c) + par('M106 340 L150 340 M104 380 L150 380 M102 420 L150 420 M100 460 L150 460 M98 500 L150 500 M96 540 L150 540 M95 580 L150 580','stroke="#CDBFAA" stroke-width="1.4" stroke-dasharray="3 3"'); }},
-  {n:'Falda cruzada camel', c:'#B58658', s:function(c){ return tela(FAL(590, 94), c) + par('M151 300 L120 586','stroke="rgba(0,0,0,.18)" stroke-width="1.2" fill="none"'); }},
-  {n:'Falda midi de cuero café', c:'#5E3E2C', s:function(c){ return tela('M124 248 L151 248 L151 610 L96 610 C100 480 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M120 330 L108 606','rgba(255,255,255,.12)'); }}
-];
-var ZAPATOS = [
-  {n:'Sandalias doradas', c:'#B8955E', s:function(c){ return par('M126 798 L141 806 M126 808 L141 798 M128 790 L140 790','stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"'); }},
-  {n:'Tacones negros', c:'#1D120D', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'"'); }},
-  {n:'Mules crema', c:'#EFE6D8', s:function(c){ return par('M125 800 L142 800 L141 815 C138 820 130 820 127 815Z','fill="'+c+'" '+LINEA); }},
-  {n:'Tenis blancos', c:'#FFFFFF', s:function(c){ return par('M123 794 L143 794 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M123 812 L144 812','stroke="#D9D2C8" stroke-width="2"'); }},
-  {n:'Plataforma de yute', c:'#C9A878', s:function(c){ return par('M123 812 L144 812 L144 824 L123 824Z','fill="'+c+'" '+LINEA) + par('M126 798 L141 806 M126 806 L141 798','stroke="#6B4A35" stroke-width="2.2" fill="none"'); }},
-  {n:'Botines negros', c:'#2B2522', s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
-  {n:'Sandalias planas café', c:'#6B4A35', s:function(c){ return par('M124 814 L143 814 L143 820 L124 820Z M127 800 L140 810 M127 810 L140 800','fill="'+c+'" stroke="'+c+'" stroke-width="2.2"'); }},
-  {n:'Stilettos rojos', c:'#A3262A', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'"') + par('M141 806 L143 824','stroke="'+c+'" stroke-width="1.8"'); }},
-  {n:'Mocasines camel', c:'#B07D52', s:function(c){ return par('M123 800 L143 800 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M127 806 L139 806','stroke="#B8955E" stroke-width="1.6"'); }},
-  {n:'Botines blancos', c:'#F4F0E8', s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
-  {n:'Alpargatas crema', c:'#E9DFCC', s:function(c){ return par('M123 800 L143 800 L144 816 L122 816Z','fill="'+c+'" '+LINEA) + par('M122 816 L144 816 L144 822 L122 822Z','fill="#C9A878"'); }},
-  {n:'Tacones nude', c:'#D7B9A0', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'" '+LINEA); }},
-  {n:'Botas altas de cuero', c:'#5A3B28', s:function(c){ return par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="'+c+'" '+LINEA) + par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="url(#gTela)"'); }}
-];
 /* DEBAJO DEL TOP: se dibuja por debajo del top de cuero (se ve en hombros, brazos y cintura) */
 var TORSO = 'M151 98 L139 98 Q128 114 106 122 C102 126 110 146 112 152 C110 190 122 232 124 262 L151 262Z';
 var MANGA_L = 'M106 121 C97 126 93 146 94 175 L91 260 C90 300 93 340 95 386 L113 386 C110 340 109 300 110 262 L114 182 C115 168 114 156 113 148Z';
@@ -314,55 +249,105 @@ var MANGA_C = 'M106 121 C97 126 93 146 93 188 L115 188 L114 182 C115 168 114 156
 var MANGA_3 = 'M106 121 C97 126 93 146 94 175 L92 300 L111 300 L114 182 C115 168 114 156 113 148Z';
 var CUELLO = 'M151 78 L137 78 L136 112 L151 112Z';
 function puno(y, c){ return par('M94 ' + (y - 10) + ' L113 ' + (y - 10) + ' L120 ' + (y + 8) + ' Q115 ' + (y + 2) + ' 110 ' + (y + 8) + ' Q105 ' + (y + 2) + ' 100 ' + (y + 8) + ' Q95 ' + (y + 2) + ' 90 ' + (y + 8) + ' Q86 ' + (y + 2) + ' 85 ' + (y + 8) + 'Z', 'fill="' + c + '" ' + LINEA); }
-var DEBAJO = [
-  {n:'Nada debajo', c:'', s:function(){ return ''; }},
-  {n:'Camisa blanca con volantes en las mangas', c:'#FBF8F2', s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + puno(392, c) + rayas('M98 200 L96 370','rgba(150,130,100,.18)'); }},
-  {n:'Cuello de tortuga negro', c:'#1F1B19', s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + tela(CUELLO, c) + rayas('M138 84 L151 84 M138 92 L151 92 M138 100 L151 100','rgba(255,255,255,.12)'); }},
-  {n:'Cuello de tortuga crema', c:'#EDE3D2', s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + tela(CUELLO, c) + rayas('M138 84 L151 84 M138 92 L151 92 M138 100 L151 100','rgba(150,130,100,.25)'); }},
-  {n:'Camiseta blanca manga corta', c:'#FFFFFF', s:function(c){ return tela(TORSO, c) + tela(MANGA_C, c); }},
-  {n:'Camisa de seda champaña', c:'#E6D3B3', s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + par('M92 372 L114 372','stroke="rgba(0,0,0,.15)" stroke-width="1"') + rayas('M99 160 L95 360','rgba(255,255,255,.5)'); }},
-  {n:'Camisa de rayas azul', c:'#DCE6F0', s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + rayas('M97 140 L94 384 M102 132 L99 384 M107 134 L104 384 M112 160 L108 384','rgba(70,100,150,.45)'); }},
-  {n:'Blusa de mangas globo', c:'#F6F2EA', s:function(c){ return tela(TORSO, c) + tela('M106 121 C88 126 80 160 86 200 C90 214 108 214 115 200 L114 182 C115 168 114 156 113 148Z', c) + rayas('M90 196 L114 196','rgba(150,130,100,.3)'); }},
-  {n:'Body negro manga 3/4', c:'#2A2523', s:function(c){ return tela(TORSO, c) + tela(MANGA_3, c); }},
-  {n:'Camisola de seda con encaje', c:'#E9D9C9', s:function(c){ return tela('M151 140 L116 140 C118 200 120 250 118 300 L151 300Z', c) + par('M126 140 L132 100','stroke="#D3BFA9" stroke-width="1.4"') + par('M118 300 Q122 292 126 300 Q130 292 134 300 Q138 292 142 300 Q146 292 151 300','fill="none" stroke="#FFFFFF" stroke-width="2"'); }},
-  {n:'Top de crochet blanco', c:'#F4EFE6', s:function(c){ return tela(TORSO, c) + par('M114 170 L151 170 M116 200 L151 200 M120 230 L151 230','stroke="#D5C8B4" stroke-width="1.4" stroke-dasharray="3 3"'); }},
-  {n:'Camisa de lino terracota', c:'#B5653F', s:function(c){ return tela(TORSO, c) + tela(MANGA_3, c) + par('M92 292 L111 292','stroke="rgba(0,0,0,.18)" stroke-width="1.2"'); }}
-];
-/* COMPLEMENTOS: encima del top */
 function SACO(largo, c, extra){ return tela('M140 100 Q128 114 104 121 C100 130 103 150 105 160 C104 200 102 250 100 ' + largo + ' L120 ' + largo + ' L124 160 L134 112Z', c) + tela('M104 120 C95 126 91 146 92 175 L89 262 C88 300 91 340 93 388 L114 388 C111 340 110 300 111 262 L115 182 C116 168 115 156 114 148Z', c) + (extra || ''); }
 function fleco(d){ return par(d, 'stroke="#B8955E" stroke-width="1" fill="none"'); }
-var COMPLEMENTOS = [
-  {n:'Sin complemento', c:'', s:function(){ return ''; }},
-  {n:'Chaqueta de cuero negra', c:'#1F1B19', s:function(c){ return SACO(272, c, par('M134 112 L126 150 L118 150','stroke="rgba(255,255,255,.2)" stroke-width="1.2" fill="none"') + par('M108 230 L118 230','stroke="#B8B0A8" stroke-width="1.6"')); }},
-  {n:'Chaqueta cropped de gamuza camel', c:'#B07D52', s:function(c){ return SACO(220, c); }},
-  {n:'Blazer camel', c:'#B58658', s:function(c){ return SACO(330, c, par('M134 112 L124 170 L114 156','stroke="rgba(0,0,0,.2)" stroke-width="1.2" fill="none"') + par('M108 300 L118 300','stroke="rgba(0,0,0,.2)" stroke-width="1.2"')); }},
-  {n:'Blazer negro', c:'#24201E', s:function(c){ return SACO(330, c, par('M134 112 L124 170 L114 156','stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"')); }},
-  {n:'Blazer blanco', c:'#F6F2EA', s:function(c){ return SACO(330, c, par('M134 112 L124 170 L114 156','stroke="rgba(150,130,100,.3)" stroke-width="1.2" fill="none"')); }},
-  {n:'Gabardina beige', c:'#CDB48F', s:function(c){ return SACO(600, c, par('M100 262 L124 262','stroke="#A98F6A" stroke-width="3"') + par('M134 112 L124 170 L114 156','stroke="rgba(0,0,0,.2)" stroke-width="1.2" fill="none"')); }},
-  {n:'Kimono de seda terracota', c:'#B5653F', s:function(c){ return tela('M140 100 Q128 114 104 121 C100 140 104 200 102 520 L122 520 L126 160 L136 110Z', c) + tela('M104 120 C86 130 76 200 74 300 L112 300 L114 182 C115 168 115 156 114 148Z', c) + rayas('M80 290 L110 290 M106 380 L120 380 M104 470 L121 470','rgba(255,255,255,.3)'); }},
-  {n:'Bolero de crochet crema', c:'#EDE3D2', s:function(c){ return tela('M140 100 Q128 114 104 121 C96 126 92 146 92 200 L114 200 L114 160 C118 150 128 130 136 112Z', c) + par('M96 160 L112 160 M94 180 L113 180','stroke="#CDBFAA" stroke-width="1.4" stroke-dasharray="3 3"'); }},
-  {n:'Cárdigan gris', c:'#9A948E', s:function(c){ return SACO(300, c, par('M124 180 L124 182 M123 210 L123 212 M122 240 L122 242','stroke="#6E6964" stroke-width="3" stroke-linecap="round"')); }},
-  {n:'Chal en los hombros crema', c:'#EADFCD', s:function(c){ return tela('M141 104 Q120 112 100 124 C90 140 86 190 88 236 L118 226 C116 190 118 160 124 140 Q132 120 141 112Z', c) + fleco('M90 236 L89 248 M96 234 L95 246 M102 232 L101 244 M108 230 L107 242 M114 228 L113 240'); }},
-  {n:'Chal a medio brazo vino', c:'#6E2433', s:function(c){ return tela('M113 196 C100 204 88 236 84 330 L104 334 C104 270 108 236 116 214Z', c) + fleco('M86 330 L85 342 M92 332 L91 344 M98 333 L97 345 M103 334 L102 346'); }},
-  {n:'Chal a medio brazo camel', c:'#B58658', s:function(c){ return tela('M113 196 C100 204 88 236 84 330 L104 334 C104 270 108 236 116 214Z', c) + fleco('M86 330 L85 342 M92 332 L91 344 M98 333 L97 345 M103 334 L102 346'); }},
-  {n:'Pañuelo de seda al cuello', c:'#C9A86A', s:function(c){ return '<path d="M134 100 Q150 112 166 100 L164 112 Q150 122 136 112Z" fill="'+c+'" '+LINEA+'/><path d="M150 112 L142 140 L152 134 L158 142Z" fill="'+c+'" '+LINEA+'/><path d="M140 106 L160 106" stroke="#8A6B3A" stroke-width="1" stroke-dasharray="2 2"/>'; }},
-  {n:'Sombrero de paja', c:'#D9C08E', s:function(c){ return '<ellipse cx="150" cy="34" rx="44" ry="9" fill="'+c+'" '+LINEA+'/><path d="M130 34 C130 12 170 12 170 34Z" fill="'+c+'" '+LINEA+'/><path d="M130 28 L170 28" stroke="#6B4A35" stroke-width="3"/>'; }},
-  {n:'Sombrero negro de ala', c:'#1F1B19', s:function(c){ return '<ellipse cx="150" cy="34" rx="40" ry="8" fill="'+c+'"/><path d="M132 34 C130 10 170 10 168 34Z" fill="'+c+'"/><path d="M132 28 L168 28" stroke="#B8955E" stroke-width="2"/>'; }}
+/* Colores con nombre: cada modelo trae su propia paleta, ordenada de claro a oscuro */
+var COL = {'Blanco':'#F6F2EA','Crema':'#EDE3D2','Lino':'#E4D9C7','Champaña':'#E2CFAE','Nude':'#D7B9A0','Rosa palo':'#D9B3AA','Salvia':'#A7B09A','Celeste':'#DCE6F0','Dorado':'#C9A86A','Plateado':'#C9C6C2','Paja':'#CBAF7E','Camel':'#B58658','Terracota':'#B5653F','Rojo':'#A3262A','Vino':'#6E2433','Oliva':'#5F6440','Gris':'#8C8782','Azul marino':'#2C3850','Café':'#5B3A28','Negro':'#24201E',
+  'Denim blanco':'#F2F0EC','Denim claro':'#9DB4CC','Denim medio':'#7D97B3','Denim oscuro':'#4E6886','Denim negro':'#3A3634'};
+function cols(lista){ return lista.split(',').map(function(n){ n = n.trim(); return {n:n, c:COL[n]}; }); }
+function osc(c, f){ var n = parseInt(c.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; f = f || .72; return 'rgb(' + Math.round(r * f) + ',' + Math.round(g * f) + ',' + Math.round(b * f) + ')'; }
+var PANT_C = cols('Blanco,Lino,Champaña,Rosa palo,Camel,Terracota,Vino,Oliva,Gris,Azul marino,Café,Negro');
+var JEAN_C = cols('Denim blanco,Denim claro,Denim medio,Denim oscuro,Denim negro');
+var CUERO_C = cols('Crema,Camel,Café,Vino,Negro');
+var FALDA_C = cols('Blanco,Lino,Champaña,Rosa palo,Salvia,Camel,Terracota,Vino,Oliva,Azul marino,Café,Negro');
+var ABAJO = [
+  {n:'Pantalón ancho', col:PANT_C, s:function(c){ return tela(ANCHO, c) + rayas('M118 330 L110 804','rgba(255,255,255,.12)'); }},
+  {n:'Palazzo', col:PANT_C, s:function(c){ return tela('M124 248 L151 248 L151 350 L150 810 L80 810 C86 600 98 420 108 320 C112 290 122 270 124 248Z', c) + rayas('M96 520 L88 806 M124 520 L120 806','rgba(0,0,0,.1)'); }},
+  {n:'Pantalón recto', col:PANT_C, s:function(c){ return tela(RECTO, c) + rayas('M128 300 L128 800','rgba(255,255,255,.15)'); }},
+  {n:'Pantalón sastre', col:PANT_C, s:function(c){ return tela(PAN(804, 108, 146), c) + rayas('M128 300 L128 800','rgba(255,255,255,.3)'); }},
+  {n:'Pantalón acampanado', col:PANT_C, s:function(c){ return tela(PAN(808, 92, 146), c); }},
+  {n:'Pantalón cargo', col:cols('Lino,Camel,Oliva,Gris,Negro'), s:function(c){ return tela(RECTO, c) + par('M104 450 L128 450 L128 500 L104 500Z','fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"'); }},
+  {n:'Pantalón de cuero', col:CUERO_C, s:function(c){ return tela(SLIM, c) + rayas('M116 330 L124 790','rgba(255,255,255,.18)'); }},
+  {n:'Jean recto', col:JEAN_C, s:function(c){ return tela(RECTO, c) + rayas('M126 262 C130 290 140 300 150 300 M120 330 L117 800', osc(c)) + par('M131 266 L133 276','stroke="#C9A66B" stroke-width="1.4"'); }},
+  {n:'Jean ancho', col:JEAN_C, s:function(c){ return tela(ANCHO, c) + rayas('M126 262 C130 290 140 300 150 300 M112 330 L104 804', osc(c)); }},
+  {n:'Jean ajustado', col:JEAN_C, s:function(c){ return tela(PAN(796, 121, 143), c) + rayas('M126 262 C130 290 140 300 150 300', osc(c)); }},
+  {n:'Culotte', col:PANT_C, s:function(c){ return tela('M124 248 L151 248 L151 352 L148 640 L96 640 C98 520 104 400 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Bermuda', col:PANT_C.concat(JEAN_C.slice(1, 3)), s:function(c){ return tela(PAN(480, 102, 147), c); }},
+  {n:'Short', col:PANT_C.concat(JEAN_C.slice(1, 3)), s:function(c){ return tela(PAN(388, 104, 147), c) + rayas('M106 380 L147 380','rgba(0,0,0,.12)'); }},
+  {n:'Short de cuero', col:CUERO_C, s:function(c){ return tela(PAN(380, 106, 147), c); }},
+  {n:'Minifalda', col:FALDA_C.concat(JEAN_C.slice(1, 3)), s:function(c){ return tela(FAL(422, 104), c); }},
+  {n:'Minifalda de cuero', col:CUERO_C, s:function(c){ return tela(FAL(420, 104), c) + rayas('M120 320 L114 416','rgba(255,255,255,.14)'); }},
+  {n:'Minifalda plisada', col:FALDA_C, s:function(c){ return tela(FAL(430, 92), c) + PLI(430, 92); }},
+  {n:'Minifalda de volantes', col:FALDA_C, s:function(c){ return tela(FAL(440, 90), c) + VOL(440, 90, 3, c); }},
+  {n:'Falda lápiz', col:FALDA_C, s:function(c){ return tela('M124 248 L151 248 L151 560 L112 560 C108 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M151 500 L151 560','rgba(255,255,255,.2)'); }},
+  {n:'Falda tubo midi', col:FALDA_C, s:function(c){ return tela('M124 248 L151 248 L151 600 L110 600 C108 480 106 380 110 320 C114 290 122 270 124 248Z', c); }},
+  {n:'Falda midi', col:FALDA_C.concat(JEAN_C.slice(1, 4)), s:function(c){ return tela(FAL(610, 96), c) + rayas('M120 330 L108 606','rgba(255,255,255,.14)'); }},
+  {n:'Falda midi plisada', col:FALDA_C.concat(cols('Dorado,Plateado')), s:function(c){ return tela(FAL(620, 88), c) + PLI(620, 88); }},
+  {n:'Falda de volantes', col:FALDA_C, s:function(c){ return tela(FAL(620, 86), c) + VOL(620, 86, 3, c); }},
+  {n:'Falda cruzada', col:FALDA_C, s:function(c){ return tela(FAL(590, 94), c) + par('M151 300 L120 586','stroke="rgba(0,0,0,.18)" stroke-width="1.2" fill="none"'); }},
+  {n:'Falda de lentejuelas', col:cols('Champaña,Dorado,Plateado,Rosa palo,Negro'), s:function(c){ return tela(FAL(470, 98), c) + par('M110 300 L112 302 M120 330 L122 332 M106 360 L108 362 M130 380 L132 382 M114 410 L116 412 M126 440 L128 442 M138 300 L140 302 M140 350 L142 352','stroke="#fff" stroke-width="2.4" stroke-linecap="round"'); }},
+  {n:'Falda de crochet', col:cols('Blanco,Crema,Lino,Terracota,Negro'), s:function(c){ return tela(FAL(600, 94), c) + par('M106 340 L150 340 M104 380 L150 380 M102 420 L150 420 M100 460 L150 460 M98 500 L150 500 M96 540 L150 540 M95 580 L150 580','stroke="' + osc(c, .82) + '" stroke-width="1.4" stroke-dasharray="3 3"'); }},
+  {n:'Falda larga', col:FALDA_C, s:function(c){ return tela(FAL(792, 84), c) + rayas('M112 340 L98 788 M132 340 L124 790','rgba(255,255,255,.22)'); }},
+  {n:'Falda larga con abertura', col:FALDA_C, s:function(c){ return tela(FAL(792, 90), c) + par('M104 600 L100 792','stroke="#D8CBBE" stroke-width="2"'); }},
+  {n:'Falda larga de volantes', col:FALDA_C, s:function(c){ return tela(FAL(796, 78), c) + VOL(796, 78, 4, c); }},
+  {n:'Falda maxi de gasa', col:FALDA_C, s:function(c){ return tela(FAL(800, 74), c) + rayas('M110 330 L90 796 M126 330 L116 796 M140 330 L136 796','rgba(255,255,255,.35)'); }}
 ];
+var ZAP_C = cols('Blanco,Crema,Nude,Dorado,Plateado,Camel,Café,Rojo,Negro');
+var ZAPATOS = [
+  {n:'Sandalias de tiras', col:ZAP_C, s:function(c){ return par('M126 798 L141 806 M126 808 L141 798 M128 790 L140 790','stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"'); }},
+  {n:'Sandalias planas', col:ZAP_C, s:function(c){ return par('M124 814 L143 814 L143 820 L124 820Z M127 800 L140 810 M127 810 L140 800','fill="'+c+'" stroke="'+c+'" stroke-width="2.2"'); }},
+  {n:'Tacones', col:ZAP_C, s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'" '+LINEA); }},
+  {n:'Stilettos', col:ZAP_C, s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'" '+LINEA) + par('M141 806 L143 824','stroke="'+osc(c)+'" stroke-width="1.8"'); }},
+  {n:'Mules', col:ZAP_C, s:function(c){ return par('M125 800 L142 800 L141 815 C138 820 130 820 127 815Z','fill="'+c+'" '+LINEA); }},
+  {n:'Mocasines', col:ZAP_C, s:function(c){ return par('M123 800 L143 800 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M127 806 L139 806','stroke="#B8955E" stroke-width="1.6"'); }},
+  {n:'Tenis', col:cols('Blanco,Crema,Gris,Negro'), s:function(c){ return par('M123 794 L143 794 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M123 812 L144 812','stroke="#D9D2C8" stroke-width="2"'); }},
+  {n:'Alpargatas', col:cols('Blanco,Crema,Camel,Negro'), s:function(c){ return par('M123 800 L143 800 L144 816 L122 816Z','fill="'+c+'" '+LINEA) + par('M122 816 L144 816 L144 822 L122 822Z','fill="#C9A878"'); }},
+  {n:'Plataforma de yute', col:cols('Crema,Camel,Café,Negro'), s:function(c){ return par('M123 812 L144 812 L144 824 L123 824Z','fill="#C9A878" '+LINEA) + par('M126 798 L141 806 M126 806 L141 798','stroke="'+c+'" stroke-width="2.2" fill="none"'); }},
+  {n:'Botines', col:ZAP_C, s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
+  {n:'Botas altas', col:cols('Crema,Camel,Café,Vino,Negro'), s:function(c){ var d = 'M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z'; return par(d,'fill="'+c+'" '+LINEA) + par(d,'fill="url(#gTela)"'); }}
+];
+var BAJO_C = cols('Blanco,Crema,Champaña,Celeste,Rosa palo,Terracota,Gris,Negro');
+var DEBAJO = [
+  {n:'Nada debajo', s:function(){ return ''; }},
+  {n:'Camisa con volantes en las mangas', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + puno(392, c); }},
+  {n:'Cuello de tortuga', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + tela(CUELLO, c) + rayas('M138 84 L151 84 M138 92 L151 92 M138 100 L151 100', osc(c, .85)); }},
+  {n:'Camiseta manga corta', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela(MANGA_C, c); }},
+  {n:'Camisa de seda', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela(MANGA_L, c) + par('M92 372 L114 372','stroke="rgba(0,0,0,.15)" stroke-width="1"') + rayas('M99 160 L95 360','rgba(255,255,255,.5)'); }},
+  {n:'Camisa de rayas', col:cols('Celeste,Rosa palo,Gris,Negro'), s:function(c){ return tela(TORSO, '#FBF8F2') + tela(MANGA_L, '#FBF8F2') + rayas('M97 140 L94 384 M102 132 L99 384 M107 134 L104 384 M112 160 L108 384', c); }},
+  {n:'Blusa de mangas globo', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela('M106 121 C88 126 80 160 86 200 C90 214 108 214 115 200 L114 182 C115 168 114 156 113 148Z', c) + rayas('M90 196 L114 196','rgba(0,0,0,.12)'); }},
+  {n:'Body manga 3/4', col:BAJO_C, s:function(c){ return tela(TORSO, c) + tela(MANGA_3, c); }},
+  {n:'Camisola con encaje', col:cols('Blanco,Champaña,Rosa palo,Negro'), s:function(c){ return tela('M151 140 L116 140 C118 200 120 250 118 300 L151 300Z', c) + par('M126 140 L132 100','stroke="' + osc(c, .8) + '" stroke-width="1.4"') + par('M118 300 Q122 292 126 300 Q130 292 134 300 Q138 292 142 300 Q146 292 151 300','fill="none" stroke="#FFFFFF" stroke-width="2"'); }},
+  {n:'Top de crochet', col:cols('Blanco,Crema,Terracota,Negro'), s:function(c){ return tela(TORSO, c) + par('M114 170 L151 170 M116 200 L151 200 M120 230 L151 230','stroke="' + osc(c, .82) + '" stroke-width="1.4" stroke-dasharray="3 3"'); }},
+  {n:'Camisa de lino 3/4', col:cols('Blanco,Lino,Celeste,Terracota,Oliva,Negro'), s:function(c){ return tela(TORSO, c) + tela(MANGA_3, c) + par('M92 292 L111 292','stroke="rgba(0,0,0,.18)" stroke-width="1.2"'); }}
+];
+var COMPLEMENTOS = [
+  {n:'Sin complemento', s:function(){ return ''; }},
+  {n:'Chaqueta de cuero', col:CUERO_C, s:function(c){ return SACO(272, c, par('M134 112 L126 150 L118 150','stroke="rgba(255,255,255,.2)" stroke-width="1.2" fill="none"') + par('M108 230 L118 230','stroke="#B8B0A8" stroke-width="1.6"')); }},
+  {n:'Chaqueta cropped de gamuza', col:cols('Crema,Camel,Terracota,Café,Negro'), s:function(c){ return SACO(220, c); }},
+  {n:'Chaqueta de jean', col:JEAN_C, s:function(c){ return SACO(262, c, par('M104 190 L120 190 M104 240 L120 240','stroke="' + osc(c) + '" stroke-width="1.2"')); }},
+  {n:'Blazer', col:cols('Blanco,Lino,Rosa palo,Camel,Gris,Azul marino,Negro'), s:function(c){ return SACO(330, c, par('M134 112 L124 170 L114 156','stroke="rgba(0,0,0,.2)" stroke-width="1.2" fill="none"')); }},
+  {n:'Gabardina', col:cols('Lino,Camel,Oliva,Negro'), s:function(c){ return SACO(600, c, par('M100 262 L124 262','stroke="' + osc(c) + '" stroke-width="3"') + par('M134 112 L124 170 L114 156','stroke="rgba(0,0,0,.2)" stroke-width="1.2" fill="none"')); }},
+  {n:'Kimono de seda', col:cols('Champaña,Rosa palo,Terracota,Oliva,Negro'), s:function(c){ return tela('M140 100 Q128 114 104 121 C100 140 104 200 102 520 L122 520 L126 160 L136 110Z', c) + tela('M104 120 C86 130 76 200 74 300 L112 300 L114 182 C115 168 115 156 114 148Z', c) + rayas('M80 290 L110 290 M106 380 L120 380 M104 470 L121 470','rgba(255,255,255,.3)'); }},
+  {n:'Bolero de crochet', col:cols('Blanco,Crema,Camel,Negro'), s:function(c){ return tela('M140 100 Q128 114 104 121 C96 126 92 146 92 200 L114 200 L114 160 C118 150 128 130 136 112Z', c) + par('M96 160 L112 160 M94 180 L113 180','stroke="' + osc(c, .82) + '" stroke-width="1.4" stroke-dasharray="3 3"'); }},
+  {n:'Cárdigan', col:cols('Crema,Rosa palo,Camel,Gris,Negro'), s:function(c){ return SACO(300, c, par('M124 180 L124 182 M123 210 L123 212 M122 240 L122 242','stroke="' + osc(c, .6) + '" stroke-width="3" stroke-linecap="round"')); }},
+  {n:'Chal en los hombros', col:cols('Crema,Camel,Terracota,Vino,Gris,Negro'), s:function(c){ return tela('M141 104 Q120 112 100 124 C90 140 86 190 88 236 L118 226 C116 190 118 160 124 140 Q132 120 141 112Z', c) + fleco('M90 236 L89 248 M96 234 L95 246 M102 232 L101 244 M108 230 L107 242 M114 228 L113 240'); }},
+  {n:'Chal a medio brazo', col:cols('Crema,Camel,Terracota,Vino,Gris,Negro'), s:function(c){ return tela('M113 196 C100 204 88 236 84 330 L104 334 C104 270 108 236 116 214Z', c) + fleco('M86 330 L85 342 M92 332 L91 344 M98 333 L97 345 M103 334 L102 346'); }},
+  {n:'Pañuelo al cuello', col:cols('Crema,Dorado,Rosa palo,Rojo,Azul marino,Negro'), s:function(c){ return '<path d="M134 100 Q150 112 166 100 L164 112 Q150 122 136 112Z" fill="'+c+'" '+LINEA+'/><path d="M150 112 L142 140 L152 134 L158 142Z" fill="'+c+'" '+LINEA+'/><path d="M140 106 L160 106" stroke="' + osc(c) + '" stroke-width="1" stroke-dasharray="2 2"/>'; }},
+  {n:'Sombrero de ala', col:cols('Paja,Crema,Camel,Café,Negro'), s:function(c){ return '<ellipse cx="150" cy="34" rx="44" ry="9" fill="'+c+'" '+LINEA+'/><path d="M130 34 C130 12 170 12 170 34Z" fill="'+c+'" '+LINEA+'/><path d="M130 28 L170 28" stroke="' + (c === COL['Negro'] ? '#B8955E' : '#6B4A35') + '" stroke-width="3"/>'; }}
+];
+var BOLSO_C = cols('Blanco,Crema,Paja,Camel,Café,Rojo,Oliva,Plateado,Negro');
 var CARTERAS = [
-  {n:'Sin cartera', c:'', s:function(){ return ''; }},
-  {n:'Tote de paja', c:'#CBAF7E', s:function(c){ return '<path d="M200 396 C206 360 236 360 242 396" fill="none" stroke="#8A6247" stroke-width="2.4"/><path d="M188 398 L254 398 L262 474 L180 474Z" fill="'+c+'" '+LINEA+'/><path d="M186 420 L256 420 M184 440 L258 440 M182 458 L260 458" stroke="#B89A68" stroke-width="1"/>'; }},
-  {n:'Bandolera de cuero café', c:'#7A5640', s:function(c){ return '<path d="M114 126 L198 322" stroke="#5A3B28" stroke-width="2.2"/><rect x="184" y="318" width="44" height="34" rx="5" fill="'+c+'" '+LINEA+'/><path d="M184 330 L228 330" stroke="#5A3B28" stroke-width="1.4"/><circle cx="206" cy="336" r="2.4" fill="#B8955E"/>'; }},
-  {n:'Clutch negro', c:'#1D120D', s:function(c){ return '<rect x="186" y="388" width="44" height="22" rx="3" fill="'+c+'"/><path d="M186 396 L230 396" stroke="#3B2A20" stroke-width="1"/><rect x="204" y="392" width="8" height="6" rx="1" fill="#B8955E"/>'; }},
-  {n:'Cartera de mano camel', c:'#B07D52', s:function(c){ return '<path d="M196 392 C198 374 222 374 224 392" fill="none" stroke="#8A5E3B" stroke-width="2.6"/><path d="M186 392 L234 392 L238 432 L182 432Z" fill="'+c+'" '+LINEA+'/><path d="M186 404 L234 404" stroke="#8A5E3B" stroke-width="1.2"/>'; }},
-  {n:'Mini bag roja', c:'#9E2B2B', s:function(c){ return '<path d="M198 394 C200 380 216 380 218 394" fill="none" stroke="#6E1C1C" stroke-width="2.2"/><rect x="190" y="394" width="36" height="28" rx="6" fill="'+c+'" '+LINEA+'/><rect x="204" y="402" width="8" height="5" rx="1" fill="#B8955E"/>'; }},
-  {n:'Bolso negro grande', c:'#2B2522', s:function(c){ return '<path d="M114 128 C150 200 196 300 206 360" fill="none" stroke="#2B2522" stroke-width="3"/><path d="M182 356 C182 344 232 344 232 356 L238 430 C220 444 196 444 176 430Z" fill="'+c+'" '+LINEA+'/>'; }},
-  {n:'Bucket de cuero café', c:'#6B4A35', s:function(c){ return '<path d="M198 380 C200 360 226 360 228 380" fill="none" stroke="#4A3224" stroke-width="2.2"/><path d="M190 384 L236 384 L232 440 C222 446 204 446 194 440Z" fill="'+c+'" '+LINEA+'/><path d="M190 392 L236 392" stroke="#4A3224" stroke-width="1.4" stroke-dasharray="3 3"/>'; }},
-  {n:'Baguette blanca', c:'#F4F0E8', s:function(c){ return '<path d="M200 388 C204 376 226 376 230 388" fill="none" stroke="#CDBFAA" stroke-width="2"/><rect x="186" y="388" width="56" height="22" rx="6" fill="'+c+'" '+LINEA+'/><rect x="208" y="394" width="10" height="6" rx="1" fill="#B8955E"/>'; }},
-  {n:'Sobre plateado', c:'#C9C6C2', s:function(c){ return '<rect x="186" y="390" width="46" height="24" rx="2" fill="'+c+'" '+LINEA+'/><path d="M186 390 L209 404 L232 390" fill="none" stroke="#9A9692" stroke-width="1.2"/>'; }},
-  {n:'Tote de cuero negro', c:'#24201E', s:function(c){ return '<path d="M196 392 C200 352 236 352 240 392" fill="none" stroke="#24201E" stroke-width="2.6"/><path d="M184 394 L252 394 L258 476 L178 476Z" fill="'+c+'" '+LINEA+'/>'; }},
-  {n:'Bolso verde oliva', c:'#6E7246', s:function(c){ return '<path d="M114 126 L196 330" stroke="#4F5232" stroke-width="2.2"/><path d="M182 330 L230 330 L232 370 C220 378 194 378 180 370Z" fill="'+c+'" '+LINEA+'/><circle cx="206" cy="344" r="2.4" fill="#B8955E"/>'; }},
-  {n:'Cartera de crochet', c:'#EFE6D8', s:function(c){ return '<path d="M200 396 C204 372 230 372 234 396" fill="none" stroke="#B8955E" stroke-width="2"/><path d="M186 396 L248 396 L244 452 L190 452Z" fill="'+c+'" '+LINEA+'/><path d="M196 410 L238 410 M196 424 L238 424 M198 438 L236 438" stroke="#CDBFAA" stroke-width="1.6" stroke-dasharray="2 3"/>'; }}
+  {n:'Sin cartera', s:function(){ return ''; }},
+  {n:'Tote', col:BOLSO_C, s:function(c){ return '<path d="M200 396 C206 360 236 360 242 396" fill="none" stroke="'+osc(c)+'" stroke-width="2.4"/><path d="M188 398 L254 398 L262 474 L180 474Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Bandolera', col:BOLSO_C, s:function(c){ return '<path d="M114 126 L198 322" stroke="'+osc(c)+'" stroke-width="2.2"/><rect x="184" y="318" width="44" height="34" rx="5" fill="'+c+'" '+LINEA+'/><path d="M184 330 L228 330" stroke="'+osc(c)+'" stroke-width="1.4"/><circle cx="206" cy="336" r="2.4" fill="#B8955E"/>'; }},
+  {n:'Clutch', col:BOLSO_C, s:function(c){ return '<rect x="186" y="388" width="44" height="22" rx="3" fill="'+c+'" '+LINEA+'/><path d="M186 396 L230 396" stroke="'+osc(c)+'" stroke-width="1"/><rect x="204" y="392" width="8" height="6" rx="1" fill="#B8955E"/>'; }},
+  {n:'Cartera de mano', col:BOLSO_C, s:function(c){ return '<path d="M196 392 C198 374 222 374 224 392" fill="none" stroke="'+osc(c)+'" stroke-width="2.6"/><path d="M186 392 L234 392 L238 432 L182 432Z" fill="'+c+'" '+LINEA+'/><path d="M186 404 L234 404" stroke="'+osc(c)+'" stroke-width="1.2"/>'; }},
+  {n:'Mini bag', col:BOLSO_C, s:function(c){ return '<path d="M198 394 C200 380 216 380 218 394" fill="none" stroke="'+osc(c)+'" stroke-width="2.2"/><rect x="190" y="394" width="36" height="28" rx="6" fill="'+c+'" '+LINEA+'/><rect x="204" y="402" width="8" height="5" rx="1" fill="#B8955E"/>'; }},
+  {n:'Bolso grande', col:BOLSO_C, s:function(c){ return '<path d="M114 128 C150 200 196 300 206 360" fill="none" stroke="'+osc(c)+'" stroke-width="3"/><path d="M182 356 C182 344 232 344 232 356 L238 430 C220 444 196 444 176 430Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Bucket', col:BOLSO_C, s:function(c){ return '<path d="M198 380 C200 360 226 360 228 380" fill="none" stroke="'+osc(c)+'" stroke-width="2.2"/><path d="M190 384 L236 384 L232 440 C222 446 204 446 194 440Z" fill="'+c+'" '+LINEA+'/><path d="M190 392 L236 392" stroke="'+osc(c)+'" stroke-width="1.4" stroke-dasharray="3 3"/>'; }},
+  {n:'Baguette', col:BOLSO_C, s:function(c){ return '<path d="M200 388 C204 376 226 376 230 388" fill="none" stroke="'+osc(c)+'" stroke-width="2"/><rect x="186" y="388" width="56" height="22" rx="6" fill="'+c+'" '+LINEA+'/><rect x="208" y="394" width="10" height="6" rx="1" fill="#B8955E"/>'; }},
+  {n:'Sobre', col:BOLSO_C, s:function(c){ return '<rect x="186" y="390" width="46" height="24" rx="2" fill="'+c+'" '+LINEA+'/><path d="M186 390 L209 404 L232 390" fill="none" stroke="'+osc(c)+'" stroke-width="1.2"/>'; }},
+  {n:'Cartera de crochet', col:cols('Blanco,Crema,Paja,Camel,Negro'), s:function(c){ return '<path d="M200 396 C204 372 230 372 234 396" fill="none" stroke="#B8955E" stroke-width="2"/><path d="M186 396 L248 396 L244 452 L190 452Z" fill="'+c+'" '+LINEA+'/><path d="M196 410 L238 410 M196 424 L238 424 M198 438 L236 438" stroke="'+osc(c,.82)+'" stroke-width="1.6" stroke-dasharray="2 3"/>'; }}
 ];
 var ARETES = [
   {n:'Sin aretes', c:'', s:function(){ return ''; }},
@@ -391,12 +376,17 @@ function claveColor(hex){
   return 2 + ((70 - h + 360) % 360) / 360 * 10 + (L < .35 ? 4 : 0); /* amarillo → naranja → rojo → rosa → morado → azul → verde; oscuros al final */
 }
 function degrade(a){ var sin = a[0].c ? [] : [a[0]], resto = a.slice(sin.length); resto.sort(function(x, y){ return claveColor(x.c) - claveColor(y.c); }); return sin.concat(resto); }
-ABAJO = degrade(ABAJO); ZAPATOS = degrade(ZAPATOS); DEBAJO = degrade(DEBAJO); COMPLEMENTOS = degrade(COMPLEMENTOS); CARTERAS = degrade(CARTERAS); ARETES = degrade(ARETES); LENTES = degrade(LENTES);
+ARETES = degrade(ARETES); LENTES = degrade(LENTES);
+/* colores de un modelo: su paleta, o el color único de aretes y lentes; vacío = "sin ..." */
+function colores(o){ return o.col || (o.c ? [{n:'', c:o.c}] : []); }
 var GRUPOS = {debajo:DEBAJO, abajo:ABAJO, zapatos:ZAPATOS, complemento:COMPLEMENTOS, cartera:CARTERAS, aretes:ARETES, lentes:LENTES};
 var CAPAS = {debajo:'capaDebajo', abajo:'capaAbajo', zapatos:'capaZapatos', complemento:'capaComplemento', cartera:'capaCartera', aretes:'capaAretes', lentes:'capaLentes'};
 var OPC = {debajo:'oDebajo', abajo:'oPant', zapatos:'oZapatos', complemento:'oComplemento', cartera:'oCartera', aretes:'oAretes', lentes:'oLentes'};
 function idx(a, n){ for (var i = 0; i < a.length; i++) if (a[i].n === n) return i; return 0; }
-var sel = {top:2, abajo:idx(ABAJO,'Pantalón ancho de lino'), zapatos:idx(ZAPATOS,'Sandalias doradas'), debajo:0, complemento:0, cartera:idx(CARTERAS,'Tote de paja'), aretes:idx(ARETES,'Argollas doradas'), lentes:0};
+function tonoIdx(o, n){ var l = colores(o); for (var i = 0; i < l.length; i++) if (l[i].n === n) return i; return 0; }
+var sel = {top:2, abajo:idx(ABAJO,'Pantalón ancho'), zapatos:idx(ZAPATOS,'Sandalias de tiras'), debajo:0, complemento:0, cartera:idx(CARTERAS,'Tote'), aretes:idx(ARETES,'Argollas doradas'), lentes:0};
+var tono = {abajo:tonoIdx(ABAJO[sel.abajo],'Lino'), zapatos:tonoIdx(ZAPATOS[sel.zapatos],'Dorado'), debajo:0, complemento:0, cartera:tonoIdx(CARTERAS[sel.cartera],'Paja'), aretes:0, lentes:0};
+function colorDe(k){ var l = colores(GRUPOS[k][sel[k]]); return l[tono[k]] || l[0] || {n:'', c:''}; }
 var NOMS = {debajo:'nDebajo', abajo:'nPant', zapatos:'nZapatos', complemento:'nComplemento', cartera:'nCartera', aretes:'nAretes', lentes:'nLentes'};
 var $ = function(id){ return document.getElementById(id); };
 
@@ -405,13 +395,16 @@ function pintarFigura(cambio){
   img.setAttribute('href', 'inicio-sf/' + t[0] + '.webp');
   img.setAttribute('width', 750 * s); img.setAttribute('height', 1000 * s);
   img.setAttribute('x', 150 - (b[0] + b[2]) / 2 * s); img.setAttribute('y', 96 - b[1] * s);
-  for (var k in GRUPOS) { var o = GRUPOS[k][sel[k]]; $(CAPAS[k]).innerHTML = o.s(o.c); }
+  for (var k in GRUPOS) { var o = GRUPOS[k][sel[k]]; $(CAPAS[k]).innerHTML = o.s(colorDe(k).c); }
   if (cambio) { var el = cambio === 'top' ? img : $(CAPAS[cambio]); el.style.opacity = 0; setTimeout(function(){ el.style.opacity = 1; }, 30); }
   $('nTop').textContent = t[1] + ' · ' + t[2];
   var partes = [t[1] + ' (' + t[2].toLowerCase() + ')'];
-  for (var g in GRUPOS) if (GRUPOS[g][sel[g]].c) partes.push(GRUPOS[g][sel[g]].n.toLowerCase());
+  for (var g in GRUPOS) if (colores(GRUPOS[g][sel[g]]).length) partes.push(nombreDe(g).toLowerCase());
   $('resumen').innerHTML = '<b>Tu look:</b> ' + partes.join(', ') + '.';
 }
+function nombreDe(k){ var o = GRUPOS[k][sel[k]], c = colorDe(k); return o.n + (c.n ? ' en ' + c.n.toLowerCase() : ''); }
+/* miniaturas en un tono neutro: el modelo elegido se pinta con su color */
+var BOCETO = '#CFC2B2';
 var NADA = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#B19D85" stroke-width="1.2"/><path d="M12 28 L28 12" stroke="#B19D85" stroke-width="1.2"/></svg>';
 function esFalda(o){ return /^(Mini)?[Ff]alda/.test(o.n); }
 /* contenedores de cada grupo: la parte de abajo se reparte en pantalones/shorts y faldas */
@@ -423,7 +416,7 @@ function armarOpciones(){
   for (var k in GRUPOS) cajas(k).forEach(function(cj){
     $(cj.p).innerHTML = GRUPOS[k].map(function(o, i){
       if (!cj.f(o)) return '';
-      return '<button type="button" data-k="' + k + '" data-i="' + i + '" onclick="elegir(\'' + k + '\',' + i + ')"><div class="mini">' + (o.c ? '<svg aria-hidden="true"><g>' + o.s(o.c) + '</g></svg>' : NADA) + '</div><span>' + o.n + '</span></button>';
+      return '<button type="button" data-k="' + k + '" data-i="' + i + '" onclick="elegir(\'' + k + '\',' + i + ')"><div class="mini">' + (colores(o).length ? '<svg aria-hidden="true"><g>' + o.s(colores(o).length > 1 ? BOCETO : colores(o)[0].c) + '</g></svg>' : NADA) + '</div><span>' + o.n + '</span></button>';
     }).join('');
     [].forEach.call($(cj.p).querySelectorAll('.mini svg'), function(sv){
       var g = sv.querySelector('g'); if (!g) return;
@@ -431,6 +424,7 @@ function armarOpciones(){
       sv.setAttribute('viewBox', (b.x - m) + ' ' + (b.y - m) + ' ' + (b.width + 2*m) + ' ' + (b.height + 2*m));
     });
     $(cj.p).addEventListener('scroll', flechas);
+    var t = document.createElement('div'); t.className = 'tonos'; t.id = 't-' + cj.p; $(cj.p).parentNode.parentNode.appendChild(t);
   });
   flechas();
 }
@@ -452,11 +446,20 @@ function pintarOpciones(){
   for (var k in GRUPOS) {
     cajas(k).forEach(function(cj){
       [].forEach.call($(cj.p).children, function(b){ b.classList.toggle('act', +b.getAttribute('data-i') === sel[k]); b.setAttribute('aria-pressed', +b.getAttribute('data-i') === sel[k]); });
-      $(cj.n).textContent = cj.f(GRUPOS[k][sel[k]]) ? GRUPOS[k][sel[k]].n : '';
+      var o = GRUPOS[k][sel[k]], mio = cj.f(o), l = colores(o), c = colorDe(k);
+      $(cj.n).textContent = mio ? o.n + (c.n ? ' · ' + c.n : '') : '';
+      [].forEach.call($(cj.p).querySelectorAll('.mini g'), function(g){ var i = +g.closest('button').getAttribute('data-i'), m = GRUPOS[k][i], lm = colores(m);
+        var col = i === sel[k] ? c.c : (lm.length > 1 ? BOCETO : (lm[0] || {}).c); if (g.getAttribute('data-c') !== col) { g.innerHTML = m.s(col); g.setAttribute('data-c', col); } });
+      var t = $('t-' + cj.p); if (!t) return;
+      t.innerHTML = mio && l.length > 1 ? '<span>COLOR</span>' + l.map(function(x, j){ return '<button type="button" class="' + (j === tono[k] ? 'act' : '') + '" style="background:' + x.c + '" title="' + x.n + '" aria-label="' + x.n + '" onclick="ponerTono(\'' + k + '\',' + j + ')"></button>'; }).join('') : '';
     });
   }
 }
-function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
+function elegir(k, i){
+  if (k !== 'top' && sel[k] !== i) { var antes = colorDe(k).n; sel[k] = i; tono[k] = tonoIdx(GRUPOS[k][i], antes); } else sel[k] = i;
+  pintarOpciones(); pintarFigura(k);
+}
+function ponerTono(k, j){ tono[k] = j; pintarOpciones(); pintarFigura(k); }
 function irPaso(n){
   $('paso1').classList.toggle('ver', n === 1); $('paso2').classList.toggle('ver', n === 2);
   if (n === 2) { if (!armado) { armarOpciones(); armado = true; azar(); sel.debajo = 0; pintarOpciones(); pintarFigura(); } flechas(); }
@@ -479,8 +482,9 @@ function azar(){
   var r = function(n){ return Math.floor(Math.random() * n); }, antes = JSON.stringify(sel), n = 0;
   do {
     for (var k in GRUPOS) {
-      var L = GRUPOS[k].length;
-      sel[k] = !GRUPOS[k][0].c && Math.random() < (k === 'debajo' || k === 'complemento' ? .4 : .25) ? 0 : (GRUPOS[k][0].c ? r(L) : 1 + r(L - 1));
+      var L = GRUPOS[k].length, conSin = !colores(GRUPOS[k][0]).length;
+      sel[k] = conSin && Math.random() < (k === 'debajo' || k === 'complemento' ? .4 : .25) ? 0 : (conSin ? 1 + r(L - 1) : r(L));
+      tono[k] = r(Math.max(1, colores(GRUPOS[k][sel[k]]).length));
     }
   } while (JSON.stringify(sel) === antes && ++n < 5);
   pintarOpciones(); pintarFigura();
