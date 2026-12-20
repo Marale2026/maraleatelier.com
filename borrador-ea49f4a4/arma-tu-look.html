@@ -54,65 +54,85 @@
 .escenario{position:sticky;top:96px;background:var(--arena);display:flex;justify-content:center;align-items:flex-end;padding:22px 10px 10px;height:min(760px,calc(100vh - 120px))}
 .escenario svg{height:100%;width:auto;max-width:100%;overflow:visible}
 .escenario .rotulo-ej{position:absolute;left:14px;bottom:10px;font-size:11px;color:var(--rot);margin:0}
-.escenario .azar{position:absolute;right:12px;top:12px;background:var(--crema);border:0;font-family:'Syncopate',sans-serif;font-size:9.5px;letter-spacing:.18em;padding:9px 12px;cursor:pointer;color:var(--osc)}
-.opciones h3{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.25em;color:var(--rot);font-weight:400;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.pasos-atl{display:flex;gap:26px;margin:0 0 26px;border-bottom:1px solid var(--arena)}
+.pasos-atl button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:0 0 12px;font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.22em;color:var(--taupe);cursor:pointer}
+.pasos-atl button b{font-family:'Luxiachy',serif;font-weight:400;font-size:20px;letter-spacing:0;margin-right:8px}
+.pasos-atl button.act{color:var(--osc);border-bottom-color:var(--oro)}
+.paso{display:none}.paso.ver{display:block}
+.opciones h3{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.25em;color:var(--rot);font-weight:400;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .opciones h3 small{font-family:'Jost',sans-serif;letter-spacing:0;font-size:14px;color:var(--osc);text-transform:none}
-.grupo{margin-bottom:30px}
-.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.grupo{margin-bottom:26px}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .tops button{background:#EDE7E0;border:1px solid transparent;padding:4px;cursor:pointer;aspect-ratio:3/4}
 .tops button img{width:100%;height:100%;object-fit:contain;display:block}
 .tops button.act{border-color:var(--osc);background:var(--crema)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--taupe);padding:9px 13px;font-family:'Jost',sans-serif;font-size:14px;color:var(--txt);cursor:pointer}
+.chips button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--taupe);padding:8px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--txt);cursor:pointer}
 .chips button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(29,18,13,.15)}
 .chips button.act{background:var(--osc);color:var(--crema);border-color:var(--osc)}
 .chips button.act i{border-color:rgba(243,240,237,.7)}
+.sorpresa{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--arena);padding:18px 20px;margin-bottom:26px}
+.sorpresa p{margin:0;flex:1 1 220px;font-size:15px;line-height:1.5}
+.sorpresa .btn{border:0}
+.siguiente{margin-top:8px}
+.cambiar{background:none;border:0;text-decoration:underline;color:var(--cafe);cursor:pointer;font-size:14px;padding:0}
 .resumen{border-top:1px solid var(--arena);padding-top:22px;margin-top:6px}
 .resumen p{margin:0 0 14px;font-size:15px;line-height:1.6}
 .resumen .btns{display:flex;flex-wrap:wrap;gap:12px}
 .resumen .btns .btn{padding:14px 20px}
 .b-linea2{background:none;border:1px solid var(--osc);color:var(--osc)}
+#figura .capa{transition:opacity .35s}
 @media (max-width:900px){
  .atl{grid-template-columns:1fr;gap:24px;padding:0 20px}
- .escenario{position:relative;top:0;height:min(480px,62vh)}
+ .escenario{position:sticky;top:64px;z-index:3;height:min(420px,52vh)}
+ .pasos-atl{gap:18px}
 }
 </style>
 <main class="looks-pag">
 <div class="looks-cab"><h1 class="looks-tit">Arma tu look</h1>
-<p class="nota">Elige un top Marale y combínalo como quieras.</p>
+<p class="nota">Elige tu top de cuero Marale y juega con el resto.</p>
 <nav class="sub-looks" aria-label="Looks"><a href="looks.html">LOOKS MARALE</a><a class="act" href="arma-tu-look.html" aria-current="page">ARMA TU LOOK</a></nav></div>
 
 <div class="atl">
 <div class="escenario">
-<button class="azar" type="button" onclick="azar()">SORPRÉNDEME</button>
 <svg id="figura" viewBox="0 0 300 860" role="img" aria-label="Maniquí con el look elegido">
 <defs>
-<linearGradient id="gPiel" x1="0" x2="1"><stop offset="0" stop-color="#CDBBA8"/><stop offset=".5" stop-color="#DCCDBE"/><stop offset="1" stop-color="#CDBBA8"/></linearGradient>
-<g id="mitadCuerpo">
-<path d="M141 80 L140 108 Q128 116 108 124 C99 128 96 146 97 175 L94 260 C93 300 96 340 98 382 C96 392 98 410 106 414 C112 410 113 398 110 382 C107 340 106 300 108 262 L112 182 C113 168 112 156 112 152 C110 190 124 234 126 258 C124 282 108 300 108 330 C106 420 118 520 120 560 C114 620 124 720 127 792 L127 814 C130 818 139 818 141 814 L140 792 C140 720 146 620 142 560 C144 500 150 420 151 352 L151 80 Z"/>
-</g>
+<linearGradient id="gPiel" x1="0" x2="1"><stop offset="0" stop-color="#CDBBA8"/><stop offset=".5" stop-color="#DED0C2"/><stop offset="1" stop-color="#CDBBA8"/></linearGradient>
+<linearGradient id="gTela" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<g id="mitadCuerpo"><path d="M141 80 L140 108 Q128 116 108 124 C99 128 96 146 97 175 L94 260 C93 300 96 340 98 382 C96 392 98 410 106 414 C112 410 113 398 110 382 C107 340 106 300 108 262 L112 182 C113 168 112 156 112 152 C110 190 124 234 126 258 C124 282 108 300 108 330 C106 420 118 520 120 560 C114 620 124 720 127 792 L127 814 C130 818 139 818 141 814 L140 792 C140 720 146 620 142 560 C144 500 150 420 151 352 L151 80 Z"/></g>
 </defs>
-<g fill="url(#gPiel)">
-<use href="#mitadCuerpo"/><use href="#mitadCuerpo" transform="translate(300 0) scale(-1 1)"/>
-<ellipse cx="150" cy="54" rx="22" ry="28"/>
-</g>
-<g id="capaZapatos"></g>
-<g id="capaAbajo"></g>
-<image id="capaTop" href="" x="0" y="0" width="0" height="0" preserveAspectRatio="none"/>
-<g id="capaCinturon"></g>
-<g id="capaCartera"></g>
+<ellipse cx="150" cy="842" rx="92" ry="9" fill="#1D120D" opacity=".08"/>
+<g fill="url(#gPiel)"><use href="#mitadCuerpo"/><use href="#mitadCuerpo" transform="translate(300 0) scale(-1 1)"/><ellipse cx="150" cy="54" rx="22" ry="28"/></g>
+<g class="capa" id="capaZapatos"></g>
+<g class="capa" id="capaAbajo"></g>
+<image class="capa" id="capaTop" href="" x="0" y="0" width="0" height="0" preserveAspectRatio="none"/>
+<g class="capa" id="capaCinturon"></g>
+<g class="capa" id="capaAretes"></g>
+<g class="capa" id="capaLentes"></g>
+<g class="capa" id="capaCartera"></g>
 </svg>
-<p class="rotulo-ej">Prendas y accesorios: ilustraciones de ejemplo</p>
+<p class="rotulo-ej">Top: foto real Marale · lo demás: ilustraciones de ejemplo</p>
 </div>
 
 <div class="opciones">
-<div class="grupo"><h3>TOP MARALE <small id="nTop"></small></h3><div class="tops" id="oTop"></div></div>
+<div class="pasos-atl" role="tablist"><button type="button" id="tab1" class="act" onclick="irPaso(1)"><b>1</b>TU TOP</button><button type="button" id="tab2" onclick="irPaso(2)"><b>2</b>TU LOOK</button></div>
+
+<div class="paso ver" id="paso1">
+<div class="grupo"><h3>ELIGE TU TOP DE CUERO <small id="nTop"></small></h3><div class="tops" id="oTop"></div></div>
+<button class="btn b-osc siguiente" type="button" onclick="irPaso(2)">SIGUIENTE: COMPLETA TU LOOK →</button>
+</div>
+
+<div class="paso" id="paso2">
+<div class="sorpresa"><p>¿No sabes con qué combinarlo? Cada vez que lo tocas te proponemos un look distinto.</p><button class="btn b-osc" type="button" onclick="azar()">SORPRÉNDEME</button></div>
 <div class="grupo"><h3>PARTE DE ABAJO</h3><div class="chips" id="oAbajo"></div></div>
 <div class="grupo"><h3>ZAPATOS</h3><div class="chips" id="oZapatos"></div></div>
 <div class="grupo"><h3>CINTURÓN</h3><div class="chips" id="oCinturon"></div></div>
 <div class="grupo"><h3>CARTERA</h3><div class="chips" id="oCartera"></div></div>
-<div class="resumen"><p id="resumen"></p>
+<div class="grupo"><h3>ARETES</h3><div class="chips" id="oAretes"></div></div>
+<div class="grupo"><h3>LENTES</h3><div class="chips" id="oLentes"></div></div>
+<div class="resumen"><p id="resumen"></p><p><button class="cambiar" type="button" onclick="irPaso(1)">Cambiar el top</button></p>
 <div class="btns"><a class="btn b-osc" id="bWa" target="_blank" rel="noopener">CONSULTAR ESTE LOOK POR WHATSAPP</a><a class="btn b-linea2" href="looks.html">VER LOOKS MARALE</a></div></div>
+</div>
 </div>
 </div>
 </main>
@@ -124,7 +144,8 @@
 
 <script src="comun.js"></script>
 <script>
-/* Arma tu look (borrador): el top es la foto real recortada; lo demás son ilustraciones de ejemplo. */
+/* Arma tu look (borrador): paso 1 el top real de Marale; paso 2 se completa a mano o con SORPRÉNDEME.
+   Prendas y accesorios: ilustraciones de ejemplo ("cartoon chic"). */
 var TOPS = [ /* archivo, nombre, material, caja del top dentro de la foto (x0,y0,x1,y1) */
   ['86-aurora','Top Aurora','Cuero vacuno',[78,3,672,994]],
   ['67-serena','Top Serena','Cuero vacuno y de oveja',[124,98,624,899]],
@@ -138,66 +159,108 @@ var TOPS = [ /* archivo, nombre, material, caja del top dentro de la foto (x0,y0
   ['84-aurora','Top Aurora','Cuero vacuno',[107,58,642,943]],
   ['78-serena','Top Serena','Cuero vacuno',[151,98,598,900]]
 ];
-/* media figura (lado izquierdo); se refleja para el derecho */
-function par(d, attrs){ return '<path d="' + d + '" ' + attrs + '/><path d="' + d + '" ' + attrs + ' transform="translate(300 0) scale(-1 1)"/>'; }
+var LINEA = 'stroke="rgba(29,18,13,.28)" stroke-width=".9" stroke-linejoin="round"';
+/* media figura (lado izquierdo) y su reflejo */
+function par(d, a){ return '<path d="' + d + '" ' + a + '/><path d="' + d + '" ' + a + ' transform="translate(300 0) scale(-1 1)"/>'; }
+/* prenda con contorno y sombra de tela */
+function tela(d, c, extra){ return par(d, 'fill="' + c + '" ' + LINEA + (extra || '')) + par(d, 'fill="url(#gTela)"'); }
+function rayas(d, c){ return par(d, 'stroke="' + c + '" stroke-width="1.1" fill="none" stroke-linecap="round"'); }
+var ANCHO = 'M124 248 L151 248 L151 350 L147 808 L90 808 C93 600 100 420 108 320 C112 290 122 270 124 248Z';
+var RECTO = 'M124 248 L151 248 L151 352 L145 802 L111 802 C110 650 104 450 108 320 C112 290 122 270 124 248Z';
+var SLIM = 'M124 248 L151 248 L151 352 L143 792 L122 792 C116 650 106 450 108 320 C112 290 122 270 124 248Z';
 var ABAJO = [
-  {n:'Pantalón ancho de lino', c:'#E4D9C7', s:function(c){ return par('M124 248 L151 248 L151 350 L147 808 L90 808 C93 600 100 420 108 320 C112 290 122 270 124 248Z','fill="'+c+'"') + '<path d="M151 300 L151 352" stroke="#C9BBA5" stroke-width="1"/>' + par('M100 560 L108 806 M132 600 L134 806','stroke="#D3C6B1" stroke-width="1.2" fill="none"'); }},
-  {n:'Pantalón ancho negro', c:'#2E2724', s:function(c){ return par('M124 248 L151 248 L151 350 L147 808 L90 808 C93 600 100 420 108 320 C112 290 122 270 124 248Z','fill="'+c+'"') + par('M118 330 L112 806','stroke="#45392F" stroke-width="1" fill="none"'); }},
-  {n:'Jean recto', c:'#5F7C9C', s:function(c){ return par('M124 248 L151 248 L151 352 L145 802 L111 802 C110 650 104 450 108 320 C112 290 122 270 124 248Z','fill="'+c+'"') + par('M126 262 C130 290 140 300 150 300 M120 330 L117 800','stroke="#4A6584" stroke-width="1.2" fill="none"'); }},
-  {n:'Falda midi satinada', c:'#D8C29E', s:function(c){ return par('M124 248 L151 248 L151 620 L84 620 C94 480 104 380 110 320 C114 290 122 270 124 248Z','fill="'+c+'"') + par('M112 330 L98 616 M132 330 L124 618','stroke="#C3AB84" stroke-width="1.2" fill="none"'); }},
-  {n:'Falda larga blanca', c:'#F4F0E8', s:function(c){ return par('M124 248 L151 248 L151 792 L78 792 C88 600 102 420 110 320 C114 290 122 270 124 248Z','fill="'+c+'" stroke="#DCD3C5" stroke-width="1"') + par('M110 340 L92 788 M130 340 L120 790','stroke="#E3DACC" stroke-width="1.2" fill="none"'); }},
-  {n:'Minifalda de gamuza', c:'#8A6247', s:function(c){ return par('M124 248 L151 248 L151 440 L100 440 C104 380 106 340 110 320 C114 290 122 270 124 248Z','fill="'+c+'"'); }}
+  {n:'Pantalón ancho de lino', c:'#E4D9C7', s:function(c){ return tela(ANCHO, c) + rayas('M100 560 L106 804 M132 600 L134 804','rgba(150,130,100,.25)'); }},
+  {n:'Pantalón ancho negro', c:'#2E2724', s:function(c){ return tela(ANCHO, c) + rayas('M118 330 L110 804','rgba(255,255,255,.08)'); }},
+  {n:'Palazzo terracota', c:'#B5653F', s:function(c){ return tela('M124 248 L151 248 L151 350 L150 810 L80 810 C86 600 98 420 108 320 C112 290 122 270 124 248Z', c) + rayas('M96 520 L88 806 M124 520 L120 806','rgba(0,0,0,.12)'); }},
+  {n:'Jean recto', c:'#5F7C9C', s:function(c){ return tela(RECTO, c) + rayas('M126 262 C130 290 140 300 150 300 M120 330 L117 800','#4A6584') + par('M131 266 L133 276','stroke="#C9A66B" stroke-width="1.4"'); }},
+  {n:'Jean ancho claro', c:'#9DB4CC', s:function(c){ return tela(ANCHO, c) + rayas('M126 262 C130 290 140 300 150 300 M112 330 L104 804','#839BB4'); }},
+  {n:'Pantalón sastre gris', c:'#8C8782', s:function(c){ return tela(SLIM, c) + rayas('M128 300 L132 790','rgba(255,255,255,.25)'); }},
+  {n:'Shorts de lino', c:'#E4D9C7', s:function(c){ return tela('M124 248 L151 248 L151 352 L146 402 L104 402 C104 370 106 340 110 320 C114 290 122 270 124 248Z', c) + rayas('M106 390 L146 390','rgba(150,130,100,.3)'); }},
+  {n:'Falda midi satinada', c:'#D8C29E', s:function(c){ return tela('M124 248 L151 248 L151 620 L84 620 C94 480 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M112 330 L98 616 M132 330 L124 618','rgba(255,255,255,.35)'); }},
+  {n:'Falda plisada oliva', c:'#6E7246', s:function(c){ return tela('M124 248 L151 248 L151 600 L88 600 C96 470 104 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M114 300 L98 598 M122 300 L112 598 M130 300 L124 598 M140 300 L138 598','rgba(0,0,0,.16)'); }},
+  {n:'Falda larga blanca', c:'#F4F0E8', s:function(c){ return tela('M124 248 L151 248 L151 792 L78 792 C88 600 102 420 110 320 C114 290 122 270 124 248Z', c) + rayas('M110 340 L92 788 M130 340 L120 790','rgba(150,130,100,.18)'); }},
+  {n:'Falda de jean midi', c:'#5F7C9C', s:function(c){ return tela('M124 248 L151 248 L151 590 L98 590 C102 470 106 380 110 320 C114 290 122 270 124 248Z', c) + rayas('M126 262 C130 290 140 300 150 300 M151 480 L151 590','#4A6584'); }},
+  {n:'Minifalda de gamuza', c:'#8A6247', s:function(c){ return tela('M124 248 L151 248 L151 440 L100 440 C104 380 106 340 110 320 C114 290 122 270 124 248Z', c); }}
 ];
 var ZAPATOS = [
   {n:'Sandalias doradas', c:'#B8955E', s:function(c){ return par('M126 798 L141 806 M126 808 L141 798 M128 790 L140 790','stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"'); }},
   {n:'Tacones negros', c:'#1D120D', s:function(c){ return par('M125 796 L142 796 L141 814 C138 820 130 820 127 814Z','fill="'+c+'"'); }},
-  {n:'Mules crema', c:'#EFE6D8', s:function(c){ return par('M125 800 L142 800 L141 815 C138 820 130 820 127 815Z','fill="'+c+'" stroke="#CDBFAA" stroke-width="1"'); }},
-  {n:'Botas altas de cuero', c:'#5A3B28', s:function(c){ return par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="'+c+'"') + par('M118 560 L144 560','stroke="#7A5640" stroke-width="2" fill="none"'); }}
+  {n:'Mules crema', c:'#EFE6D8', s:function(c){ return par('M125 800 L142 800 L141 815 C138 820 130 820 127 815Z','fill="'+c+'" '+LINEA); }},
+  {n:'Tenis blancos', c:'#FFFFFF', s:function(c){ return par('M123 794 L143 794 L144 818 C140 824 126 824 122 818Z','fill="'+c+'" '+LINEA) + par('M123 812 L144 812','stroke="#D9D2C8" stroke-width="2"'); }},
+  {n:'Plataforma de yute', c:'#C9A878', s:function(c){ return par('M123 812 L144 812 L144 824 L123 824Z','fill="'+c+'" '+LINEA) + par('M126 798 L141 806 M126 806 L141 798','stroke="#6B4A35" stroke-width="2.2" fill="none"'); }},
+  {n:'Botines negros', c:'#2B2522', s:function(c){ return par('M122 738 L144 738 L142 800 L142 816 C138 822 128 822 124 816 L124 790Z','fill="'+c+'" '+LINEA); }},
+  {n:'Botas altas de cuero', c:'#5A3B28', s:function(c){ return par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="'+c+'" '+LINEA) + par('M115 556 L145 556 L141 800 L141 816 C138 822 128 822 125 816 L126 790 C118 700 113 620 115 556Z','fill="url(#gTela)"'); }}
 ];
 var CINTURONES = [
-  {n:'Sin cinturón', c:'transparent', s:function(){ return ''; }},
-  {n:'Cuero café, hebilla dorada', c:'#6B4A35', s:function(c){ return '<path d="M124 252 Q150 258 176 252 L176 263 Q150 269 124 263Z" fill="'+c+'"/><rect x="143" y="252" width="14" height="13" rx="2" fill="none" stroke="#B8955E" stroke-width="2.2"/>'; }},
-  {n:'Cuero negro fino', c:'#1D120D', s:function(c){ return '<path d="M124 255 Q150 261 176 255 L176 260 Q150 266 124 260Z" fill="'+c+'"/><rect x="146" y="254" width="8" height="9" rx="1.5" fill="none" stroke="#C9C9C9" stroke-width="1.6"/>'; }},
+  {n:'Sin cinturón', c:'', s:function(){ return ''; }},
+  {n:'Café con hebilla dorada', c:'#6B4A35', s:function(c){ return '<path d="M124 252 Q150 258 176 252 L176 263 Q150 269 124 263Z" fill="'+c+'"/><rect x="143" y="252" width="14" height="13" rx="2" fill="none" stroke="#B8955E" stroke-width="2.2"/>'; }},
+  {n:'Negro fino', c:'#1D120D', s:function(c){ return '<path d="M124 255 Q150 261 176 255 L176 260 Q150 266 124 260Z" fill="'+c+'"/><rect x="146" y="254" width="8" height="9" rx="1.5" fill="none" stroke="#C9C9C9" stroke-width="1.6"/>'; }},
+  {n:'Ancho camel', c:'#B07D52', s:function(c){ return '<path d="M123 249 Q150 256 177 249 L177 267 Q150 274 123 267Z" fill="'+c+'" '+LINEA+'/><circle cx="150" cy="261" r="5" fill="none" stroke="#B8955E" stroke-width="2"/>'; }},
+  {n:'Trenzado de cuero', c:'#8A6247', s:function(c){ return '<path d="M124 254 Q150 260 176 254 L176 263 Q150 269 124 263Z" fill="'+c+'"/><path d="M124 258 Q150 265 176 258" fill="none" stroke="#5A3B28" stroke-width="1.4" stroke-dasharray="4 3"/>'; }},
   {n:'Cadena dorada', c:'#B8955E', s:function(c){ return '<path d="M124 258 Q150 266 176 258" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="3 2"/><path d="M150 263 L150 280" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 2"/>'; }}
 ];
 var CARTERAS = [
-  {n:'Sin cartera', c:'transparent', s:function(){ return ''; }},
-  {n:'Tote de paja', c:'#CBAF7E', s:function(c){ return '<path d="M200 396 C206 360 236 360 242 396" fill="none" stroke="#8A6247" stroke-width="2.4"/><path d="M188 398 L254 398 L262 474 L180 474Z" fill="'+c+'"/><path d="M186 420 L256 420 M184 440 L258 440 M182 458 L260 458" stroke="#B89A68" stroke-width="1"/>'; }},
-  {n:'Bandolera de cuero café', c:'#7A5640', s:function(c){ return '<path d="M114 126 L198 322" stroke="#5A3B28" stroke-width="2.2"/><rect x="184" y="318" width="44" height="34" rx="5" fill="'+c+'"/><path d="M184 330 L228 330" stroke="#5A3B28" stroke-width="1.4"/><circle cx="206" cy="336" r="2.4" fill="#B8955E"/>'; }},
+  {n:'Sin cartera', c:'', s:function(){ return ''; }},
+  {n:'Tote de paja', c:'#CBAF7E', s:function(c){ return '<path d="M200 396 C206 360 236 360 242 396" fill="none" stroke="#8A6247" stroke-width="2.4"/><path d="M188 398 L254 398 L262 474 L180 474Z" fill="'+c+'" '+LINEA+'/><path d="M186 420 L256 420 M184 440 L258 440 M182 458 L260 458" stroke="#B89A68" stroke-width="1"/>'; }},
+  {n:'Bandolera de cuero café', c:'#7A5640', s:function(c){ return '<path d="M114 126 L198 322" stroke="#5A3B28" stroke-width="2.2"/><rect x="184" y="318" width="44" height="34" rx="5" fill="'+c+'" '+LINEA+'/><path d="M184 330 L228 330" stroke="#5A3B28" stroke-width="1.4"/><circle cx="206" cy="336" r="2.4" fill="#B8955E"/>'; }},
   {n:'Clutch negro', c:'#1D120D', s:function(c){ return '<rect x="186" y="388" width="44" height="22" rx="3" fill="'+c+'"/><path d="M186 396 L230 396" stroke="#3B2A20" stroke-width="1"/><rect x="204" y="392" width="8" height="6" rx="1" fill="#B8955E"/>'; }},
-  {n:'Cartera de mano camel', c:'#B07D52', s:function(c){ return '<path d="M196 392 C198 374 222 374 224 392" fill="none" stroke="#8A5E3B" stroke-width="2.6"/><path d="M186 392 L234 392 L238 432 L182 432Z" fill="'+c+'"/><path d="M186 404 L234 404" stroke="#8A5E3B" stroke-width="1.2"/>'; }}
+  {n:'Cartera de mano camel', c:'#B07D52', s:function(c){ return '<path d="M196 392 C198 374 222 374 224 392" fill="none" stroke="#8A5E3B" stroke-width="2.6"/><path d="M186 392 L234 392 L238 432 L182 432Z" fill="'+c+'" '+LINEA+'/><path d="M186 404 L234 404" stroke="#8A5E3B" stroke-width="1.2"/>'; }},
+  {n:'Mini bag roja', c:'#9E2B2B', s:function(c){ return '<path d="M198 394 C200 380 216 380 218 394" fill="none" stroke="#6E1C1C" stroke-width="2.2"/><rect x="190" y="394" width="36" height="28" rx="6" fill="'+c+'" '+LINEA+'/><rect x="204" y="402" width="8" height="5" rx="1" fill="#B8955E"/>'; }},
+  {n:'Bolso negro grande', c:'#2B2522', s:function(c){ return '<path d="M114 128 C150 200 196 300 206 360" fill="none" stroke="#2B2522" stroke-width="3"/><path d="M182 356 C182 344 232 344 232 356 L238 430 C220 444 196 444 176 430Z" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Cartera de crochet', c:'#EFE6D8', s:function(c){ return '<path d="M200 396 C204 372 230 372 234 396" fill="none" stroke="#B8955E" stroke-width="2"/><path d="M186 396 L248 396 L244 452 L190 452Z" fill="'+c+'" '+LINEA+'/><path d="M196 410 L238 410 M196 424 L238 424 M198 438 L236 438" stroke="#CDBFAA" stroke-width="1.6" stroke-dasharray="2 3"/>'; }}
 ];
-var sel = {top:2, abajo:0, zapatos:0, cinturon:1, cartera:1};
+var ARETES = [
+  {n:'Sin aretes', c:'', s:function(){ return ''; }},
+  {n:'Argollas doradas', c:'#B8955E', s:function(c){ return '<circle cx="128" cy="70" r="6" fill="none" stroke="'+c+'" stroke-width="1.8"/><circle cx="172" cy="70" r="6" fill="none" stroke="'+c+'" stroke-width="1.8"/>'; }},
+  {n:'Perlas', c:'#F7F3EC', s:function(c){ return '<circle cx="128" cy="64" r="3.2" fill="'+c+'" '+LINEA+'/><circle cx="172" cy="64" r="3.2" fill="'+c+'" '+LINEA+'/>'; }},
+  {n:'Largos dorados', c:'#B8955E', s:function(c){ return '<path d="M128 62 L128 86 M172 62 L172 86" stroke="'+c+'" stroke-width="1.6"/><circle cx="128" cy="88" r="3" fill="'+c+'"/><circle cx="172" cy="88" r="3" fill="'+c+'"/>'; }}
+];
+var LENTES = [
+  {n:'Sin lentes', c:'', s:function(){ return ''; }},
+  {n:'De sol negros', c:'#1D120D', s:function(c){ return '<path d="M128 48 L172 48" stroke="'+c+'" stroke-width="1.6"/><rect x="129" y="44" width="18" height="12" rx="5" fill="'+c+'"/><rect x="153" y="44" width="18" height="12" rx="5" fill="'+c+'"/>'; }},
+  {n:'Carey', c:'#6B4226', s:function(c){ return '<path d="M128 48 L172 48" stroke="'+c+'" stroke-width="1.6"/><rect x="129" y="44" width="18" height="12" rx="4" fill="'+c+'" opacity=".92"/><rect x="153" y="44" width="18" height="12" rx="4" fill="'+c+'" opacity=".92"/>'; }},
+  {n:'Redondos dorados', c:'#B8955E', s:function(c){ return '<circle cx="139" cy="50" r="7" fill="rgba(80,60,40,.35)" stroke="'+c+'" stroke-width="1.4"/><circle cx="161" cy="50" r="7" fill="rgba(80,60,40,.35)" stroke="'+c+'" stroke-width="1.4"/><path d="M146 50 L154 50" stroke="'+c+'" stroke-width="1.2"/>'; }}
+];
+var GRUPOS = {abajo:ABAJO, zapatos:ZAPATOS, cinturon:CINTURONES, cartera:CARTERAS, aretes:ARETES, lentes:LENTES};
+var CAPAS = {abajo:'capaAbajo', zapatos:'capaZapatos', cinturon:'capaCinturon', cartera:'capaCartera', aretes:'capaAretes', lentes:'capaLentes'};
+var OPC = {abajo:'oAbajo', zapatos:'oZapatos', cinturon:'oCinturon', cartera:'oCartera', aretes:'oAretes', lentes:'oLentes'};
+var sel = {top:2, abajo:0, zapatos:0, cinturon:1, cartera:1, aretes:1, lentes:0};
 var $ = function(id){ return document.getElementById(id); };
 
-function pintarFigura(){
-  var t = TOPS[sel.top], b = t[3], s = 100 / (b[2] - b[0]);
-  var img = $('capaTop');
+function pintarFigura(cambio){
+  var t = TOPS[sel.top], b = t[3], s = 100 / (b[2] - b[0]), img = $('capaTop');
   img.setAttribute('href', 'inicio-sf/' + t[0] + '.webp');
   img.setAttribute('width', 750 * s); img.setAttribute('height', 1000 * s);
   img.setAttribute('x', 150 - (b[0] + b[2]) / 2 * s); img.setAttribute('y', 96 - b[1] * s);
-  var a = ABAJO[sel.abajo], z = ZAPATOS[sel.zapatos], c = CINTURONES[sel.cinturon], k = CARTERAS[sel.cartera];
-  $('capaAbajo').innerHTML = a.s(a.c); $('capaZapatos').innerHTML = z.s(z.c);
-  $('capaCinturon').innerHTML = c.s(c.c); $('capaCartera').innerHTML = k.s(k.c);
+  for (var k in GRUPOS) { var o = GRUPOS[k][sel[k]]; $(CAPAS[k]).innerHTML = o.s(o.c); }
+  if (cambio) { var el = cambio === 'top' ? img : $(CAPAS[cambio]); el.style.opacity = 0; setTimeout(function(){ el.style.opacity = 1; }, 30); }
   $('nTop').textContent = t[1] + ' · ' + t[2];
-  var partes = [t[1] + ' (' + t[2].toLowerCase() + ')', a.n.toLowerCase(), z.n.toLowerCase()];
-  if (sel.cinturon) partes.push('cinturón ' + c.n.toLowerCase());
-  if (sel.cartera) partes.push(k.n.toLowerCase());
+  var partes = [t[1] + ' (' + t[2].toLowerCase() + ')'];
+  for (var g in GRUPOS) if (GRUPOS[g][sel[g]].c) partes.push(GRUPOS[g][sel[g]].n.toLowerCase());
   $('resumen').innerHTML = '<b>Tu look:</b> ' + partes.join(', ') + '.';
   $('bWa').href = 'https://wa.me/50766138730?text=' + encodeURIComponent('Hola Marale, armé este look en la web y quisiera más información del ' + t[1] + ': ' + partes.join(', ') + '.');
 }
-function chips(id, lista, clave){
-  $(id).innerHTML = lista.map(function(o, i){ return '<button type="button" class="' + (sel[clave] === i ? 'act' : '') + '" onclick="elegir(\'' + clave + '\',' + i + ')">' + (o.c !== 'transparent' ? '<i style="background:' + o.c + '"></i>' : '') + o.n + '</button>'; }).join('');
-}
 function pintarOpciones(){
   $('oTop').innerHTML = TOPS.map(function(t, i){ return '<button type="button" class="' + (sel.top === i ? 'act' : '') + '" onclick="elegir(\'top\',' + i + ')" aria-label="' + t[1] + '"><img src="inicio-sf/' + t[0] + '.webp" alt="" loading="lazy"></button>'; }).join('');
-  chips('oAbajo', ABAJO, 'abajo'); chips('oZapatos', ZAPATOS, 'zapatos'); chips('oCinturon', CINTURONES, 'cinturon'); chips('oCartera', CARTERAS, 'cartera');
+  for (var k in GRUPOS) $(OPC[k]).innerHTML = GRUPOS[k].map(function(o, i){ return '<button type="button" class="' + (sel[k] === i ? 'act' : '') + '" onclick="elegir(\'' + k + '\',' + i + ')">' + (o.c ? '<i style="background:' + o.c + '"></i>' : '') + o.n + '</button>'; }).join('');
 }
-function elegir(clave, i){ sel[clave] = i; pintarOpciones(); pintarFigura(); }
+function elegir(k, i){ sel[k] = i; pintarOpciones(); pintarFigura(k); }
+function irPaso(n){
+  $('paso1').classList.toggle('ver', n === 1); $('paso2').classList.toggle('ver', n === 2);
+  $('tab1').classList.toggle('act', n === 1); $('tab2').classList.toggle('act', n === 2);
+  if (window.innerWidth <= 900) document.querySelector('.opciones').scrollIntoView({behavior:'smooth', block:'start'});
+}
+/* SORPRÉNDEME: el top se queda; todo lo demás cambia al azar, sin repetir el look anterior */
 function azar(){
-  var r = function(n){ return Math.floor(Math.random() * n); };
-  sel = {top:r(TOPS.length), abajo:r(ABAJO.length), zapatos:r(ZAPATOS.length), cinturon:r(CINTURONES.length), cartera:r(CARTERAS.length)};
+  var r = function(n){ return Math.floor(Math.random() * n); }, antes = JSON.stringify(sel), n = 0;
+  do {
+    for (var k in GRUPOS) {
+      var L = GRUPOS[k].length;
+      sel[k] = (k === 'cinturon' || k === 'cartera' || k === 'aretes' || k === 'lentes') && Math.random() < .25 ? 0 : (GRUPOS[k][0].c ? r(L) : 1 + r(L - 1));
+    }
+  } while (JSON.stringify(sel) === antes && ++n < 5);
   pintarOpciones(); pintarFigura();
+  var f = $('figura'); f.style.transition = 'none'; f.style.opacity = .3; setTimeout(function(){ f.style.transition = 'opacity .35s'; f.style.opacity = 1; }, 20);
 }
 pintarOpciones(); pintarFigura();
 </script>
