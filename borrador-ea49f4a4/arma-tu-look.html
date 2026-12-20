@@ -112,14 +112,22 @@
 @media (max-width:900px){
  .atl{grid-template-columns:1fr;gap:24px;padding:0 20px}
  .escenario{position:sticky;top:64px;z-index:3;height:min(380px,42vh)}
- .pasos-atl{gap:18px}
+ .pasos-atl{gap:18px;margin-bottom:16px}
+ main.looks-pag{padding-top:18px}
+ .looks-pag .looks-cab{margin-bottom:14px}
+ .looks-pag .looks-tit{font-size:40px}
+ .looks-pag .looks-cab .nota{font-size:15px;margin-top:6px;white-space:nowrap}
+ .looks-pag .sub-looks{margin-top:10px;flex-wrap:nowrap;gap:6px}
+ .looks-pag .sub-looks a{font-size:9.5px;letter-spacing:.18em;padding-left:10px;padding-right:10px;white-space:nowrap}
+ .looks-pag .sub-looks a{padding-top:8px;padding-bottom:8px}
+ .atl{gap:14px}
  .carril .fl.iz{left:2px}.carril .fl.de{right:2px}
  .pista button{flex-basis:84px}
 }
 </style>
 <main class="looks-pag">
 <div class="looks-cab"><h1 class="looks-tit">Arma tu look</h1>
-<p class="nota">Elige tu top de cuero Marale y juega con el resto.</p>
+<p class="nota">Elige tu pieza Marale y juega con el resto.</p>
 <nav class="sub-looks" aria-label="Looks"><a href="looks.html">LOOKS MARALE</a><a class="act" href="arma-tu-look.html" aria-current="page">ARMA TU LOOK</a></nav></div>
 
 <div class="atl">
@@ -140,14 +148,13 @@
 <g class="capa" id="capaLentes"></g>
 <g class="capa" id="capaCartera"></g>
 </svg>
-<p class="rotulo-ej">Top: foto real Marale · lo demás: ilustraciones de ejemplo</p>
 </div>
 
 <div class="opciones">
 <div class="pasos-atl" role="tablist"><button type="button" id="tab1" class="act" onclick="irPaso(1)"><b>1</b>TU TOP</button><button type="button" id="tab2" onclick="irPaso(2)"><b>2</b>TU LOOK</button></div>
 
 <div class="paso ver" id="paso1">
-<div class="grupo"><h3>ELIGE TU TOP DE CUERO <small id="nTop"></small></h3><div class="tops" id="oTop"></div></div>
+<div class="grupo"><h3>ELIGE TU TOP <small id="nTop"></small></h3><div class="tops" id="oTop"></div></div>
 <button class="btn b-osc siguiente" type="button" onclick="irPaso(2)">SIGUIENTE: COMPLETA TU LOOK →</button>
 </div>
 
