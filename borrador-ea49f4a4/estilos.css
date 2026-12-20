@@ -216,3 +216,5 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 /* Página de contacto (borrador) */
 .pag-contacto{min-height:calc(100vh - 194px);display:flex;align-items:center}
 .pag-contacto > section{width:100%}
+.looks-tit{font-size:clamp(46px,6vw,80px);line-height:1.05;margin:0}
+.looks-pag .looks-cab{margin-bottom:64px}
