@@ -327,3 +327,5 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 .donde-t .dl-grupo{font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro);margin:0 0 12px}
 .dl-una li{grid-template-areas:"n a";padding:18px 0}
 .dl-una .dl-nombre{margin-top:0}
+
+@media (max-width:700px){.car-puntos{gap:6px;max-width:72vw;flex-wrap:nowrap}.car-puntos button{width:5px;height:5px}}
