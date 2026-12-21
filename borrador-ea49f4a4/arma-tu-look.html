@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/luxiachy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/syncopate.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=20261221g">
+<link rel="stylesheet" href="estilos.css?v=20261221h">
 </head>
 <body>
 <header id="cab">
@@ -207,7 +207,7 @@ main.looks-pag{padding-top:30px}
 <p class="credito"><span data-es="Sitio web por" data-en="Website by">Sitio web por</span> <a href="nodo-web-studio.html">Nodo Web Studio</a></p>
 </footer>
 
-<script src="comun.js?v=20261221g"></script>
+<script src="comun.js?v=20261221h"></script>
 <script>
 /* Arma tu look (borrador): paso 1 el top real de Marale; paso 2 se completa a mano o con SORPRÉNDEME.
    Prendas y accesorios: ilustraciones de ejemplo ("cartoon chic"). */
@@ -518,7 +518,7 @@ function pedirPrenda(e){
   if (!prenda) return false;
   if (correo && !$('fOk').checked) { $('fOk').focus(); $('fAcepta').style.color = '#9E2B2B'; return false; }
   var datos = {prenda: prenda, correo: correo, acepta: !!(correo && $('fOk').checked), noticias: !!(correo && $('fNot').checked), origen: 'Arma tu look', fecha: new Date().toISOString(), top: TOPS[sel.top][1]};
-  if (window.PRENDAS_URL) fetch(window.PRENDAS_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(datos)}).catch(function(){});
+  enviarWeb({formulario: 'FALTA', prenda: prenda, correo: correo, noticias: datos.noticias ? 'SI' : 'NO', mensaje: 'Top elegido: ' + datos.top + (correo ? ' · Acepta que le avisemos: sí' : '')}).catch(function(){});
   if (window.gtag) gtag('event', 'pedir_prenda', {prenda: prenda});
   $('fGracias').textContent = correo ? '¡Gracias! Ya nos llegó tu idea. Te escribimos cuando "' + prenda + '" esté en el juego.' : '¡Gracias! Ya nos llegó tu idea.';
   $('fGracias').hidden = false; $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important'; $('fNoticias').style.cssText = 'display:none!important'; $('fNot').checked = false;

@@ -63,7 +63,7 @@ footer{text-align:center;padding:22px;font-family:'Syncopate',sans-serif;font-si
 <li>Tu propio dominio y correo</li>
 </ul>
 </div>
-<form id="form" onsubmit="return enviar(event)">
+<form id="form" onsubmit="return enviar(event)"><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label>Nombre<input name="nombre" required autocomplete="name"></label>
 <div class="dos">
 <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
@@ -75,14 +75,16 @@ footer{text-align:center;padding:22px;font-family:'Syncopate',sans-serif;font-si
 </form>
 </main>
 <footer>Nodo Web Studio · Panamá</footer>
+<script src="comun.js?v=20261221h"></script>
 <script>
-var CORREO = 'info@steijn-group.com';
 function enviar(e){
   e.preventDefault();
-  var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
-  var asunto = 'Nodo Web Studio · Cotización · ' + v('nombre');
-  var cuerpo = 'Nombre: ' + v('nombre') + '\nTeléfono: ' + v('telefono') + '\nCorreo: ' + v('correo') + '\n\n' + v('mensaje');
-  window.location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  var f = e.target, v = function(n){ return f.elements[n].value.trim(); }, bt = f.querySelector('button');
+  if (f.elements.sitio.value) return false;
+  bt.disabled = true; bt.textContent = 'Enviando…';
+  enviarWeb({formulario: 'NODO', nombre: v('nombre'), telefono: v('telefono'), correo: v('correo'), mensaje: v('mensaje')})
+    .then(function(){ f.innerHTML = '<p class="rot">Recibido</p><h2 style="font-weight:300;font-size:30px;margin:14px 0 10px">¡Gracias, ' + v('nombre').split(' ')[0].replace(/[<>&]/g,'') + '!</h2><p class="nota" style="font-size:15px">Te escribimos muy pronto con tu cotización.</p>'; })
+    .catch(function(){ bt.disabled = false; bt.textContent = 'Enviar'; document.getElementById('nota').innerHTML = 'No se pudo enviar. Intenta de nuevo o escríbenos a <a href="mailto:info@steijn-group.com">info@steijn-group.com</a>.'; });
   return false;
 }
 </script>

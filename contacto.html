@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/luxiachy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/syncopate.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=20261221f">
+<link rel="stylesheet" href="estilos.css?v=20261221h">
 </head>
 <body>
 <header id="cab">
@@ -63,7 +63,7 @@
 <p>Instagram <a href="https://instagram.com/marale.atelier" target="_blank" rel="noopener">@marale.atelier</a></p>
 <p>WhatsApp <a href="https://wa.me/50766138730" target="_blank" rel="noopener">+507 6613 8730</a></p>
 </div>
-<form id="form" onsubmit="return enviar(event)">
+<form id="form" onsubmit="return enviar(event)"><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label class="ancho"><span data-es="¿QUÉ TE INTERESA?" data-en="WHAT ARE YOU INTERESTED IN?">¿QUÉ TE INTERESA?</span><select name="interes" id="interes" required>
 <option value="" data-es="Elige una opción" data-en="Choose an option">Elige una opción</option>
 <option value="donde" data-es="Quiero saber dónde adquirir una pieza Marale" data-en="I want to know where to buy a Marale piece">Quiero saber dónde adquirir una pieza Marale</option>
@@ -89,18 +89,27 @@
 <span style="display:flex;gap:28px;align-items:center"><a class="ig" href="https://instagram.com/marale.atelier" target="_blank" rel="noopener" style="display:inline-flex;gap:8px;align-items:center;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@marale.atelier</a><a class="portal" href="contacto.html" data-es="ACCESO CLIENTES" data-en="CLIENT ACCESS">ACCESO CLIENTES</a></span>
 </div></footer>
 
-<script src="comun.js?v=20261221f"></script>
+<script src="comun.js?v=20261221h"></script>
 <script>
 function enviar(e){
-  if (window.gtag) gtag('event', 'enviar_formulario', { interes: e.target.elements.interes.value });
   e.preventDefault();
-  var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
+  var f = e.target, v = function(n){ return f.elements[n].value.trim(); }, bt = f.querySelector('button[type=submit]');
+  if (f.elements.sitio && f.elements.sitio.value) return false;
   var sel = f.elements.interes, interes = sel.options[sel.selectedIndex].text;
-  var asunto = 'Web Marale · ' + interes + (v('boutique') ? ' · ' + v('boutique') : '');
-  var cuerpo = 'Interés: ' + interes + '\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\nCiudad y país: ' + v('ciudad') + (v('boutique') ? '\nBoutique: ' + v('boutique') : '') + '\n\n' + v('mensaje');
-  window.location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  if (window.gtag) gtag('event', 'enviar_formulario', { interes: sel.value });
+  var txt = bt.textContent; bt.disabled = true; bt.textContent = idiomaEN() ? 'Sending…' : 'Enviando…';
+  enviarWeb({formulario: 'CONTACTO', interes: interes, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), ciudad: v('ciudad'), boutique: v('boutique'), mensaje: v('mensaje') || '(sin mensaje)'})
+    .then(function(){
+      f.innerHTML = '<p class="form-ok">' + (idiomaEN() ? 'Thank you! We received your message and will reply soon.' : '¡Gracias! Recibimos tu mensaje y te responderemos muy pronto.') + '</p>';
+    })
+    .catch(function(){
+      bt.disabled = false; bt.textContent = txt;
+      var m = f.querySelector('.form-error') || f.appendChild(document.createElement('p')); m.className = 'form-error ancho';
+      m.innerHTML = idiomaEN() ? 'It could not be sent. Please try again or write to <a href="mailto:' + CORREO + '">' + CORREO + '</a>.' : 'No se pudo enviar. Intenta de nuevo o escríbenos a <a href="mailto:' + CORREO + '">' + CORREO + '</a>.';
+    });
   return false;
 }
+function idiomaEN(){ return document.documentElement.lang === 'en'; }
 (function(){ /* el nombre de la boutique solo se pide si eligen esa opción */
   var s = document.getElementById('interes'), c = document.getElementById('campoBoutique');
   s.addEventListener('change', function(){ var b = s.value === 'boutique'; c.hidden = !b; c.querySelector('input').required = b; });

@@ -5,13 +5,13 @@ var PORTAL_URL = 'https://maraleatelier.com/portal/';
 var CORREO = 'info@maraleatelier.com';
 /* =================================================== */
 if (PORTAL_URL) document.querySelectorAll('a.portal').forEach(function(a){ a.href = PORTAL_URL; a.target = '_blank'; a.rel = 'noopener'; });
-document.getElementById('anio').textContent = new Date().getFullYear();
+var anioEl = document.getElementById('anio'); if (anioEl) anioEl.textContent = new Date().getFullYear();
 var lg = 'es';
 function ponerIdioma(nuevo){
   lg = nuevo;
   document.documentElement.lang = lg;
   document.querySelectorAll('[data-' + lg + ']').forEach(function(el){ el.textContent = el.getAttribute('data-' + lg); });
-  document.getElementById('lgES').innerHTML = lg === 'es' ? '<b>ES</b> · EN' : 'ES · <b>EN</b>';
+  var lgEl = document.getElementById('lgES'); if (lgEl) lgEl.innerHTML = lg === 'es' ? '<b>ES</b> · EN' : 'ES · <b>EN</b>';
   try { localStorage.setItem('marale.lg', lg); } catch (e) {}
   if (window.alCambiarIdioma) window.alCambiarIdioma();
 }
@@ -60,3 +60,12 @@ document.addEventListener('click', function(e){
   }
   if (ev) gtag('event', ev);
 }, true);
+
+/* V2.0: los formularios llegan solos a Marale (portal › PortalWeb.gs): se guardan en la base y avisan por correo. */
+var FORM_URL = 'https://script.google.com/macros/s/AKfycbzxwPooQ1sxNlZEyZf-bldH7tVaPmbnX8NFg0BTQqTuYjIRLjcK6uSWPsD68MDydlJA/exec';
+function enviarWeb(datos){
+  var b = new URLSearchParams();
+  Object.keys(datos).forEach(function(k){ b.append(k, datos[k] == null ? '' : String(datos[k])); });
+  b.append('pagina', location.pathname.replace(/^.*\//, '') || 'index.html');
+  return fetch(FORM_URL, {method: 'POST', body: b}).then(function(r){ return r.json(); }).then(function(j){ if (!j.ok) throw new Error(j.error || 'No se pudo enviar'); return j; });
+}
