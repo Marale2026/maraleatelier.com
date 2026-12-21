@@ -186,7 +186,7 @@ main.looks-pag{padding-top:30px}
 <div class="grupo"><h3>CARTERA <em id="nCartera"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oCartera',-1)">‹</button><div class="pista" id="oCartera"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oCartera',1)">›</button></div></div>
 <div class="grupo"><h3>ARETES <em id="nAretes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oAretes',-1)">‹</button><div class="pista" id="oAretes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oAretes',1)">›</button></div></div>
 <div class="grupo"><h3>LENTES <em id="nLentes"></em></h3><div class="carril"><button class="fl iz" type="button" aria-label="Anteriores" onclick="mover('oLentes',-1)">‹</button><div class="pista" id="oLentes"></div><button class="fl de" type="button" aria-label="Siguientes" onclick="mover('oLentes',1)">›</button></div></div>
-<form class="falta" id="falta" hidden style="display:none!important" onsubmit="return pedirPrenda(event)">
+<form class="falta" id="falta" onsubmit="return pedirPrenda(event)">
 <p class="falta-t">¿Te falta una pieza de tu clóset?</p>
 <p class="falta-s">Dinos qué prenda quieres combinar y la sumamos al juego.</p>
 <div class="falta-f"><input id="fPrenda" required maxlength="80" placeholder="Ej.: jean negro, blazer camel…" aria-label="Prenda que te falta"><button class="btn b-osc" type="submit">ENVIAR</button></div>
@@ -511,17 +511,22 @@ function azar(){
 }
 var armado = false;
 $('fCorreo').addEventListener('input', function(){ var v = this.value.trim() ? '' : 'display:none!important'; $('fAcepta').style.cssText = v; $('fNoticias').style.cssText = v; });
-/* ¿Te falta una pieza? En el borrador todavía no se envía a ningún lado: falta conectarlo a la app. */
+/* ¿Te falta una pieza? Se envía al portal (enviarWeb de comun.js): queda en TB_CONTACTOS_WEB y llega por correo. */
 function pedirPrenda(e){
   e.preventDefault();
   var prenda = $('fPrenda').value.trim(), correo = $('fCorreo').value.trim();
   if (!prenda) return false;
   if (correo && !$('fOk').checked) { $('fOk').focus(); $('fAcepta').style.color = '#9E2B2B'; return false; }
   var datos = {prenda: prenda, correo: correo, acepta: !!(correo && $('fOk').checked), noticias: !!(correo && $('fNot').checked), origen: 'Arma tu look', fecha: new Date().toISOString(), top: TOPS[sel.top][1]};
-  enviarWeb({formulario: 'FALTA', prenda: prenda, correo: correo, noticias: datos.noticias ? 'SI' : 'NO', mensaje: 'Top elegido: ' + datos.top + (correo ? ' · Acepta que le avisemos: sí' : '')}).catch(function(){});
-  if (window.gtag) gtag('event', 'pedir_prenda', {prenda: prenda});
-  $('fGracias').textContent = correo ? '¡Gracias! Ya nos llegó tu idea. Te escribimos cuando "' + prenda + '" esté en el juego.' : '¡Gracias! Ya nos llegó tu idea.';
-  $('fGracias').hidden = false; $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important'; $('fNoticias').style.cssText = 'display:none!important'; $('fNot').checked = false;
+  var bt = $('falta').querySelector('button[type=submit]'); bt.disabled = true;
+  $('fGracias').hidden = false; $('fGracias').style.color = ''; $('fGracias').textContent = 'Enviando…';
+  enviarWeb({formulario: 'FALTA', prenda: prenda, correo: correo, noticias: datos.noticias ? 'SI' : 'NO', mensaje: 'Top elegido: ' + datos.top + (correo ? ' · Acepta que le avisemos: sí' : '')}).then(function(){
+    if (window.gtag) gtag('event', 'pedir_prenda', {prenda: prenda});
+    $('fGracias').textContent = correo ? '¡Gracias! Ya nos llegó tu idea. Te escribimos cuando "' + prenda + '" esté en el juego.' : '¡Gracias! Ya nos llegó tu idea.';
+    $('fPrenda').value = ''; $('fCorreo').value = ''; $('fOk').checked = false; $('fAcepta').style.cssText = 'display:none!important'; $('fNoticias').style.cssText = 'display:none!important'; $('fNot').checked = false;
+  }).catch(function(){
+    $('fGracias').style.color = '#9E2B2B'; $('fGracias').textContent = 'No se pudo enviar. Inténtalo de nuevo en un momento.';
+  }).then(function(){ bt.disabled = false; });
   return false;
 }
 pintarOpciones(); pintarFigura();
