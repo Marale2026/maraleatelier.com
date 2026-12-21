@@ -316,3 +316,10 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 .donde-t h2{color:var(--crema)}
 .donde-t p:not(.rotulo){color:#D9CFC4}
 .donde .donde-b{background:var(--oro);color:var(--osc)}
+
+.donde-lista{list-style:none;margin:6px 0 0;padding:0;max-width:520px}
+.donde-lista li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"c a" "n a";align-items:center;column-gap:20px;padding:20px 0;border-top:1px solid rgba(184,149,94,.35)}
+.donde-lista li:last-child{border-bottom:1px solid rgba(184,149,94,.35)}
+.dl-ciudad{grid-area:c;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro)}
+.dl-nombre{grid-area:n;font-family:'Luxiachy',serif;font-size:30px;color:var(--crema);margin-top:4px}
+.donde-lista a{grid-area:a;font-family:'Syncopate',sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);text-decoration:none;white-space:nowrap}
