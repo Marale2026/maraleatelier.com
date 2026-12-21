@@ -93,8 +93,8 @@ section.sec{padding:110px 0}
 .contacto .datos{flex:1 1 340px}.contacto .datos p{margin:0 0 10px;font-size:18px}
 form{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 label{display:flex;flex-direction:column;gap:6px;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cafe)}
-input,textarea{font-family:'Jost',sans-serif;font-weight:350;font-size:17px;letter-spacing:0;padding:12px;border:1px solid var(--taupe);background:#FBF9F7;color:var(--txt)}
-input:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+input,textarea,select{font-family:'Jost',sans-serif;font-weight:350;font-size:17px;letter-spacing:0;padding:12px;border:1px solid var(--taupe);background:#FBF9F7;color:var(--txt)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--oro);outline-offset:1px}
 .ancho{grid-column:1/-1}
 footer{background:var(--arena)}
 footer .cont{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:36px;padding-bottom:36px}
@@ -219,3 +219,85 @@ footer a{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.2em}
 .pag-contacto > section{width:100%}
 .looks-tit{font-size:clamp(46px,6vw,80px);line-height:1.05;margin:0}
 .looks-pag .looks-cab{margin-bottom:64px}
+.btn.wa{display:inline-flex;align-items:center;gap:10px}
+select{appearance:none;-webkit-appearance:none;background:#FBF9F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23574337' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px;border-radius:0;cursor:pointer}
+label[hidden]{display:none}
+input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
+
+/* Looks: Looks Marale / Arma tu look */
+.sub-looks{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 0}
+.sub-looks a{font-family:'Syncopate',sans-serif;font-size:10.5px;letter-spacing:.22em;text-decoration:none;color:var(--cafe);padding:12px 20px;border:1px solid transparent}
+.sub-looks a.act{color:var(--osc);border-bottom-color:var(--oro)}
+.sub-looks a.destacado{border-color:var(--oro);color:var(--osc)}
+.sub-looks a.destacado:hover{background:var(--osc);color:var(--crema)}
+
+/* Inicio: carrusel elíptico (tu pieza · tu look) */
+.elipse{background:var(--arena);padding:26px 0 26px;overflow:hidden}
+.elipse .car-ideas{margin-bottom:10px}
+.el-escena{position:relative;height:520px;max-width:1280px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.el-escena.arrastra{cursor:grabbing}
+.el-it{position:absolute;left:50%;top:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
+.el-it img{width:100%;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(29,18,13,.22))}
+.el-it.activo{cursor:default}
+.el-modo{display:flex;justify-content:center;gap:0;margin:0 0 6px}
+.el-modo button{background:none;border:0;border-bottom:1px solid transparent;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--rot);padding:8px 14px;cursor:pointer}
+.el-modo button.act{color:var(--osc);border-bottom-color:var(--oro)}
+.el-it[hidden]{display:none}
+.el-info{text-align:center;margin-top:6px}
+
+.invita-look{background:var(--arena);padding:0 20px 34px;text-align:center}
+.invita-look a{display:inline-flex;align-items:center;gap:16px;text-decoration:none;border:1px solid var(--oro);padding:14px 26px;color:var(--osc);background:var(--crema);transition:background .25s,color .25s}
+.invita-look a:hover{background:var(--osc);color:var(--crema)}
+.invita-look .nuevo{font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.25em;color:var(--oro)}
+.invita-look .txt{font-family:'Luxiachy',serif;font-size:22px}
+.invita-look .fl{font-size:18px}
+
+/* Inicio: miniatura con el video de Arma tu look a un costado del carrusel */
+.elipse{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:center;padding-right:40px}
+.el-col{min-width:0}
+.el-video a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--osc);gap:6px}
+.el-video video{width:190px;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--crema);box-shadow:0 18px 30px -22px rgba(29,18,13,.5);border:1px solid var(--oro);margin-bottom:8px}
+.el-video .nuevo{font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.25em;color:var(--oro)}
+.el-video .txt{font-family:'Luxiachy',serif;font-size:24px;line-height:1}
+.el-video .fl{font-size:13px;color:var(--cafe)}
+.el-video a:hover .txt{text-decoration:underline;text-decoration-color:var(--oro)}
+@media (max-width:900px){
+ .elipse{grid-template-columns:1fr;padding-right:0}
+ .el-video{padding:8px 20px 0}
+ .el-video a{flex-direction:row;justify-content:center;gap:16px;text-align:left;flex-wrap:wrap}
+ .el-video video{width:110px;margin:0}
+ .el-video a > span{display:block}
+}
+/* Looks: video de los looks Marale */
+.looks-video{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;margin:34px auto 0;max-width:760px;text-align:left}
+.looks-video video{width:200px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--oro);background:var(--crema)}
+.looks-video p{max-width:300px;margin:0;font-size:16px;line-height:1.6}
+.looks-video b{display:block;font-family:'Luxiachy',serif;font-weight:400;font-size:28px;margin-bottom:8px;color:var(--osc)}
+/* Inicio: TU PIEZA · TU LOOK como botones a la izquierda */
+.elipse{grid-template-columns:190px minmax(0,1fr) 210px;padding-left:40px;column-gap:16px}
+.el-ideas{grid-column:1/-1}
+.el-modo{flex-direction:column;gap:12px;margin:0;align-self:center}
+.el-modo-t{font-family:'Syncopate',sans-serif;font-size:9px;letter-spacing:.25em;color:var(--oro);text-transform:uppercase;margin:0 0 2px}
+.el-modo button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--oro);background:rgba(243,240,237,.55);color:var(--osc);padding:14px 16px;font-size:inherit;letter-spacing:0;transition:background .25s,color .25s,border-color .25s}
+.el-modo button b{display:block;font-family:'Syncopate',sans-serif;font-weight:400;font-size:12px;letter-spacing:.2em}
+.el-modo button small{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--cafe);margin-top:4px}
+.el-modo button:hover{background:var(--crema)}
+.el-modo button.act{background:var(--osc);color:var(--crema);border-color:var(--osc)}
+.el-modo button.act small{color:#D9CBB8}
+.el-modo button svg{flex:none;color:var(--oro)}
+@media (max-width:900px){
+ .elipse{grid-template-columns:1fr;padding-left:0}
+ .el-modo{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:0 16px;gap:10px}
+ .el-modo-t{flex-basis:100%;text-align:center}
+ .el-modo button{flex:1 1 0;max-width:180px;padding:11px 12px;gap:10px}
+ .el-modo button b{font-size:11px}
+ .el-modo button small{font-size:12px}
+}
+/* TU LOOK: chicas un poco más grandes, sin mover el carrusel */
+.el-mod img{transform:scale(1.12);transform-origin:50% 95%}
+/* el carrusel no tapa el menú del celular */
+.el-escena{isolation:isolate;z-index:0}
+/* Hecho a mano: cada foto de técnica toma la altura de su texto */
+.tec>div{align-items:stretch}
+.tec .f{aspect-ratio:auto;position:relative;min-height:200px}
+.tec .f img{position:absolute;inset:0}
