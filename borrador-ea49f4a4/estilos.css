@@ -323,3 +323,7 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 .dl-ciudad{grid-area:c;font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro)}
 .dl-nombre{grid-area:n;font-family:'Luxiachy',serif;font-size:30px;color:var(--crema);margin-top:4px}
 .donde-lista a{grid-area:a;font-family:'Syncopate',sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);text-decoration:none;white-space:nowrap}
+
+.donde-t .dl-grupo{font-family:'Syncopate',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro);margin:0 0 12px}
+.dl-una li{grid-template-areas:"n a";padding:18px 0}
+.dl-una .dl-nombre{margin-top:0}
