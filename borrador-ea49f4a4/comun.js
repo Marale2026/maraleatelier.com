@@ -1,4 +1,4 @@
-/* BORRADOR (no público) · Marale · página web V1.8 · código común (index.html y galeria.html) */
+/* BORRADOR (no público) · Marale · página web V1.9 · código común (index.html y galeria.html) */
 /* ===== AJUSTES (lo único que se cambia a mano) ===== */
 // Dirección del portal de clientes (la URL /exec de "Portal Marale"). Vacía = los botones llevan a Contacto.
 var PORTAL_URL = 'https://maraleatelier.com/portal/';
@@ -36,13 +36,27 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     dest.scrollIntoView({behavior: 'smooth'});
   });
 })();
-/* Google Analytics: cuenta clics importantes (se ven en Analytics › Informes › Eventos). */
+/* Google Analytics: cuenta clics importantes (se ven en Analytics › Informes › Eventos y en la app, MEDICIONES WEB).
+   V1.9 (2026-12-21): suma TU PIEZA / TU LOOK, Arma tu look, Looks, Hecho a mano, Contacto, WhatsApp y el juego. */
 document.addEventListener('click', function(e){
   if (!window.gtag || !e.target.closest) return;
-  var a = e.target.closest('a'); if (!a) return;
-  var ev = a.classList.contains('portal') ? 'acceso_clientes'
-    : /boutique/i.test(a.getAttribute('data-es') || '') ? 'quiero_boutique'
-    : a.classList.contains('ig') ? 'instagram'
-    : /galeria\.html/.test(a.getAttribute('href') || '') ? 'ver_galeria' : '';
+  var ev = '', a = e.target.closest('a'), b = e.target.closest('button');
+  if (a) {
+    var h = a.getAttribute('href') || '';
+    ev = a.classList.contains('portal') ? 'acceso_clientes'
+      : /boutique/i.test(a.getAttribute('data-es') || '') ? 'quiero_boutique'
+      : a.classList.contains('ig') ? 'instagram'
+      : /wa\.me/.test(h) ? 'whatsapp'
+      : /galeria\.html/.test(h) ? 'ver_galeria'
+      : /arma-tu-look\.html/.test(h) ? 'ver_arma_tu_look'
+      : /looks\.html/.test(h) ? 'ver_looks'
+      : /hecho-a-mano\.html/.test(h) ? 'ver_hecho_a_mano'
+      : /contacto\.html/.test(h) ? 'ver_contacto' : '';
+  } else if (b) {
+    var m = b.getAttribute('data-modo'), oc = b.getAttribute('onclick') || '';
+    ev = m === 'pieza' ? 'inicio_tu_pieza' : m === 'modelo' ? 'inicio_tu_look'
+      : /azar\(/.test(oc) ? 'juego_sorprendeme'
+      : /irPaso\(2\)/.test(oc) ? 'juego_paso2' : '';
+  }
   if (ev) gtag('event', ev);
 }, true);
