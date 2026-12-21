@@ -301,3 +301,5 @@ input,textarea,select{width:100%;box-sizing:border-box;min-width:0}
 .tec>div{align-items:stretch}
 .tec .f{aspect-ratio:auto;position:relative;min-height:200px}
 .tec .f img{position:absolute;inset:0}
+
+@media (max-width:700px){.car-puntos{gap:4px;max-width:60vw;flex-wrap:nowrap}.car-puntos button{width:4px;height:4px}.car-fl{flex-shrink:0}}
