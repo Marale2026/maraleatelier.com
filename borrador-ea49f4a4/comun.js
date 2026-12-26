@@ -37,6 +37,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
 })();
 /* Google Analytics: cuenta clics importantes (se ven en Analytics › Informes › Eventos y en la app, MEDICIONES WEB).
+   V1.10 (2026-12-26): suma Dónde comprar (ver_donde_comprar).
    V1.9 (2026-12-21): suma TU PIEZA / TU LOOK, Arma tu look, Looks, Hecho a mano, Contacto, WhatsApp y el juego. */
 document.addEventListener('click', function(e){
   if (!window.gtag || !e.target.closest) return;
@@ -51,7 +52,8 @@ document.addEventListener('click', function(e){
       : /arma-tu-look\.html/.test(h) ? 'ver_arma_tu_look'
       : /looks\.html/.test(h) ? 'ver_looks'
       : /hecho-a-mano\.html/.test(h) ? 'ver_hecho_a_mano'
-      : /contacto\.html/.test(h) ? 'ver_contacto' : '';
+      : /contacto\.html/.test(h) ? 'ver_contacto'
+      : /donde-comprar\.html/.test(h) ? 'ver_donde_comprar' : '';
   } else if (b) {
     var m = b.getAttribute('data-modo'), oc = b.getAttribute('onclick') || '';
     ev = m === 'pieza' ? 'inicio_tu_pieza' : m === 'modelo' ? 'inicio_tu_look'
